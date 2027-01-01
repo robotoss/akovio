@@ -1,0 +1,18 @@
+name: Problem in the app
+description: Something does not work
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: This page is public. Do not post private conversations or recordings.
+  - type: textarea
+    id: steps
+    attributes: { label: What you did and what happened }
+    validations: { required: true }
+  - type: textarea
+    id: expected
+    attributes: { label: What you expected }
+  - type: input
+    id: version
+    attributes: { label: App version, phone model and OS version }
+    validations: { required: true }

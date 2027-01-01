@@ -1,0 +1,22 @@
+{
+  "name": "@akovio/docs",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "check": "node ../tools/docs-check.mjs",
+    "dev": "vitepress dev",
+    "build": "npm run check && vitepress build",
+    "preview": "vitepress preview"
+  },
+  "devDependencies": {
+    "@types/node": "26.6.12",
+    "mermaid": "13.0.0",
+    "vitepress": "1.6.4"
+  },
+  "overrides": {
+    "vite": "6.4.6"
+  }
+}

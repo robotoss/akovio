@@ -1,0 +1,262 @@
+[
+  {
+    "id": "Q-02",
+    "question": {
+      "en": "Which exact phones do we measure on?",
+      "ru": "На каких именно телефонах делаем замеры?"
+    },
+    "recommendation": {
+      "en": "Decide before the first run on phones. For now the types are enough: a regular iPhone, an Android phone and a foldable.",
+      "ru": "Решим перед первым запуском на телефонах. Пока достаточно типов: обычный iPhone, Android-телефон и складной."
+    },
+    "neededBy": "S1",
+    "status": "open"
+  },
+  {
+    "id": "Q-05",
+    "question": {
+      "en": "Can someone who speaks Cypriot Greek review samples?",
+      "ru": "Найдётся ли человек, который говорит на кипрском греческом и проверит примеры?"
+    },
+    "recommendation": {
+      "en": "Not a release blocker (D-07), but one reviewer before S5 would catch errors tests cannot.",
+      "ru": "Релиз от этого не зависит (D-07), но один такой человек до S5 найдёт ошибки, которые не поймают тесты."
+    },
+    "neededBy": "S1",
+    "status": "open"
+  },
+  {
+    "id": "Q-03",
+    "question": {
+      "en": "How should the app voice doubt: with a hedge word, a short tone, or both?",
+      "ru": "Как приложению озвучивать сомнение: словом, коротким сигналом или и тем и другим?"
+    },
+    "recommendation": {
+      "en": "A hedge word by default; choose after listening to samples.",
+      "ru": "По умолчанию словом; окончательно выбрать, когда послушаем примеры."
+    },
+    "neededBy": "S2",
+    "status": "open"
+  },
+  {
+    "id": "Q-04",
+    "question": {
+      "en": "Where do people send translation mistakes: email, GitHub, or both?",
+      "ru": "Куда людям присылать ошибки перевода: на почту, в GitHub или и туда и туда?"
+    },
+    "recommendation": {
+      "en": "Both, through the system share sheet, with a preview before sending.",
+      "ru": "И туда и туда, через системное меню «Поделиться». Перед отправкой человек видит, что именно уйдёт."
+    },
+    "neededBy": "S2",
+    "status": "open"
+  },
+  {
+    "id": "Q-09",
+    "question": {
+      "en": "Is history recorded while the phone is locked?",
+      "ru": "Записывать ли историю, пока телефон заблокирован?"
+    },
+    "recommendation": {
+      "en": "No by default. Translation continues, and the gap is shown in history.",
+      "ru": "По умолчанию нет. Перевод продолжается, а в истории видно, что здесь пропуск."
+    },
+    "neededBy": "S2",
+    "status": "open"
+  },
+  {
+    "id": "Q-11",
+    "question": {
+      "en": "Do people choose a topic, dialect or their own word list?",
+      "ru": "Нужно ли человеку выбирать тему, диалект или свой список слов?"
+    },
+    "recommendation": {
+      "en": "Not in the first release; the app works without setup.",
+      "ru": "В первом релизе нет: приложение работает сразу, без настройки."
+    },
+    "neededBy": "S2",
+    "status": "open"
+  },
+  {
+    "id": "Q-12",
+    "question": {
+      "en": "How should unknown terms, swearing and slips of the tongue be spoken?",
+      "ru": "Как озвучивать незнакомые термины, ругань и обмолвки?"
+    },
+    "recommendation": {
+      "en": "Keep the meaning without censorship; say an unknown term as heard.",
+      "ru": "Передавать смысл без цензуры; незнакомый термин произносить так, как он услышан."
+    },
+    "neededBy": "S2",
+    "status": "open"
+  },
+  {
+    "id": "Q-13",
+    "question": {
+      "en": "How do we choose the default voice, and may the phone's built-in voice be used?",
+      "ru": "Как выбрать голос по умолчанию и можно ли использовать встроенный голос телефона?"
+    },
+    "recommendation": {
+      "en": "Choose by a blind listening test. A built-in voice only as a spare, if proven offline.",
+      "ru": "Выбрать слепым прослушиванием. Встроенный голос — только запасной и только если доказано, что он работает без интернета."
+    },
+    "neededBy": "S2",
+    "status": "open"
+  },
+  {
+    "id": "Q-14",
+    "question": {
+      "en": "Which results block the release: errors, delay, heat, crashes?",
+      "ru": "Какие результаты не дают выпустить релиз: ошибки, задержка, нагрев, сбои?"
+    },
+    "recommendation": {
+      "en": "Set thresholds after the S1 baseline; confident wrong numbers always block.",
+      "ru": "Пороги определить после первых замеров в S1. Неверные числа, сказанные уверенно, блокируют релиз всегда."
+    },
+    "neededBy": "S2",
+    "status": "open"
+  },
+  {
+    "id": "Q-15",
+    "question": {
+      "en": "What is included in the first download, and may packs use mobile data?",
+      "ru": "Что входит в первую загрузку и можно ли качать пакеты через мобильный интернет?"
+    },
+    "recommendation": {
+      "en": "Only the chosen languages; Wi-Fi by default, mobile data on confirmation.",
+      "ru": "Только выбранные языки. По умолчанию через Wi-Fi, через мобильный интернет — если человек подтвердит."
+    },
+    "neededBy": "S2",
+    "status": "open"
+  },
+  {
+    "id": "Q-16",
+    "question": {
+      "en": "Is fingerprint or face unlock for history needed in the first release?",
+      "ru": "Нужно ли в первом релизе защищать историю отпечатком или лицом?"
+    },
+    "recommendation": {
+      "en": "Optional, off by default.",
+      "ru": "Сделать по желанию, по умолчанию выключено."
+    },
+    "neededBy": "S2",
+    "status": "open"
+  },
+  {
+    "id": "Q-19",
+    "question": {
+      "en": "If translating Greek to Russian directly is worse than through English, which do we use?",
+      "ru": "Если напрямую с греческого на русский получается хуже, чем через английский, какой путь берём?"
+    },
+    "recommendation": {
+      "en": "Whichever keeps the meaning better in tests, pair by pair.",
+      "ru": "Тот, что в тестах лучше сохраняет смысл; для каждой пары решаем отдельно."
+    },
+    "neededBy": "S2",
+    "status": "open"
+  },
+  {
+    "id": "Q-21",
+    "question": {
+      "en": "How long is history kept by default, and what happens if its key is lost?",
+      "ru": "Сколько по умолчанию хранить историю и что делать, если ключ к ней потерян?"
+    },
+    "recommendation": {
+      "en": "30 days. Without the key history cannot be restored: say so and offer to start a new one.",
+      "ru": "30 дней. Без ключа историю не восстановить: так и сказать и предложить начать новую."
+    },
+    "neededBy": "S2",
+    "status": "open"
+  },
+  {
+    "id": "Q-22",
+    "question": {
+      "en": "Must the app be installable with packs and no internet at all, from a file?",
+      "ru": "Нужно ли, чтобы языковые пакеты можно было поставить из файла, совсем без интернета?"
+    },
+    "recommendation": {
+      "en": "Yes on Android open builds; on iOS only if store rules allow.",
+      "ru": "Да для открытых сборок Android; на iOS — только если разрешат правила магазина."
+    },
+    "neededBy": "S2",
+    "status": "open"
+  },
+  {
+    "id": "Q-23",
+    "question": {
+      "en": "Which features for foldables, tablets and the shared screen are required in the first release?",
+      "ru": "Что обязательно в первом релизе для складных телефонов, планшетов и экрана на двоих?"
+    },
+    "recommendation": {
+      "en": "Correct layout and an unbroken session everywhere; the shared screen in one window. Two physical displays later.",
+      "ru": "Везде правильная вёрстка и сессия без обрывов; экран на двоих — в одном окне. Два физических экрана — позже."
+    },
+    "neededBy": "S2",
+    "status": "open"
+  },
+  {
+    "id": "Q-24",
+    "question": {
+      "en": "What limits do we set for CI time and mutation testing?",
+      "ru": "Как ограничить время CI и мутационные тесты?"
+    },
+    "recommendation": {
+      "en": "Free public runners; 5–10 min for shared code and 10–15 min for native per change.",
+      "ru": "Бесплатные публичные раннеры; на каждое изменение 5–10 минут для общего кода и 10–15 для нативного."
+    },
+    "neededBy": "S2",
+    "status": "open"
+  },
+  {
+    "id": "Q-08",
+    "question": {
+      "en": "Is the name Akovio final?",
+      "ru": "Akovio — окончательное название?"
+    },
+    "recommendation": {
+      "en": "Keep it as a working name until a trademark check before S9.",
+      "ru": "Считать рабочим, пока не проверим товарные знаки перед S9."
+    },
+    "neededBy": "S9",
+    "status": "open"
+  },
+  {
+    "id": "Q-25",
+    "question": {
+      "en": "Is Sync (faster voice for fast speakers) off by default?",
+      "ru": "Пусть Sync (голос ускоряется, когда говорят быстро) по умолчанию будет выключен?"
+    },
+    "recommendation": {
+      "en": "Yes. Normal tempo is easier to listen to; the app offers Sync when the lag grows.",
+      "ru": "Да. Обычный темп легче слушать, а если отставание растёт, приложение само предложит включить Sync."
+    },
+    "neededBy": "S4",
+    "status": "open"
+  },
+  {
+    "id": "Q-26",
+    "question": {
+      "en": "May an optional heavier “accurate” pack be offered, and how much memory and delay may it cost?",
+      "ru": "Можно ли предлагать по желанию более тяжёлый «точный» пакет и сколько памяти и задержки можно на него потратить?"
+    },
+    "recommendation": {
+      "en": "Not in the first release. Later only on strong phones, at most 1 s slower, if tests show fewer meaning errors.",
+      "ru": "В первом релизе нет. Потом — только на мощных телефонах, не больше 1 с лишней задержки и если тесты покажут, что смысловых ошибок меньше."
+    },
+    "neededBy": "S2",
+    "status": "open"
+  },
+  {
+    "id": "Q-27",
+    "question": {
+      "en": "Google now develops Android interfaces in Compose first, and Views are only maintained. Do we keep Views/XML?",
+      "ru": "Google теперь развивает интерфейсы Android прежде всего в Compose, а Views только поддерживает. Остаёмся на Views/XML?"
+    },
+    "recommendation": {
+      "en": "Keep Views, as the owner decided: they are stable and the app has few screens. Decide again in step 2, before any Android screen is written.",
+      "ru": "Оставить Views, как решил владелец: они стабильны, а экранов немного. Вернуться к вопросу на шаге 2, пока не написан ни один экран Android."
+    },
+    "neededBy": "S2",
+    "status": "open"
+  }
+]

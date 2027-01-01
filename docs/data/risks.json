@@ -1,0 +1,197 @@
+[
+  {
+    "id": "RK-01",
+    "level": "high",
+    "risk": {
+      "en": "The translation model project is young; quality for EL→RU is unknown",
+      "ru": "Проект с моделью перевода совсем молодой, качество EL→RU неизвестно"
+    },
+    "response": {
+      "en": "Compare with Marian/Bergamot and others in S1",
+      "ru": "В S1 сравнить с Marian/Bergamot и другими"
+    },
+    "status": "open"
+  },
+  {
+    "id": "RK-02",
+    "level": "high",
+    "risk": {
+      "en": "Cypriot Greek may be recognized poorly",
+      "ru": "Кипрский греческий может плохо распознаваться"
+    },
+    "response": {
+      "en": "Measure separately, describe support as approximate (D-07)",
+      "ru": "Измерять отдельно, называть поддержку приблизительной (D-07)"
+    },
+    "status": "open"
+  },
+  {
+    "id": "RK-03",
+    "level": "high",
+    "risk": {
+      "en": "A hedge may sound like confirmation and mislead about a number",
+      "ru": "Оговорку могут принять за подтверждение и неверно понять число"
+    },
+    "response": {
+      "en": "Mark it on screen too; test comprehension with people",
+      "ru": "Показывать сомнение и на экране; проверить на людях, понимают ли они его"
+    },
+    "status": "open"
+  },
+  {
+    "id": "RK-04",
+    "level": "medium",
+    "risk": {
+      "en": "One microphone cannot reliably separate two voices",
+      "ru": "Один микрофон не может надёжно разделить два голоса"
+    },
+    "response": {
+      "en": "The first release relies on taking turns (D-03)",
+      "ru": "В первом релизе основной режим — говорить по очереди (D-03)"
+    },
+    "status": "open"
+  },
+  {
+    "id": "RK-05",
+    "level": "medium",
+    "risk": {
+      "en": "Play Asset Delivery may not suit a non-game app",
+      "ru": "Play Asset Delivery может не подойти приложению, которое не игра"
+    },
+    "response": {
+      "en": "Test in Play Console early; keep a fallback",
+      "ru": "Заранее проверить в Play Console; иметь запасной вариант"
+    },
+    "status": "open"
+  },
+  {
+    "id": "RK-06",
+    "level": "medium",
+    "risk": {
+      "en": "Model or voice licenses may forbid redistribution",
+      "ru": "Лицензии моделей или голосов могут запрещать их распространение"
+    },
+    "response": {
+      "en": "License audit before any engine is chosen",
+      "ru": "Проверить лицензии до выбора движка"
+    },
+    "status": "open"
+  },
+  {
+    "id": "RK-07",
+    "level": "medium",
+    "risk": {
+      "en": "Heat and battery drain in long sessions",
+      "ru": "При долгой работе телефон может греться и быстро разряжаться"
+    },
+    "response": {
+      "en": "60-minute device runs from S1",
+      "ru": "Начиная с S1 проверять на телефонах по 60 минут"
+    },
+    "status": "open"
+  },
+  {
+    "id": "RK-08",
+    "level": "medium",
+    "risk": {
+      "en": "No iPhone Duo or iPad for physical tests",
+      "ru": "Нет iPhone Duo и iPad, чтобы проверить на настоящих устройствах"
+    },
+    "response": {
+      "en": "Simulator only; no “optimized” claims until tested",
+      "ru": "Проверять только в симуляторе; не писать «оптимизировано», пока не проверено"
+    },
+    "status": "open"
+  },
+  {
+    "id": "RK-09",
+    "level": "medium",
+    "risk": {
+      "en": "1 GB fits on disk but may not fit in memory",
+      "ru": "1 ГБ помещается на диске, но может не поместиться в памяти"
+    },
+    "response": {
+      "en": "Measure peak RAM per device, load only active engines",
+      "ru": "Измерять пик RAM на каждом устройстве, загружать только те движки, что сейчас работают"
+    },
+    "status": "open"
+  },
+  {
+    "id": "RK-10",
+    "level": "medium",
+    "risk": {
+      "en": "The Greek recognition pack has no English: mixed phrases may lose words",
+      "ru": "Греческий пакет распознавания не знает английского: в смешанных фразах могут пропадать слова"
+    },
+    "response": {
+      "en": "Not promised in the first release (D-14); measure in S1, then fine-tune or run two packs",
+      "ru": "В первом релизе не обещаем (D-14); измерить в S1, потом дообучить модель или запускать два пакета"
+    },
+    "status": "open"
+  },
+  {
+    "id": "RK-11",
+    "level": "high",
+    "risk": {
+      "en": "Neither engine reports confidence, so the app cannot know when to hedge",
+      "ru": "Ни один движок не сообщает, насколько он уверен, поэтому приложение не знает, когда нужна оговорка"
+    },
+    "response": {
+      "en": "Expose token scores in our fork; check numbers and negations in code",
+      "ru": "В своём форке вывести оценки токенов; числа и отрицания проверять кодом"
+    },
+    "status": "open"
+  },
+  {
+    "id": "RK-12",
+    "level": "high",
+    "risk": {
+      "en": "Recognition and translation both depend on one author's very young libraries",
+      "ru": "И распознавание, и перевод держатся на совсем молодых библиотеках одного автора"
+    },
+    "response": {
+      "en": "Pin commits, keep our own fork, measure Bergamot beside it, review the open security audit",
+      "ru": "Закрепить коммиты, вести свой форк, рядом измерять Bergamot, разобрать открытый аудит безопасности"
+    },
+    "status": "open"
+  },
+  {
+    "id": "RK-13",
+    "level": "medium",
+    "risk": {
+      "en": "The only voice that covers all three languages is archived, and its license restricts some uses",
+      "ru": "Единственный голос, который есть для всех трёх языков, переведён в архив, а лицензия ограничивает часть применений"
+    },
+    "response": {
+      "en": "Separate best voice per language (D-13), replaceable voice interface",
+      "ru": "Для каждого языка свой лучший голос (D-13), голоса подключаются через сменный интерфейс"
+    },
+    "status": "open"
+  },
+  {
+    "id": "RK-14",
+    "level": "high",
+    "risk": {
+      "en": "Old and cheap phones may be too slow or overheat with three models running",
+      "ru": "Старые и дешёвые телефоны могут не успевать или перегреваться, когда работают сразу три модели"
+    },
+    "response": {
+      "en": "Speed check before download, honest notice, final minimum after S1",
+      "ru": "Проверять скорость до загрузки и честно предупреждать; минимальные требования определить после S1"
+    },
+    "status": "open"
+  },
+  {
+    "id": "RK-15",
+    "level": "medium",
+    "risk": {
+      "en": "Android Views get no new features since May 2026, so adaptive screens may cost more work",
+      "ru": "С мая 2026 года Android Views не получают новых возможностей, поэтому с адаптивными экранами может быть больше работы"
+    },
+    "response": {
+      "en": "Keep screens few and logic in the shared core; decide again in S2 (Q-27)",
+      "ru": "Делать мало экранов, логику держать в общем ядре; вернуться к вопросу в S2 (Q-27)"
+    },
+    "status": "open"
+  }
+]

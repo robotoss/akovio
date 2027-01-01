@@ -1,0 +1,167 @@
+[
+  {
+    "id": "S0",
+    "title": {
+      "en": "Research & documentation",
+      "ru": "Исследования и документация"
+    },
+    "exit": {
+      "en": "Everything collected and checked against sources, documentation agreed with the owner, first agents and skills in place",
+      "ru": "Всё собрано и сверено с источниками, документация согласована с владельцем, первые агенты и скилы готовы"
+    },
+    "rework": {
+      "en": "Research the gaps, claim nothing without evidence",
+      "ru": "Доисследовать пробелы, ничего не утверждать без доказательств"
+    }
+  },
+  {
+    "id": "S1",
+    "title": {
+      "en": "Model experiments",
+      "ru": "Эксперименты с моделями"
+    },
+    "exit": {
+      "en": "Recognition, translation and voices measured; the best set of models chosen, or an explicit “not possible”",
+      "ru": "Распознавание, перевод и голоса измерены; лучшая связка моделей выбрана или прямо сказано «не получается»"
+    },
+    "rework": {
+      "en": "Test another candidate, or return to research",
+      "ru": "Проверить ещё одного кандидата или вернуться к исследованиям"
+    }
+  },
+  {
+    "id": "S2",
+    "title": {
+      "en": "Decisions & architecture",
+      "ru": "Решения и архитектура"
+    },
+    "exit": {
+      "en": "Critical decisions approved, nothing in P0 is blocked",
+      "ru": "Критичные решения утверждены, в P0 ничего не заблокировано"
+    },
+    "rework": {
+      "en": "Amend the ADR or measurement, ask one precise question",
+      "ru": "Исправить ADR или замер, задать владельцу один точный вопрос"
+    }
+  },
+  {
+    "id": "S3",
+    "title": {
+      "en": "Shared core",
+      "ru": "Общее ядро"
+    },
+    "exit": {
+      "en": "KMP compiles for both platforms; a session with fake engines gives the same result every time; cancellation and invariants tested, app shells compile",
+      "ru": "KMP собирается для обеих платформ; сессия с имитациями движков каждый раз даёт один и тот же результат; отмена и инварианты проверены, заготовки приложений собираются"
+    },
+    "rework": {
+      "en": "Simplify the boundary, fix the contract or return to S2",
+      "ru": "Упростить границу ядра, исправить контракт или вернуться к S2"
+    }
+  },
+  {
+    "id": "S4",
+    "title": {
+      "en": "Live translation on iOS",
+      "ru": "Живой перевод на iOS"
+    },
+    "exit": {
+      "en": "Mic → translated audio in headphones, offline, measured; no speech spoken twice, routes and resizing tested",
+      "ru": "Речь из микрофона звучит переводом в наушниках без интернета, замеры сделаны; ничего не звучит дважды, переключение звука и смена размера экрана проверены"
+    },
+    "rework": {
+      "en": "Fix the adapter; for a failed model return to S1",
+      "ru": "Исправить адаптер; если не подошла модель, вернуться к S1"
+    }
+  },
+  {
+    "id": "S5",
+    "title": {
+      "en": "Conversation & robustness",
+      "ru": "Разговор вдвоём и устойчивость"
+    },
+    "exit": {
+      "en": "Reliable turn-based A↔B, documented overlap limits; meaning and delay checked, nothing added silently",
+      "ru": "Перевод A↔B по очереди работает надёжно, пределы для одновременной речи описаны; смысл и задержка проверены, приложение ничего не добавляет молча"
+    },
+    "rework": {
+      "en": "Drop error repair, or rework how the direction is chosen",
+      "ru": "Отказаться от исправления ошибок или иначе выбирать направление"
+    }
+  },
+  {
+    "id": "S6",
+    "title": {
+      "en": "Android parity",
+      "ru": "Android наравне с iOS"
+    },
+    "exit": {
+      "en": "Same contracts, native tests, offline parity; tested on the Android device matrix",
+      "ru": "Те же контракты, свои нативные тесты, без интернета умеет то же, что iOS; проверено на наборе Android-устройств"
+    },
+    "rework": {
+      "en": "Return to the shared contract or adapter; do not copy platform hacks",
+      "ru": "Вернуться к общему контракту или адаптеру, не копировать обходные решения"
+    }
+  },
+  {
+    "id": "S7",
+    "title": {
+      "en": "History & languages",
+      "ru": "История и языки"
+    },
+    "exit": {
+      "en": "Encrypted opt-in history, supported pairs with evidence",
+      "ru": "Зашифрованная история, которую включают по желанию; для каждой поддерживаемой пары языков есть доказательства"
+    },
+    "rework": {
+      "en": "Rework storage, or decide to stop advertising an unproven pair",
+      "ru": "Переделать хранение или решить, что недоказанную пару больше не обещаем"
+    }
+  },
+  {
+    "id": "S8",
+    "title": {
+      "en": "UX & hardening",
+      "ru": "Интерфейс и надёжность"
+    },
+    "exit": {
+      "en": "No critical regressions, benchmarks on real devices done",
+      "ru": "Нет критичных регрессий, замеры на настоящих устройствах сделаны"
+    },
+    "rework": {
+      "en": "Return to the step that owns the blocker",
+      "ru": "Вернуться к шагу, в котором возникла проблема"
+    }
+  },
+  {
+    "id": "S9",
+    "title": {
+      "en": "Release candidate",
+      "ru": "Кандидат в релиз"
+    },
+    "exit": {
+      "en": "Real RC, store tests documented, no critical NOT RUN",
+      "ru": "Есть настоящий RC, тесты в магазинах описаны, нет критичных NOT RUN"
+    },
+    "rework": {
+      "en": "Fix the rejection or test gap and retest",
+      "ru": "Исправить причину отказа или пробел в тестах и проверить снова"
+    }
+  },
+  {
+    "id": "S10",
+    "title": {
+      "en": "Public release",
+      "ru": "Публичный релиз"
+    },
+    "exit": {
+      "en": "Published only with the owner's approval",
+      "ru": "Опубликовано только с согласия владельца"
+    },
+    "rework": {
+      "en": "Roll back or ship a forward fix, never hidden analytics",
+      "ru": "Откатить или выпустить исправление, но никакой скрытой аналитики"
+    }
+  }
+]

@@ -1,0 +1,152 @@
+[
+  {
+    "id": "first-partial",
+    "title": {
+      "en": "First recognized words on screen",
+      "ru": "Первые распознанные слова на экране"
+    },
+    "target": {
+      "en": "p50 300–600 ms",
+      "ru": "p50 300–600 мс"
+    },
+    "measured": null,
+    "device": null,
+    "evidence": null,
+    "page": "/dev/quality/benchmarks"
+  },
+  {
+    "id": "number-final",
+    "title": {
+      "en": "A spoken number is fully recognized",
+      "ru": "Число распознано целиком"
+    },
+    "target": {
+      "en": "p50 400–800 ms after it is spoken",
+      "ru": "p50 400–800 мс после того, как его произнесли"
+    },
+    "measured": null,
+    "device": null,
+    "evidence": null,
+    "page": "/dev/quality/benchmarks"
+  },
+  {
+    "id": "short-phrase",
+    "title": {
+      "en": "Short phrase → first translated sound",
+      "ru": "Короткая фраза → первый звук перевода"
+    },
+    "target": {
+      "en": "p50 0.8–1.5 s after the phrase ends",
+      "ru": "p50 0,8–1,5 с после конца фразы"
+    },
+    "measured": null,
+    "device": null,
+    "evidence": null,
+    "page": "/dev/quality/benchmarks"
+  },
+  {
+    "id": "live-lag",
+    "title": {
+      "en": "Lag behind normal speech",
+      "ru": "Отставание от обычной речи"
+    },
+    "target": {
+      "en": "p50 2–3 s, p95 ≤ 5 s",
+      "ru": "p50 2–3 с, p95 ≤ 5 с"
+    },
+    "measured": null,
+    "device": null,
+    "evidence": null,
+    "page": "/dev/quality/benchmarks"
+  },
+  {
+    "id": "tts-first-audio",
+    "title": {
+      "en": "Voice engine: time to first audio (warm)",
+      "ru": "Голос: время до первого звука (движок уже прогрет)"
+    },
+    "target": {
+      "en": "≤ 300–500 ms",
+      "ru": "≤ 300–500 мс"
+    },
+    "measured": null,
+    "device": null,
+    "evidence": null,
+    "page": "/dev/quality/benchmarks"
+  },
+  {
+    "id": "rtf",
+    "title": {
+      "en": "Real-time factor (RTF) over a long run",
+      "ru": "RTF при долгой работе"
+    },
+    "target": {
+      "en": "< 1 with headroom",
+      "ru": "< 1 с запасом"
+    },
+    "measured": null,
+    "device": null,
+    "evidence": null,
+    "page": "/dev/quality/benchmarks"
+  },
+  {
+    "id": "endurance",
+    "title": {
+      "en": "Continuous run",
+      "ru": "Непрерывная работа"
+    },
+    "target": {
+      "en": "60 min without a crash or growing queue; 2 h stress",
+      "ru": "60 мин без сбоев и без растущей очереди; стресс-тест 2 ч"
+    },
+    "measured": null,
+    "device": null,
+    "evidence": null,
+    "page": "/dev/quality/benchmarks"
+  },
+  {
+    "id": "app-size",
+    "title": {
+      "en": "Installed app without models",
+      "ru": "Приложение после установки, без моделей"
+    },
+    "target": {
+      "en": "≤ 200 MB",
+      "ru": "≤ 200 МБ"
+    },
+    "measured": null,
+    "device": null,
+    "evidence": null,
+    "page": "/dev/adr/0003-size-budget"
+  },
+  {
+    "id": "total-size",
+    "title": {
+      "en": "App and everything for one language pair",
+      "ru": "Приложение и всё, что нужно для одной пары языков"
+    },
+    "target": {
+      "en": "≤ 1 GB",
+      "ru": "≤ 1 ГБ"
+    },
+    "measured": null,
+    "device": null,
+    "evidence": null,
+    "page": "/dev/adr/0003-size-budget"
+  },
+  {
+    "id": "egress",
+    "title": {
+      "en": "App network requests during translation",
+      "ru": "Сетевые запросы приложения во время перевода"
+    },
+    "target": {
+      "en": "0",
+      "ru": "0"
+    },
+    "measured": null,
+    "device": null,
+    "evidence": null,
+    "page": "/dev/quality/benchmarks"
+  }
+]
