@@ -1,0 +1,101 @@
+# OS and editors
+.DS_Store
+Thumbs.db
+*.swp
+.idea/
+.vscode/
+*.iml
+
+# Docs
+node_modules/
+docs/.vitepress/cache/
+docs/.vitepress/dist/
+
+# Gradle, Kotlin, Android
+.gradle/
+.kotlin/
+build/
+local.properties
+captures/
+.externalNativeBuild/
+.cxx/
+*.apk
+*.aab
+*.hprof
+
+# Xcode, Swift
+xcuserdata/
+DerivedData/
+.build/
+.swiftpm/
+*.xcresult
+*.xcarchive
+*.ipa
+*.dSYM/
+*.dSYM.zip
+
+# Rust
+target/
+
+# Python tools
+__pycache__/
+.venv/
+
+# Secrets and signing: never in git
+.env
+.env.*
+!.env.example
+*.jks
+*.keystore
+keystore.properties
+*.p8
+*.p12
+*.pem
+*.mobileprovision
+*.provisionprofile
+
+# Model weights: only manifests and checksums are stored
+*.ckpt
+*.gguf
+*.ggml
+*.litertlm
+*.mlmodelc/
+*.mlpackage/
+*.nemo
+*.npz
+*.onnx
+*.pt
+*.pte
+*.pth
+*.safetensors
+*.spm
+*.task
+*.tflite
+/models/**/*.bin
+
+# Recordings may contain private speech: only approved public fixtures
+*.aac
+*.flac
+*.m4a
+*.mp3
+*.ogg
+*.opus
+*.wav
+*.mkv
+*.mov
+*.mp4
+*.webm
+!/benchmarks/fixtures/**/*.flac
+!/benchmarks/fixtures/**/*.wav
+
+# Test and measurement output
+coverage/
+*.lcov
+/benchmarks/out/
+/benchmarks/.cache/
+
+# Personal agent settings
+.claude/settings.local.json
+.claude/worktrees/
+CLAUDE.local.md
+*.log
