@@ -1,0 +1,24 @@
+name: Translation mistake
+description: Something was recognized, translated or spoken incorrectly
+labels: [translation]
+body:
+  - type: markdown
+    attributes:
+      value: This page is public and separate from reports made inside the app. Do not post private conversations, names or recordings of other people.
+  - type: input
+    id: languages
+    attributes: { label: From which language to which, placeholder: Greek to English }
+    validations: { required: true }
+  - type: textarea
+    id: heard
+    attributes: { label: What was said, description: Optional. Retype or paraphrase it without private details }
+  - type: textarea
+    id: got
+    attributes: { label: What the app showed or said }
+    validations: { required: true }
+  - type: textarea
+    id: expected
+    attributes: { label: What you expected }
+  - type: input
+    id: version
+    attributes: { label: App version and phone model }
