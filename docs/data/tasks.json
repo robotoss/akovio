@@ -1,0 +1,1107 @@
+[
+  {
+    "id": "S0-01",
+    "sprint": "S0",
+    "title": {
+      "en": "Docs site, project data, glossary, folder layout",
+      "ru": "Сайт документации, данные проекта, глоссарий, структура папок"
+    },
+    "requirements": [
+      "R18"
+    ],
+    "status": "DONE",
+    "dependsOn": [],
+    "evidence": [
+      "/project/reports/step-0"
+    ],
+    "priority": "P0",
+    "type": "docs",
+    "blocker": null
+  },
+  {
+    "id": "S0-02",
+    "sprint": "S0",
+    "title": {
+      "en": "Agents, project skills, audit of upstream skills",
+      "ru": "Агенты, скилы проекта, проверка чужих скилов"
+    },
+    "requirements": [
+      "R24"
+    ],
+    "status": "DONE",
+    "dependsOn": [],
+    "evidence": [
+      ".agents/README.md"
+    ],
+    "priority": "P0",
+    "type": "docs",
+    "blocker": null
+  },
+  {
+    "id": "S0-03",
+    "sprint": "S0",
+    "title": {
+      "en": "Docs check and CI workflow",
+      "ru": "Проверка документации и CI"
+    },
+    "requirements": [
+      "R26"
+    ],
+    "status": "IN_PROGRESS",
+    "dependsOn": [],
+    "evidence": [],
+    "priority": "P0",
+    "type": "test",
+    "blocker": null
+  },
+  {
+    "id": "S0-04",
+    "sprint": "S0",
+    "title": {
+      "en": "Competitors: desk research and first verdict",
+      "ru": "Конкуренты: изучить по источникам и сделать первый вывод"
+    },
+    "requirements": [
+      "R14"
+    ],
+    "status": "DONE",
+    "dependsOn": [
+      "S0-01"
+    ],
+    "evidence": [
+      "/dev/research/competitors"
+    ],
+    "priority": "P0",
+    "type": "research",
+    "blocker": null
+  },
+  {
+    "id": "S0-05",
+    "sprint": "S0",
+    "title": {
+      "en": "Current ASR, LID, VAD, MT and TTS models",
+      "ru": "Актуальные модели ASR, LID, VAD, MT и TTS"
+    },
+    "requirements": [
+      "R14"
+    ],
+    "status": "DONE",
+    "dependsOn": [
+      "S0-01"
+    ],
+    "evidence": [
+      "/dev/research/recognition",
+      "/dev/research/translation",
+      "/dev/research/voices-and-audio"
+    ],
+    "priority": "P0",
+    "type": "research",
+    "blocker": null
+  },
+  {
+    "id": "S0-06",
+    "sprint": "S0",
+    "title": {
+      "en": "Contextual translation, error repair, dialects, small LLMs",
+      "ru": "Перевод с учётом контекста, исправление ошибок, диалекты, малые LLM"
+    },
+    "requirements": [
+      "R19",
+      "R20",
+      "R22"
+    ],
+    "status": "DONE",
+    "dependsOn": [
+      "S0-01"
+    ],
+    "evidence": [
+      "/dev/research/translation",
+      "/dev/research/translation-quality",
+      "/dev/research/latency"
+    ],
+    "priority": "P0",
+    "type": "research",
+    "blocker": null
+  },
+  {
+    "id": "S0-07",
+    "sprint": "S0",
+    "title": {
+      "en": "Licenses, storage, privacy, permissions, asset delivery",
+      "ru": "Лицензии, хранение, приватность, разрешения, доставка моделей"
+    },
+    "requirements": [
+      "R10",
+      "R12",
+      "R13"
+    ],
+    "status": "DONE",
+    "dependsOn": [
+      "S0-01"
+    ],
+    "evidence": [
+      "/dev/adr/0008-language-packs",
+      "/dev/privacy/",
+      "/dev/release/"
+    ],
+    "priority": "P0",
+    "type": "research",
+    "blocker": null
+  },
+  {
+    "id": "S0-08",
+    "sprint": "S0",
+    "title": {
+      "en": "Research native design and device capabilities",
+      "ru": "Изучить нативный дизайн и возможности устройств"
+    },
+    "requirements": [
+      "R15",
+      "R16"
+    ],
+    "status": "DONE",
+    "dependsOn": [
+      "S0-01"
+    ],
+    "evidence": [
+      "/dev/design/adaptive",
+      "/dev/architecture/audio"
+    ],
+    "priority": "P0",
+    "type": "design",
+    "blocker": null
+  },
+  {
+    "id": "S0-09",
+    "sprint": "S0",
+    "title": {
+      "en": "Owner review: decisions, scope, open questions",
+      "ru": "Согласовать с владельцем решения, рамки и открытые вопросы"
+    },
+    "requirements": [
+      "R18",
+      "R25"
+    ],
+    "status": "IN_PROGRESS",
+    "dependsOn": [
+      "S0-01",
+      "S0-02",
+      "S0-03",
+      "S0-04",
+      "S0-05",
+      "S0-06",
+      "S0-07",
+      "S0-08"
+    ],
+    "evidence": [
+      "/project/decisions"
+    ],
+    "priority": "P0",
+    "type": "docs",
+    "blocker": null
+  },
+  {
+    "id": "S1-01",
+    "sprint": "S1",
+    "title": {
+      "en": "Test bench: one script runs recordings through any set of models",
+      "ru": "Стенд: один скрипт прогоняет записи через любой набор моделей"
+    },
+    "requirements": [
+      "R14"
+    ],
+    "status": "TODO",
+    "dependsOn": [
+      "S0-09"
+    ],
+    "evidence": [],
+    "priority": "P0",
+    "type": "spike",
+    "blocker": null
+  },
+  {
+    "id": "S1-02",
+    "sprint": "S1",
+    "title": {
+      "en": "Recognition and translation: compare EL/RU/EN quality, with and without context",
+      "ru": "Распознавание и перевод: сравнить качество EL/RU/EN, с контекстом и без"
+    },
+    "requirements": [
+      "R05",
+      "R19",
+      "R22"
+    ],
+    "status": "TODO",
+    "dependsOn": [
+      "S1-01"
+    ],
+    "evidence": [],
+    "priority": "P0",
+    "type": "spike",
+    "blocker": null
+  },
+  {
+    "id": "S1-03",
+    "sprint": "S1",
+    "title": {
+      "en": "Voices: blind listening and time to first sound",
+      "ru": "Голоса: слепое прослушивание и время до первого звука"
+    },
+    "requirements": [
+      "R07"
+    ],
+    "status": "TODO",
+    "dependsOn": [
+      "S1-01"
+    ],
+    "evidence": [],
+    "priority": "P0",
+    "type": "spike",
+    "blocker": null
+  },
+  {
+    "id": "S1-04",
+    "sprint": "S1",
+    "title": {
+      "en": "Audio routes, and whether full duplex is possible",
+      "ru": "Маршруты звука и возможен ли full duplex"
+    },
+    "requirements": [
+      "R03"
+    ],
+    "status": "TODO",
+    "dependsOn": [
+      "S0-08",
+      "S0-09"
+    ],
+    "evidence": [],
+    "priority": "P0",
+    "type": "spike",
+    "blocker": null
+  },
+  {
+    "id": "S1-05",
+    "sprint": "S1",
+    "title": {
+      "en": "Short experiment: does the session survive folding?",
+      "ru": "Короткий эксперимент: не прервётся ли сессия, если сложить телефон"
+    },
+    "requirements": [
+      "R17"
+    ],
+    "status": "TODO",
+    "dependsOn": [
+      "S0-08",
+      "S0-09"
+    ],
+    "evidence": [],
+    "priority": "P0",
+    "type": "spike",
+    "blocker": null
+  },
+  {
+    "id": "S1-06",
+    "sprint": "S1",
+    "title": {
+      "en": "Short experiments: store assets, SQLCipher, interop, mutation tools",
+      "ru": "Короткие эксперименты: доставка через магазины, SQLCipher, interop, инструменты мутационных тестов"
+    },
+    "requirements": [
+      "R10",
+      "R11",
+      "R26"
+    ],
+    "status": "TODO",
+    "dependsOn": [
+      "S0-07",
+      "S0-09"
+    ],
+    "evidence": [],
+    "priority": "P0",
+    "type": "spike",
+    "blocker": null
+  },
+  {
+    "id": "S1-07",
+    "sprint": "S1",
+    "title": {
+      "en": "Whole chains: 2–3 sets of models on a Mac, then on phones, pick the best",
+      "ru": "Связки целиком: 2–3 набора моделей на Mac, потом на телефонах, выбрать лучший"
+    },
+    "requirements": [
+      "R01",
+      "R14"
+    ],
+    "status": "TODO",
+    "dependsOn": [
+      "S1-02",
+      "S1-03",
+      "S1-04"
+    ],
+    "evidence": [],
+    "priority": "P0",
+    "type": "spike",
+    "blocker": null
+  },
+  {
+    "id": "S1-08",
+    "sprint": "S1",
+    "title": {
+      "en": "Install the closest existing apps and compare",
+      "ru": "Установить самые похожие приложения и сравнить"
+    },
+    "requirements": [
+      "R14"
+    ],
+    "status": "TODO",
+    "dependsOn": [
+      "S0-04",
+      "S0-09"
+    ],
+    "evidence": [],
+    "priority": "P0",
+    "type": "research",
+    "blocker": null
+  },
+  {
+    "id": "S2-01",
+    "sprint": "S2",
+    "title": {
+      "en": "ADRs and engine selection",
+      "ru": "ADR и выбор движков"
+    },
+    "requirements": [
+      "R14",
+      "R23"
+    ],
+    "status": "TODO",
+    "dependsOn": [
+      "S1-06",
+      "S1-07",
+      "S1-08"
+    ],
+    "evidence": [],
+    "priority": "P0",
+    "type": "design",
+    "blocker": null
+  },
+  {
+    "id": "S2-02",
+    "sprint": "S2",
+    "title": {
+      "en": "Domain model and module graph",
+      "ru": "Доменная модель и схема модулей"
+    },
+    "requirements": [
+      "R23"
+    ],
+    "status": "TODO",
+    "dependsOn": [
+      "S1-04",
+      "S1-05"
+    ],
+    "evidence": [],
+    "priority": "P0",
+    "type": "design",
+    "blocker": null
+  },
+  {
+    "id": "S2-03",
+    "sprint": "S2",
+    "title": {
+      "en": "Adaptive UX proposals",
+      "ru": "Варианты адаптивного интерфейса"
+    },
+    "requirements": [
+      "R15",
+      "R16",
+      "R17"
+    ],
+    "status": "TODO",
+    "dependsOn": [
+      "S1-05"
+    ],
+    "evidence": [],
+    "priority": "P0",
+    "type": "design",
+    "blocker": null
+  },
+  {
+    "id": "S2-04",
+    "sprint": "S2",
+    "title": {
+      "en": "Final questions to the owner",
+      "ru": "Последние вопросы владельцу"
+    },
+    "requirements": [
+      "R24"
+    ],
+    "status": "TODO",
+    "dependsOn": [
+      "S2-01",
+      "S2-02",
+      "S2-03"
+    ],
+    "evidence": [],
+    "priority": "P0",
+    "type": "design",
+    "blocker": null
+  },
+  {
+    "id": "S2-05",
+    "sprint": "S2",
+    "title": {
+      "en": "Prioritized tasks, acceptance criteria and release checkpoints",
+      "ru": "Приоритеты задач, критерии приёмки и контрольные точки релиза"
+    },
+    "requirements": [
+      "R25"
+    ],
+    "status": "TODO",
+    "dependsOn": [
+      "S2-04"
+    ],
+    "evidence": [],
+    "priority": "P0",
+    "type": "design",
+    "blocker": null
+  },
+  {
+    "id": "S3-01",
+    "sprint": "S3",
+    "title": {
+      "en": "Core types, ports and fake engines",
+      "ru": "Базовые типы, порты и имитации движков"
+    },
+    "requirements": [
+      "R23"
+    ],
+    "status": "TODO",
+    "dependsOn": [
+      "S2-05"
+    ],
+    "evidence": [],
+    "priority": "P0",
+    "type": "implementation",
+    "blocker": null
+  },
+  {
+    "id": "S3-02",
+    "sprint": "S3",
+    "title": {
+      "en": "Session, commit ledger, revisions",
+      "ru": "Сессия, журнал фиксации, ревизии текста"
+    },
+    "requirements": [
+      "R01",
+      "R21"
+    ],
+    "status": "TODO",
+    "dependsOn": [
+      "S3-01"
+    ],
+    "evidence": [],
+    "priority": "P0",
+    "type": "implementation",
+    "blocker": null
+  },
+  {
+    "id": "S3-03",
+    "sprint": "S3",
+    "title": {
+      "en": "Context and error repair interface, meaning check",
+      "ru": "Интерфейс контекста и исправления ошибок, проверка смысла"
+    },
+    "requirements": [
+      "R20",
+      "R21"
+    ],
+    "status": "TODO",
+    "dependsOn": [
+      "S3-01"
+    ],
+    "evidence": [],
+    "priority": "P0",
+    "type": "implementation",
+    "blocker": null
+  },
+  {
+    "id": "S3-04",
+    "sprint": "S3",
+    "title": {
+      "en": "CI for both platforms, targeted mutation tests",
+      "ru": "CI для обеих платформ, точечные мутационные тесты"
+    },
+    "requirements": [
+      "R26"
+    ],
+    "status": "TODO",
+    "dependsOn": [
+      "S3-01"
+    ],
+    "evidence": [],
+    "priority": "P0",
+    "type": "implementation",
+    "blocker": null
+  },
+  {
+    "id": "S4-01",
+    "sprint": "S4",
+    "title": {
+      "en": "iOS audio session and routes",
+      "ru": "Аудиосессия и маршруты звука на iOS"
+    },
+    "requirements": [
+      "R01",
+      "R07"
+    ],
+    "status": "TODO",
+    "dependsOn": [
+      "S3-02"
+    ],
+    "evidence": [],
+    "priority": "P0",
+    "type": "implementation",
+    "blocker": null
+  },
+  {
+    "id": "S4-02",
+    "sprint": "S4",
+    "title": {
+      "en": "Real engine adapters and model packs",
+      "ru": "Адаптеры настоящих движков и пакеты моделей"
+    },
+    "requirements": [
+      "R10"
+    ],
+    "status": "TODO",
+    "dependsOn": [
+      "S3-02"
+    ],
+    "evidence": [],
+    "priority": "P0",
+    "type": "implementation",
+    "blocker": null
+  },
+  {
+    "id": "S4-03",
+    "sprint": "S4",
+    "title": {
+      "en": "Captions and speech queue",
+      "ru": "Субтитры и очередь озвучки"
+    },
+    "requirements": [
+      "R01",
+      "R06"
+    ],
+    "status": "TODO",
+    "dependsOn": [
+      "S4-01",
+      "S4-02"
+    ],
+    "evidence": [],
+    "priority": "P0",
+    "type": "implementation",
+    "blocker": null
+  },
+  {
+    "id": "S4-04",
+    "sprint": "S4",
+    "title": {
+      "en": "Adaptive layout, lock screen, interruptions",
+      "ru": "Адаптивный экран, экран блокировки, прерывания"
+    },
+    "requirements": [
+      "R15"
+    ],
+    "status": "TODO",
+    "dependsOn": [
+      "S4-03"
+    ],
+    "evidence": [],
+    "priority": "P0",
+    "type": "implementation",
+    "blocker": null
+  },
+  {
+    "id": "S5-01",
+    "sprint": "S5",
+    "title": {
+      "en": "A↔B direction: manual and Auto",
+      "ru": "Направление A↔B: вручную и автоматически"
+    },
+    "requirements": [
+      "R02",
+      "R04"
+    ],
+    "status": "TODO",
+    "dependsOn": [
+      "S4-03"
+    ],
+    "evidence": [],
+    "priority": "P0",
+    "type": "implementation",
+    "blocker": null
+  },
+  {
+    "id": "S5-02",
+    "sprint": "S5",
+    "title": {
+      "en": "Overlapping speech, echo cancellation, where full duplex is supported",
+      "ru": "Одновременная речь, эхоподавление, где поддерживаем full duplex"
+    },
+    "requirements": [
+      "R03"
+    ],
+    "status": "TODO",
+    "dependsOn": [
+      "S1-04",
+      "S5-01"
+    ],
+    "evidence": [],
+    "priority": "P0",
+    "type": "implementation",
+    "blocker": null
+  },
+  {
+    "id": "S5-03",
+    "sprint": "S5",
+    "title": {
+      "en": "Error repair with a confidence threshold, context, term packs",
+      "ru": "Исправление ошибок с порогом уверенности, контекст, словари терминов"
+    },
+    "requirements": [
+      "R19",
+      "R20"
+    ],
+    "status": "TODO",
+    "dependsOn": [
+      "S3-03",
+      "S4-03"
+    ],
+    "evidence": [],
+    "priority": "P0",
+    "type": "implementation",
+    "blocker": null
+  },
+  {
+    "id": "S5-04",
+    "sprint": "S5",
+    "title": {
+      "en": "Shared screen",
+      "ru": "Экран на двоих"
+    },
+    "requirements": [
+      "R17"
+    ],
+    "status": "TODO",
+    "dependsOn": [
+      "S5-01"
+    ],
+    "evidence": [],
+    "priority": "P0",
+    "type": "implementation",
+    "blocker": null
+  },
+  {
+    "id": "S6-01",
+    "sprint": "S6",
+    "title": {
+      "en": "Android Views UI on shared state",
+      "ru": "Интерфейс на Android Views поверх общего состояния"
+    },
+    "requirements": [
+      "R08"
+    ],
+    "status": "TODO",
+    "dependsOn": [
+      "S5-01",
+      "S3-04"
+    ],
+    "evidence": [],
+    "priority": "P0",
+    "type": "implementation",
+    "blocker": null
+  },
+  {
+    "id": "S6-02",
+    "sprint": "S6",
+    "title": {
+      "en": "Native audio, service and routes",
+      "ru": "Нативный звук, сервис и маршруты звука"
+    },
+    "requirements": [
+      "R01",
+      "R07"
+    ],
+    "status": "TODO",
+    "dependsOn": [
+      "S3-02"
+    ],
+    "evidence": [],
+    "priority": "P0",
+    "type": "implementation",
+    "blocker": null
+  },
+  {
+    "id": "S6-03",
+    "sprint": "S6",
+    "title": {
+      "en": "Play assets and open builds",
+      "ru": "Доставка пакетов через Play и открытые сборки"
+    },
+    "requirements": [
+      "R10",
+      "R12"
+    ],
+    "status": "TODO",
+    "dependsOn": [
+      "S1-06"
+    ],
+    "evidence": [],
+    "priority": "P0",
+    "type": "implementation",
+    "blocker": null
+  },
+  {
+    "id": "S6-04",
+    "sprint": "S6",
+    "title": {
+      "en": "Fold, Flip and tablet UI",
+      "ru": "Интерфейс для Fold, Flip и планшетов"
+    },
+    "requirements": [
+      "R15"
+    ],
+    "status": "TODO",
+    "dependsOn": [
+      "S6-01",
+      "S6-02"
+    ],
+    "evidence": [],
+    "priority": "P0",
+    "type": "implementation",
+    "blocker": null
+  },
+  {
+    "id": "S7-01",
+    "sprint": "S7",
+    "title": {
+      "en": "Encrypted history, keys, backup exclusion",
+      "ru": "Зашифрованная история, ключи, исключение из резервных копий"
+    },
+    "requirements": [
+      "R11"
+    ],
+    "status": "TODO",
+    "dependsOn": [
+      "S1-06",
+      "S3-02"
+    ],
+    "evidence": [],
+    "priority": "P0",
+    "type": "implementation",
+    "blocker": null
+  },
+  {
+    "id": "S7-02",
+    "sprint": "S7",
+    "title": {
+      "en": "History viewing and deletion",
+      "ru": "Просмотр и удаление истории"
+    },
+    "requirements": [
+      "R11"
+    ],
+    "status": "TODO",
+    "dependsOn": [
+      "S7-01"
+    ],
+    "evidence": [],
+    "priority": "P0",
+    "type": "implementation",
+    "blocker": null
+  },
+  {
+    "id": "S7-03",
+    "sprint": "S7",
+    "title": {
+      "en": "Voices, eight languages, 56 directions",
+      "ru": "Голоса, восемь языков, 56 направлений"
+    },
+    "requirements": [
+      "R07"
+    ],
+    "status": "TODO",
+    "dependsOn": [
+      "S4-02",
+      "S5-03"
+    ],
+    "evidence": [],
+    "priority": "P1",
+    "type": "implementation",
+    "blocker": null
+  },
+  {
+    "id": "S7-04",
+    "sprint": "S7",
+    "title": {
+      "en": "Model manager",
+      "ru": "Управление моделями"
+    },
+    "requirements": [
+      "R10"
+    ],
+    "status": "TODO",
+    "dependsOn": [
+      "S4-02"
+    ],
+    "evidence": [],
+    "priority": "P0",
+    "type": "implementation",
+    "blocker": null
+  },
+  {
+    "id": "S8-01",
+    "sprint": "S8",
+    "title": {
+      "en": "Design polish on both platforms",
+      "ru": "Доводка дизайна на обеих платформах"
+    },
+    "requirements": [
+      "R16"
+    ],
+    "status": "TODO",
+    "dependsOn": [
+      "S4-04",
+      "S5-04",
+      "S6-04",
+      "S7-02",
+      "S7-04"
+    ],
+    "evidence": [],
+    "priority": "P1",
+    "type": "design",
+    "blocker": null
+  },
+  {
+    "id": "S8-02",
+    "sprint": "S8",
+    "title": {
+      "en": "Accessibility and localization",
+      "ru": "Доступность и локализация"
+    },
+    "requirements": [
+      "R16"
+    ],
+    "status": "TODO",
+    "dependsOn": [
+      "S8-01"
+    ],
+    "evidence": [],
+    "priority": "P0",
+    "type": "test",
+    "blocker": null
+  },
+  {
+    "id": "S8-03",
+    "sprint": "S8",
+    "title": {
+      "en": "Adaptive layout on the full device matrix",
+      "ru": "Адаптивный интерфейс на всём наборе устройств"
+    },
+    "requirements": [
+      "R15"
+    ],
+    "status": "TODO",
+    "dependsOn": [
+      "S8-01"
+    ],
+    "evidence": [],
+    "priority": "P0",
+    "type": "test",
+    "blocker": null
+  },
+  {
+    "id": "S8-04",
+    "sprint": "S8",
+    "title": {
+      "en": "Long-run latency, thermal, privacy and security tests",
+      "ru": "Долгие тесты: задержка, нагрев, приватность и безопасность"
+    },
+    "requirements": [
+      "R09"
+    ],
+    "status": "TODO",
+    "dependsOn": [
+      "S5-02",
+      "S5-03",
+      "S6-02",
+      "S7-02",
+      "S7-03"
+    ],
+    "evidence": [],
+    "priority": "P0",
+    "type": "test",
+    "blocker": null
+  },
+  {
+    "id": "S8-05",
+    "sprint": "S8",
+    "title": {
+      "en": "Architecture retrospective",
+      "ru": "Разбор архитектуры по итогам работы"
+    },
+    "requirements": [
+      "R25"
+    ],
+    "status": "TODO",
+    "dependsOn": [
+      "S8-04"
+    ],
+    "evidence": [],
+    "priority": "P0",
+    "type": "docs",
+    "blocker": null
+  },
+  {
+    "id": "S9-01",
+    "sprint": "S9",
+    "title": {
+      "en": "TestFlight and Play internal testing",
+      "ru": "TestFlight и внутреннее тестирование в Play"
+    },
+    "requirements": [
+      "R12"
+    ],
+    "status": "TODO",
+    "dependsOn": [
+      "S3-04",
+      "S6-03",
+      "S8-02",
+      "S8-03",
+      "S8-04",
+      "S8-05"
+    ],
+    "evidence": [],
+    "priority": "P0",
+    "type": "release",
+    "blocker": null
+  },
+  {
+    "id": "S9-02",
+    "sprint": "S9",
+    "title": {
+      "en": "Store review materials and permissions",
+      "ru": "Материалы для проверки в магазинах и разрешения"
+    },
+    "requirements": [
+      "R13"
+    ],
+    "status": "TODO",
+    "dependsOn": [
+      "S9-01"
+    ],
+    "evidence": [],
+    "priority": "P0",
+    "type": "release",
+    "blocker": null
+  },
+  {
+    "id": "S9-03",
+    "sprint": "S9",
+    "title": {
+      "en": "Open-source audit and reproducible build",
+      "ru": "Проверка открытого кода и воспроизводимая сборка"
+    },
+    "requirements": [
+      "R12"
+    ],
+    "status": "TODO",
+    "dependsOn": [
+      "S9-01"
+    ],
+    "evidence": [],
+    "priority": "P0",
+    "type": "release",
+    "blocker": null
+  },
+  {
+    "id": "S9-04",
+    "sprint": "S9",
+    "title": {
+      "en": "Final questions and release approval",
+      "ru": "Последние вопросы и согласие на релиз"
+    },
+    "requirements": [
+      "R24"
+    ],
+    "status": "TODO",
+    "dependsOn": [
+      "S9-02",
+      "S9-03"
+    ],
+    "evidence": [],
+    "priority": "P0",
+    "type": "release",
+    "blocker": null
+  },
+  {
+    "id": "S10-01",
+    "sprint": "S10",
+    "title": {
+      "en": "Approved tag and release",
+      "ru": "Согласованный тег и релиз"
+    },
+    "requirements": [
+      "R12"
+    ],
+    "status": "TODO",
+    "dependsOn": [
+      "S9-04"
+    ],
+    "evidence": [],
+    "priority": "P0",
+    "type": "release",
+    "blocker": null
+  },
+  {
+    "id": "S10-02",
+    "sprint": "S10",
+    "title": {
+      "en": "Store publication",
+      "ru": "Публикация в магазинах"
+    },
+    "requirements": [
+      "R12"
+    ],
+    "status": "TODO",
+    "dependsOn": [
+      "S10-01"
+    ],
+    "evidence": [],
+    "priority": "P0",
+    "type": "release",
+    "blocker": null
+  },
+  {
+    "id": "S10-03",
+    "sprint": "S10",
+    "title": {
+      "en": "Greek mixed with English (after the first release)",
+      "ru": "Греческий вперемешку с английским (после первого релиза)"
+    },
+    "requirements": [
+      "R05"
+    ],
+    "status": "TODO",
+    "dependsOn": [
+      "S1-02"
+    ],
+    "evidence": [],
+    "priority": "P1",
+    "type": "implementation",
+    "blocker": null,
+    "afterRelease": true
+  }
+]

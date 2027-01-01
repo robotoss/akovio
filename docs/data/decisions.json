@@ -1,0 +1,362 @@
+[
+  {
+    "id": "D-01",
+    "date": "2027-01-01",
+    "title": {
+      "en": "Documentation language",
+      "ru": "Язык документации"
+    },
+    "decision": {
+      "en": "English is the main language, Russian is kept in parallel from day one.",
+      "ru": "Основной язык — английский, русский ведём параллельно с первого дня."
+    },
+    "ownerWords": "EN/RU сразу основной EN",
+    "status": "accepted",
+    "adr": null
+  },
+  {
+    "id": "D-02",
+    "date": "2027-01-01",
+    "title": {
+      "en": "Documentation sections",
+      "ru": "Разделы документации"
+    },
+    "decision": {
+      "en": "Three sections: for users, for developers, project.",
+      "ru": "Три раздела: для пользователей, для разработчиков и о проекте."
+    },
+    "ownerWords": "Три раздела",
+    "status": "accepted",
+    "adr": "0001"
+  },
+  {
+    "id": "D-03",
+    "date": "2027-01-01",
+    "title": {
+      "en": "Conversation mode in the first release",
+      "ru": "Разговор вдвоём в первом релизе"
+    },
+    "decision": {
+      "en": "Reliable turn-by-turn A/B is required. Auto direction ships if it passes tests. Overlapping speech is researched and does not block the release.",
+      "ru": "Надёжный перевод по очереди (A/B) обязателен. Автоматический выбор направления включаем, если он пройдёт тесты. Одновременную речь исследуем, но релиз из-за неё не задерживаем."
+    },
+    "ownerWords": "Надёжно по очереди",
+    "status": "accepted",
+    "adr": "0004"
+  },
+  {
+    "id": "D-04",
+    "date": "2027-01-01",
+    "title": {
+      "en": "Test devices",
+      "ru": "Устройства для тестов"
+    },
+    "decision": {
+      "en": "Available: a regular iPhone, an Android phone, an Android Fold/Flip. No iPhone Duo or iPad: those are checked in the simulator only.",
+      "ru": "Есть обычный iPhone, Android-телефон и Android Fold/Flip. iPhone Duo и iPad нет, поэтому их проверяем только в симуляторе."
+    },
+    "ownerWords": "Обычный iPhone, Android-телефон, Android Fold / Flip",
+    "status": "accepted",
+    "adr": null
+  },
+  {
+    "id": "D-05",
+    "date": "2027-01-01",
+    "title": {
+      "en": "Uncertain speech",
+      "ru": "Неуверенно распознанная речь"
+    },
+    "decision": {
+      "en": "Auctions are an example, not the product's limit. For unclear speech the app still says what it heard, with a spoken hedge such as “roughly” or “something like”.",
+      "ru": "Аукцион — только пример, продукт им не ограничен. Если речь неразборчива, приложение всё равно говорит, что услышало, но с оговоркой: «вроде», «примерно», «что-то подобное»."
+    },
+    "ownerWords": "ставка была как пример использования и начальная необходимость но не должна им ограничвется на анепонтых вещеая гвоорить вроде или что т оподобное что и не веверн но сумма есть",
+    "status": "accepted",
+    "adr": "0002"
+  },
+  {
+    "id": "D-06",
+    "date": "2027-01-01",
+    "title": {
+      "en": "Size limit",
+      "ru": "Лимит размера"
+    },
+    "decision": {
+      "en": "The app itself is up to 200 MB; with models and everything else, up to 1 GB in total.",
+      "ru": "Само приложение — до 200 МБ, вместе с моделями и всем остальным — до 1 ГБ."
+    },
+    "ownerWords": "само приложение 200 мб модели и все остально до 1 GB вместе",
+    "status": "accepted",
+    "adr": "0003"
+  },
+  {
+    "id": "D-07",
+    "date": "2027-01-01",
+    "title": {
+      "en": "Claims about Greek and Cypriot",
+      "ru": "Что говорим о греческом и кипрском"
+    },
+    "decision": {
+      "en": "Support is described as approximate. The app says openly that mistakes happen and asks people to report them.",
+      "ru": "Пишем, что поддержка приблизительная. Честно предупреждаем, что бывают ошибки, и просим о них сообщать."
+    },
+    "ownerWords": "да мы заявляем примерно и честно указываем заметеили ошибку сообщие и что могут быть не точности",
+    "status": "accepted",
+    "adr": "0005"
+  },
+  {
+    "id": "D-08",
+    "date": "2027-01-01",
+    "title": {
+      "en": "Where tasks are kept",
+      "ru": "Где ведём задачи"
+    },
+    "decision": {
+      "en": "Files in this repository; the site builds its tables from them.",
+      "ru": "В файлах этого репозитория; сайт строит таблицы из них."
+    },
+    "ownerWords": "Файлы в репозитории",
+    "status": "accepted",
+    "adr": "0001"
+  },
+  {
+    "id": "D-09",
+    "date": "2027-01-01",
+    "title": {
+      "en": "License and brand",
+      "ru": "Лицензия и бренд"
+    },
+    "decision": {
+      "en": "The source is open under Apache-2.0. We publish the store apps under our own brand; the license does not cover the Akovio name and logo, so a fork needs its own (TRADEMARK.md).",
+      "ru": "Код открыт по лицензии Apache-2.0. Приложения в магазинах публикуем под своим брендом. На имя и логотип Akovio лицензия не распространяется, поэтому форку нужны свои (TRADEMARK.md)."
+    },
+    "ownerWords": "наша лицензия что продукт опен сорс но мы опубликуем в сторах под сбобой",
+    "status": "accepted",
+    "adr": null
+  },
+  {
+    "id": "D-10",
+    "date": "2027-01-01",
+    "title": {
+      "en": "The 1 GB limit applies to one language pair",
+      "ru": "1 ГБ — лимит на одну пару языков"
+    },
+    "decision": {
+      "en": "The app plus the spoken and the target language stay within 1 GB. Each language downloads separately, and extra languages may go beyond the limit. Refines D-06.",
+      "ru": "Приложение, исходный язык и язык перевода вместе занимают не больше 1 ГБ. Каждый язык скачивается отдельно; с дополнительными языками можно выйти за лимит. Уточняет D-06."
+    },
+    "ownerWords": "по замерам если на каждый язык разные модели загружаются можно и больше размер главнео что бы 2 языка не правышали то что поисывали исходный и для перевода",
+    "status": "accepted",
+    "adr": "0003"
+  },
+  {
+    "id": "D-11",
+    "date": "2027-01-01",
+    "title": {
+      "en": "Speed and context",
+      "ru": "Скорость и контекст"
+    },
+    "decision": {
+      "en": "Speak clause by clause with a 2–3 s lag. Keep a few previous phrases in memory, so a mistake stays in one fragment.",
+      "ru": "Переводим по частям фразы, с отставанием 2–3 с. Помним несколько прошлых фраз, чтобы ошибка не выходила за пределы одного фрагмента."
+    },
+    "ownerWords": "наверное 2-3 секунды но контекст как будто держать по предлоажениям или чуть больше что бы понимать больше [...] что бы условно даже если ошибки были то моментами а не целиком",
+    "status": "accepted",
+    "adr": "0007"
+  },
+  {
+    "id": "D-12",
+    "date": "2027-01-01",
+    "title": {
+      "en": "Mistakes already spoken",
+      "ru": "Ошибки, которые уже прозвучали"
+    },
+    "decision": {
+      "en": "Correct aloud only numbers and negations; everything else on screen.",
+      "ru": "Вслух поправляем только числа и отрицания, остальное исправляем на экране."
+    },
+    "ownerWords": "Поправка важного",
+    "status": "accepted",
+    "adr": "0007"
+  },
+  {
+    "id": "D-13",
+    "date": "2027-01-01",
+    "title": {
+      "en": "Voices and licenses",
+      "ru": "Голоса и лицензии"
+    },
+    "decision": {
+      "en": "Each language uses its own best voice, downloaded separately; the app holds only engines. Non-commercial voices are allowed: the project is free and has no monetization.",
+      "ru": "У каждого языка свой лучший голос, он скачивается отдельно; в самом приложении только движки. Голоса с некоммерческой лицензией брать можно: проект бесплатный и на нём не зарабатывают."
+    },
+    "ownerWords": "может голоса раздельные лучшие в совем языке [...] апка может стать хоть 10 гигов если выкачет все языки и это ок; у нас не комерческое отрытое ПО",
+    "status": "accepted",
+    "adr": "0008"
+  },
+  {
+    "id": "D-14",
+    "date": "2027-01-01",
+    "title": {
+      "en": "First release: one language at a time",
+      "ru": "Первый релиз: один язык за раз"
+    },
+    "decision": {
+      "en": "Plain single-language speech comes first. Greek mixed with English is recorded as technical debt for later.",
+      "ru": "Сначала — речь на одном языке. Греческий вперемешку с английским записали как технический долг на будущее."
+    },
+    "ownerWords": "Первое что чистый язык но описываем тех долг на будущее",
+    "status": "accepted",
+    "adr": null
+  },
+  {
+    "id": "D-15",
+    "date": "2027-01-01",
+    "title": {
+      "en": "Where packs are stored",
+      "ru": "Где лежат языковые пакеты"
+    },
+    "decision": {
+      "en": "Download through the stores, with a full master copy on GitHub so the source can be switched.",
+      "ru": "Скачиваем через магазины, а полная эталонная копия лежит на GitHub, чтобы источник можно было сменить."
+    },
+    "ownerWords": "через магазины желательно там хорошо работает но я бы хранил в github выгружал сторы но как потом для смены было и в github все",
+    "status": "accepted",
+    "adr": "0008"
+  },
+  {
+    "id": "D-16",
+    "date": "2027-01-01",
+    "title": {
+      "en": "Sync for fast speech",
+      "ru": "Sync для быстрой речи"
+    },
+    "decision": {
+      "en": "A separate switch. On: the voice speeds up to keep pace, at most 1.25x. Off: normal tempo. Nothing is dropped.",
+      "ru": "Отдельный переключатель. Включён — голос ускоряется, чтобы успевать, но не больше чем в 1,25 раза. Выключен — говорит в обычном темпе. Ничего не пропускаем."
+    },
+    "ownerWords": "вариант A но так отдельная функция sync или что то подобное если отмечено то ускоряем",
+    "status": "accepted",
+    "adr": "0007"
+  },
+  {
+    "id": "D-17",
+    "date": "2027-01-01",
+    "title": {
+      "en": "Supported phones",
+      "ru": "Какие телефоны поддерживаем"
+    },
+    "decision": {
+      "en": "As many as possible. Working target: iOS 17 and Android 10; the final minimum is set after measurements.",
+      "ru": "Как можно больше. Пока ориентируемся на iOS 17 и Android 10, окончательно решим после замеров."
+    },
+    "ownerWords": "Как можно больше",
+    "status": "accepted",
+    "adr": "0008"
+  },
+  {
+    "id": "D-18",
+    "date": "2027-01-01",
+    "title": {
+      "en": "What comes first",
+      "ru": "С чего начинаем"
+    },
+    "decision": {
+      "en": "Listening in headphones, with the phone on a table or in the hand, about 1–2 m from the speaker. Conversation follows.",
+      "ru": "С живого перевода в наушниках: телефон на столе или в руке, до говорящего около 1–2 м. Потом — разговор вдвоём."
+    },
+    "ownerWords": "Слушаю в наушниках; На столе или в руке",
+    "status": "accepted",
+    "adr": null
+  },
+  {
+    "id": "D-19",
+    "date": "2027-01-01",
+    "title": {
+      "en": "Test speech",
+      "ru": "Речь для тестов"
+    },
+    "decision": {
+      "en": "YouTube recordings with subtitles, plus our own checks of whether phrases and context were understood. Subtitles need not be human-made, so each reference shows who or what checked it. Our added rule: links and time codes only, no copies of the videos.",
+      "ru": "Берём записи с YouTube с субтитрами и сами проверяем, поняты ли фразы и контекст. Субтитры может сделать и не человек, поэтому у каждого эталона указано, кто или что его проверяло. От себя добавили: храним только ссылки и таймкоды, видео не копируем."
+    },
+    "ownerWords": "видео с субтитрами но не только от человека мы можем сами проверять переводы фраз и понимать тот контектс или нет вытаскивая текст",
+    "status": "accepted",
+    "adr": null
+  },
+  {
+    "id": "D-20",
+    "date": "2027-01-01",
+    "title": {
+      "en": "Publishing this site",
+      "ru": "Публикация этого сайта"
+    },
+    "decision": {
+      "en": "GitHub builds the site and publishes it to GitHub Pages every time changes reach main.",
+      "ru": "GitHub собирает сайт и публикует его на GitHub Pages каждый раз, когда изменения попадают в main."
+    },
+    "ownerWords": "да должен быть pipline что бы собиралось когда в main попадает GitHub Pages",
+    "status": "accepted",
+    "adr": null
+  },
+  {
+    "id": "D-21",
+    "date": "2027-01-01",
+    "title": {
+      "en": "Starting conditions",
+      "ru": "Условия, с которых начинаем"
+    },
+    "decision": {
+      "en": "iOS first. Our code is under Apache-2.0. History keeps only text, never audio. History export comes after the first release.",
+      "ru": "Сначала iOS. Наш код — под Apache-2.0. В истории только текст, звук не храним никогда. Экспорт истории — после первого релиза."
+    },
+    "ownerWords": "q-17 так и хотел это не диктофон в истории храним тока уже расшифровку в виде текста",
+    "status": "accepted",
+    "adr": null
+  },
+  {
+    "id": "D-22",
+    "date": "2027-01-01",
+    "title": {
+      "en": "Two possible numbers and language labels",
+      "ru": "Два возможных числа и пометки языков"
+    },
+    "decision": {
+      "en": "If it is unclear which of two numbers was said, the app speaks both with a hedge. Languages are labelled checked, approximate or experimental.",
+      "ru": "Если непонятно, какое из двух чисел прозвучало, озвучиваем оба с оговоркой. Языки помечаем «проверен», «приблизительно» или «экспериментально»."
+    },
+    "ownerWords": "Если непонятно, какое из двух чисел прозвучало, озвучиваем оба с оговоркой. да; Языки помечаем «проверен», «приблизительно» или «экспериментально». ок",
+    "status": "accepted",
+    "adr": "0005"
+  },
+  {
+    "id": "D-23",
+    "date": "2027-01-01",
+    "title": {
+      "en": "Greek first, the Cypriot dialect later",
+      "ru": "Сначала греческий, кипрский диалект потом"
+    },
+    "decision": {
+      "en": "We start with standard Greek and may work on the Cypriot dialect afterwards. Until then Cypriot is labelled experimental.",
+      "ru": "Сначала делаем обычный греческий, кипрский диалект, возможно, доработаем потом. До этого он с пометкой «экспериментально»."
+    },
+    "ownerWords": "Кипрский сначала «экспериментально ну делаем греческий потмо может дорбатываем даалектом",
+    "status": "accepted",
+    "adr": "0005"
+  },
+  {
+    "id": "D-24",
+    "date": "2027-01-01",
+    "title": {
+      "en": "Questions to the owner at every step",
+      "ru": "Вопросы владельцу на каждом шаге"
+    },
+    "decision": {
+      "en": "Each step starts with a round of questions to the owner about that step. No more questions in step 0.",
+      "ru": "Каждый шаг начинаем с вопросов владельцу по этому шагу. На шаге 0 больше не спрашиваем."
+    },
+    "ownerWords": "давай гриллинг ан каждом этапе запускать тогда сейчас на 0 не будем",
+    "status": "accepted",
+    "adr": null
+  }
+]

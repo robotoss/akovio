@@ -1,0 +1,262 @@
+[
+  {
+    "id": "R01",
+    "priority": "P0",
+    "title": {
+      "en": "Continuous offline simultaneous translation into headphones",
+      "ru": "Непрерывный синхронный перевод в наушниках без интернета"
+    },
+    "sprint": "S4",
+    "page": "/dev/architecture/data-flow"
+  },
+  {
+    "id": "R02",
+    "priority": "P0",
+    "title": {
+      "en": "Two-way A↔B on one phone with direction switching",
+      "ru": "Перевод в обе стороны (A↔B) на одном телефоне, направление можно менять"
+    },
+    "sprint": "S5",
+    "page": "/dev/research/conversation"
+  },
+  {
+    "id": "R03",
+    "priority": "P0 research",
+    "title": {
+      "en": "Two directions at once when speech overlaps",
+      "ru": "Перевод в обе стороны сразу, когда люди говорят одновременно"
+    },
+    "sprint": "S1",
+    "page": "/dev/research/conversation"
+  },
+  {
+    "id": "R04",
+    "priority": "P0",
+    "title": {
+      "en": "Manual language choice, automatic suggestion, manual correction",
+      "ru": "Язык выбирает человек, приложение подсказывает, выбор можно исправить"
+    },
+    "sprint": "S5",
+    "page": "/dev/research/conversation"
+  },
+  {
+    "id": "R05",
+    "priority": "P1",
+    "title": {
+      "en": "Mixed languages inside one phrase (EL+EN)",
+      "ru": "Два языка вперемешку в одной фразе (EL+EN)"
+    },
+    "sprint": "S10",
+    "page": "/dev/research/translation-quality#mixed-languages"
+  },
+  {
+    "id": "R06",
+    "priority": "P0",
+    "title": {
+      "en": "Audio, audio + text, text only, transcription only",
+      "ru": "Голос, голос и текст, только текст или только распознавание"
+    },
+    "sprint": "S4",
+    "page": "/dev/design/"
+  },
+  {
+    "id": "R07",
+    "priority": "P0/P1",
+    "title": {
+      "en": "Available microphones, outputs and several natural voices",
+      "ru": "Доступные микрофоны и выходы звука, несколько естественных голосов"
+    },
+    "sprint": "S4",
+    "page": "/dev/architecture/audio"
+  },
+  {
+    "id": "R08",
+    "priority": "P0",
+    "title": {
+      "en": "KMP shared logic; SwiftUI/UIKit and Android Views; no Compose",
+      "ru": "Общая логика на KMP; интерфейс на SwiftUI/UIKit и Android Views; без Compose"
+    },
+    "sprint": "S3",
+    "page": "/dev/adr/0006-shared-core"
+  },
+  {
+    "id": "R09",
+    "priority": "P0",
+    "title": {
+      "en": "No backend, cloud inference, analytics, ads, accounts or paid features",
+      "ru": "Никакого сервера, облачных моделей, аналитики, рекламы, аккаунтов и платных функций"
+    },
+    "sprint": "S9",
+    "page": "/dev/privacy/"
+  },
+  {
+    "id": "R10",
+    "priority": "P0",
+    "title": {
+      "en": "Separate model delivery, offline after installation",
+      "ru": "Модели скачиваются отдельно, после установки интернет не нужен"
+    },
+    "sprint": "S4",
+    "page": "/dev/architecture/model-packs"
+  },
+  {
+    "id": "R11",
+    "priority": "P0",
+    "title": {
+      "en": "Encrypted local history: enable, view, delete",
+      "ru": "Зашифрованная история на телефоне: включить, посмотреть, удалить"
+    },
+    "sprint": "S7",
+    "page": "/dev/privacy/"
+  },
+  {
+    "id": "R12",
+    "priority": "P0",
+    "title": {
+      "en": "Open GitHub repository, free store apps, license audit",
+      "ru": "Открытый репозиторий на GitHub, бесплатные приложения в магазинах, проверка лицензий"
+    },
+    "sprint": "S9",
+    "page": "/dev/release/"
+  },
+  {
+    "id": "R13",
+    "priority": "P0",
+    "title": {
+      "en": "A list of every permission, with evidence for store review",
+      "ru": "Список всех разрешений и доказательства для проверки в магазинах"
+    },
+    "sprint": "S9",
+    "page": "/dev/privacy/#permissions"
+  },
+  {
+    "id": "R14",
+    "priority": "P0",
+    "title": {
+      "en": "Fresh deep research before choosing models",
+      "ru": "Свежее подробное исследование до выбора моделей"
+    },
+    "sprint": "S0",
+    "page": "/dev/research/"
+  },
+  {
+    "id": "R15",
+    "priority": "P0",
+    "title": {
+      "en": "iPhone Duo, Fold/Flip, tablets, multi-window",
+      "ru": "iPhone Duo, Fold/Flip, планшеты, несколько окон"
+    },
+    "sprint": "S8",
+    "page": "/dev/design/adaptive"
+  },
+  {
+    "id": "R16",
+    "priority": "P0/P1",
+    "title": {
+      "en": "Separate native UX on each OS",
+      "ru": "На каждой ОС свой нативный интерфейс"
+    },
+    "sprint": "S8",
+    "page": "/dev/design/adaptive#platforms"
+  },
+  {
+    "id": "R17",
+    "priority": "P0",
+    "title": {
+      "en": "Shared screen, two panes, no break when the phone folds or the window resizes",
+      "ru": "Экран на двоих, две панели; ничего не прерывается, когда телефон складывают или меняют размер окна"
+    },
+    "sprint": "S5",
+    "page": "/dev/architecture/session-lifecycle"
+  },
+  {
+    "id": "R18",
+    "priority": "P0",
+    "title": {
+      "en": "Documentation, ADRs, backlog and verifiable checkpoints",
+      "ru": "Документация, ADR, список задач и проверяемые контрольные точки"
+    },
+    "sprint": "S0",
+    "page": "/dev/workflow/"
+  },
+  {
+    "id": "R19",
+    "priority": "P0 research",
+    "title": {
+      "en": "Contextual translation, slang, idioms, dialects, terminology",
+      "ru": "Перевод с учётом контекста, сленга, идиом, диалектов и терминов"
+    },
+    "sprint": "S1",
+    "page": "/dev/research/translation-quality"
+  },
+  {
+    "id": "R20",
+    "priority": "P0 research",
+    "title": {
+      "en": "Repair of speech recognition errors",
+      "ru": "Исправление ошибок распознавания речи"
+    },
+    "sprint": "S5",
+    "page": "/dev/research/translation-quality"
+  },
+  {
+    "id": "R21",
+    "priority": "P0",
+    "title": {
+      "en": "No invented facts; protect numbers, names, negations",
+      "ru": "Ничего не выдумывать; беречь числа, имена и отрицания"
+    },
+    "sprint": "S3",
+    "page": "/dev/architecture/uncertainty"
+  },
+  {
+    "id": "R22",
+    "priority": "P0 research",
+    "title": {
+      "en": "Compare small LLMs, robust MT and direct speech translation",
+      "ru": "Сравнить малые LLM, устойчивый к ошибкам MT и прямой перевод речи"
+    },
+    "sprint": "S1",
+    "page": "/dev/research/translation-quality"
+  },
+  {
+    "id": "R23",
+    "priority": "P0",
+    "title": {
+      "en": "Monorepo, replaceable engines, UDF/MVI, native adapters",
+      "ru": "Один репозиторий, сменные движки, UDF/MVI, нативные адаптеры"
+    },
+    "sprint": "S3",
+    "page": "/dev/architecture/#modules"
+  },
+  {
+    "id": "R24",
+    "priority": "P0",
+    "title": {
+      "en": "Skills, questions to the owner, recorded decisions, skeptical review",
+      "ru": "Скилы, вопросы владельцу, записанные решения, придирчивое ревью"
+    },
+    "sprint": "S0",
+    "page": "/dev/workflow/"
+  },
+  {
+    "id": "R25",
+    "priority": "P0",
+    "title": {
+      "en": "Full task lifecycle and step checkpoints, with rework",
+      "ru": "Полный путь задачи и контрольные точки шагов с возвратом на доработку"
+    },
+    "sprint": "S0",
+    "page": "/dev/workflow/"
+  },
+  {
+    "id": "R26",
+    "priority": "P0",
+    "title": {
+      "en": "GitHub Actions, meaningful tests, targeted mutation tests",
+      "ru": "GitHub Actions, осмысленные тесты, точечные мутационные тесты"
+    },
+    "sprint": "S3",
+    "page": "/dev/quality/"
+  }
+]
