@@ -243,7 +243,8 @@
     "evidence": [
       "/dev/research/first-run",
       "/dev/research/live-speech",
-      "/dev/research/short-pieces"
+      "/dev/research/short-pieces",
+      "/dev/research/earlier-phrases"
     ],
     "priority": "P0",
     "type": "spike",

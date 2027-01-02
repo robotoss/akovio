@@ -24,7 +24,7 @@ All of them are in [Decisions and questions](/project/decisions). [What we use a
 
 1. **Answer the questions** for [step 1](/dev/research/experiments). The other [open questions](/project/decisions#open-questions) wait for their steps.
 2. **Approve the list of files** before any model is downloaded.
-3. **Finish listening to the Greek voices**: only one of seven is rated.
+3. **Connect the iPhone and the Xiaomi** so that we can test voices on them.
 
 At the end of the step the owner chooses the set of models. Once the docs reach `main`, the site publishes itself.
 

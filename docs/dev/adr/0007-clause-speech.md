@@ -28,7 +28,7 @@ None of these tests used Greek or a phone.
 
 ## Consequences
 
-- TinyTranslate accepts no context today. S1 compares three ways to add it: joining the previous phrase to the input, fine-tuning, and another engine.
+- TinyTranslate accepts no context today. S1 compares three ways to add it: joining the previous phrase to the input, fine-tuning, and another engine. The first [has been tested](/dev/research/earlier-phrases): it helps, and we suggest one earlier phrase.
 - If context gives no gain for our languages in S1, it is used only for checks, not for translation.
 - Every spoken clause keeps its ID, so a correction can point to it.
 

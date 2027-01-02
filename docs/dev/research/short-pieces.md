@@ -69,7 +69,7 @@ Firefox, through English, every piece on its own. chrF on the same other speaker
 | ES→EN | 60.3 | 58.4 | 57.5 |
 | RU→EN | 62.7 | 60.9 | 59.3 |
 
-Translation loses more than recognition, because it does not see the whole sentence.
+Translation loses more than recognition, because it does not see the whole sentence. [One earlier phrase](/dev/research/earlier-phrases) wins back part of the loss.
 
 ## What we learned
 
@@ -80,7 +80,6 @@ Translation loses more than recognition, because it does not see the whole sente
 ## What is open
 
 1. How long may a piece be: 6 s for a better translation or 4 s for a shorter wait. The owner decides after hearing both.
-2. Translating a piece together with the phrase before it.
-3. Live conversation with its own pauses and interruptions.
+2. Live conversation with its own pauses and interruptions.
 
 Script: `benchmarks/chunk_bench.py`.
