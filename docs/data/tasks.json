@@ -405,11 +405,13 @@
     "requirements": [
       "R14"
     ],
-    "status": "TODO",
+    "status": "IN_PROGRESS",
     "dependsOn": [
       "S1-01"
     ],
-    "evidence": [],
+    "evidence": [
+      "/dev/research/phone-test"
+    ],
     "priority": "P0",
     "type": "spike",
     "blocker": null

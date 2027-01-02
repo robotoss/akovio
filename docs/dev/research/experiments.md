@@ -25,7 +25,7 @@ flowchart TB
 | # | Experiment | Result | Task |
 |---|---|---|---|
 | 1 | Build the test bench: one script, the same recordings, any set of models | Results in files that can be reproduced | S1-01 |
-| 2 | Launch every candidate briefly on an iPhone and an Android phone (D-35) | Which phone each model needs; speed, memory and warming | S1-10 |
+| 2 | Launch every candidate briefly on an iPhone and an Android phone (D-35) | Which phone each model needs; speed, memory and warming, see the [first results](/dev/research/phone-test) | S1-10 |
 | 3 | Recognition of Greek, Russian, English and Spanish (D-25): clean, noisy, far microphone | Errors per language, lost numbers and negations | S1-02 |
 | 4 | Translation of the correct text, then of the recognized text | How much each part gets wrong; direct or through English | S1-02 |
 | 5 | The same with 0, 1, 2 and 3 previous phrases | Whether context helps our languages | S1-02 |

@@ -583,5 +583,125 @@
     "ownerWords": "Движки и записи / Около 2 ГБ в папку проекта вне git, с мелкими зависимостями. Ставлю и запускаю тест",
     "status": "accepted",
     "adr": null
+  },
+  {
+    "id": "D-40",
+    "date": "2027-01-02",
+    "title": {
+      "en": "Test app for phones",
+      "ru": "Приложение для теста на телефонах"
+    },
+    "decision": {
+      "en": "A separate temporary app, Akovio Bench, in benchmarks/phone. It is built like the future product: shared Kotlin, SwiftUI, Android Views. After step 2 the parts that worked move to app/, the rest is deleted.",
+      "ru": "Отдельное временное приложение Akovio Bench в benchmarks/phone. Устроено как будущий продукт: общий Kotlin, SwiftUI, Android Views. После шага 2 удачные части переносим в app/, остальное удаляем."
+    },
+    "ownerWords": "Отдельный, но по лекалам",
+    "status": "accepted",
+    "adr": null
+  },
+  {
+    "id": "D-41",
+    "date": "2027-01-02",
+    "title": {
+      "en": "First models on phones",
+      "ru": "Какие модели запускаем на телефонах первыми"
+    },
+    "decision": {
+      "en": "TinyASR, Cohere Nano, GigaAM, Firefox and TinyTranslate. The phone builds of sherpa-onnx for GigaAM are downloaded only after the owner sees the list of files. The other candidates follow later (D-36 stays).",
+      "ru": "TinyASR, Cohere Nano, GigaAM, Firefox и TinyTranslate. Сборки sherpa-onnx под телефоны для GigaAM скачиваем только после того, как владелец увидит список файлов. Остальные кандидаты позже (D-36 остаётся)."
+    },
+    "ownerWords": "Пять лидеров",
+    "status": "accepted",
+    "adr": null
+  },
+  {
+    "id": "D-42",
+    "date": "2027-01-02",
+    "title": {
+      "en": "Load in the first phone test",
+      "ru": "Нагрузка в первом тесте на телефонах"
+    },
+    "decision": {
+      "en": "A short run of every model, then 10 minutes in a row for chains of recognition and translation. The 60-minute run stays in S1-07.",
+      "ru": "Короткий прогон каждой модели, затем 10 минут подряд для связок распознавания с переводом. Прогон на 60 минут остаётся в S1-07."
+    },
+    "ownerWords": "Короткая и 10 минут",
+    "status": "accepted",
+    "adr": null
+  },
+  {
+    "id": "D-43",
+    "date": "2027-01-02",
+    "title": {
+      "en": "The oldest phones first",
+      "ru": "Сначала самые старые телефоны"
+    },
+    "decision": {
+      "en": "The first test runs on the owner's oldest iPhone and oldest Android phone, a Xiaomi. Their models are written down once they are connected. The phones of D-27 come after them.",
+      "ru": "Первый тест идёт на самых старых телефонах владельца: iPhone и Xiaomi. Их модели запишем, когда они будут подключены. Телефоны из D-27 — после них."
+    },
+    "ownerWords": "Iphone и Xiaomi  как они будут подключены  сообщу сможешь их протестить это самые старые устрйоства что у меня есть",
+    "status": "accepted",
+    "adr": null
+  },
+  {
+    "id": "D-44",
+    "date": "2027-01-02",
+    "title": {
+      "en": "Recordings only, no microphone",
+      "ru": "Только записи, без микрофона"
+    },
+    "decision": {
+      "en": "The first phone test plays the same public recordings from files. The app does not ask for the microphone.",
+      "ru": "В первом тесте на телефонах модели слушают одни и те же общедоступные записи из файлов. Доступ к микрофону приложение не просит."
+    },
+    "ownerWords": "Только файлы",
+    "status": "accepted",
+    "adr": null
+  },
+  {
+    "id": "D-45",
+    "date": "2027-01-02",
+    "title": {
+      "en": "If an old phone can't cope",
+      "ru": "Если старый телефон не тянет"
+    },
+    "decision": {
+      "en": "A model that does not start or is too slow on the oldest phones is tried on a newer one, and we write down which phone it needs. It is dropped only if the newer phone can't cope either.",
+      "ru": "Модель, которая не запустилась или слишком медленна на самых старых телефонах, пробуем на более новом и записываем, с какого устройства она работает. Вычёркиваем, только если не тянет и он."
+    },
+    "ownerWords": "Проверить на новом",
+    "status": "accepted",
+    "adr": null
+  },
+  {
+    "id": "D-46",
+    "date": "2027-01-02",
+    "title": {
+      "en": "GigaAM through transcribe.cpp",
+      "ru": "GigaAM через transcribe.cpp"
+    },
+    "decision": {
+      "en": "For phones GigaAM v4 is taken as gigaam-v4-e2e-rnnt-Q8_0.gguf (255 MB, MIT) and runs on transcribe.cpp, the engine of Cohere Nano. sherpa-onnx is not downloaded for it.",
+      "ru": "Для телефонов берём GigaAM v4 в файле gigaam-v4-e2e-rnnt-Q8_0.gguf (255 МБ, MIT). Она работает на transcribe.cpp, движке Cohere Nano. sherpa-onnx для неё не скачиваем."
+    },
+    "ownerWords": "Да, 255 МБ",
+    "status": "accepted",
+    "adr": null
+  },
+  {
+    "id": "D-47",
+    "date": "2027-01-02",
+    "title": {
+      "en": "No run without a charger for now",
+      "ru": "Прогон без кабеля пока пропускаем"
+    },
+    "decision": {
+      "en": "The 10-minute run without a cable is skipped. Battery use and heat without a charger stay NOT_RUN and are measured in the 60-minute runs of S1-07.",
+      "ru": "10-минутный прогон без кабеля пропускаем. Расход батареи и нагрев без зарядки остаются NOT_RUN, их измерим в прогонах на 60 минут в S1-07."
+    },
+    "ownerWords": "Скип без кабеля",
+    "status": "accepted",
+    "adr": null
   }
 ]

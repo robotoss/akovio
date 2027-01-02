@@ -89,16 +89,17 @@ Accuracy measures are on [Test speech](/dev/quality/corpus). There is no univers
 
 ## Device matrix {#devices}
 
-These are the devices to check, the manual scenarios and the adaptive layout requirements for a release. Every result is currently **NOT RUN**.
+These are the devices to check, the manual scenarios and the adaptive layout requirements for a release. Almost every result is **NOT RUN**; two phones have had their first model runs.
 
 ### What is available
 
 | Device | Access | Result |
 |---|---|---|
-| iPhone 14 Pro Max | Physical | NOT RUN |
+| iPhone 14 Pro Max | Physical | [Short and 10-minute runs](/dev/research/phone-test) |
 | iPhone 17 Pro Max | Physical | NOT RUN |
 | Google Pixel 9 | Physical | NOT RUN |
 | Samsung Galaxy Z Fold5 | Physical | NOT RUN |
+| Xiaomi Redmi Note 10, 4 GB of memory, Android 12 (D-43) | Physical | [Short and 10-minute runs](/dev/research/phone-test) |
 | iPhone Duo | Simulator only | NOT RUN |
 | iPad | Simulator only | NOT RUN |
 
