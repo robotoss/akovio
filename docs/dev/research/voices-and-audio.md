@@ -1,6 +1,6 @@
 # Voices and audio
 
-As of 2027-01-01 we found no voice that covers Greek, Russian and English with clear terms, proven speed on a phone and continuing support. Supertonic 3 is still the only compact candidate for all three, but its maker has archived it. The owner therefore chose a separate best voice for each language, and allowed non-commercial ones ([ADR 0008](/dev/adr/0008-language-packs)). Below: voices, output delay, background work and model delivery. Our first run of the voices on a Mac is [below](#first-run-of-the-voices); the rest we have not measured ourselves.
+As of 2027-01-01 we found no voice that covers Greek, Russian and English with clear terms, proven speed on a phone and continuing support. Supertonic 3 is still the only compact candidate for all three, but its maker has archived it. The owner therefore chose a separate best voice for each language, and allowed non-commercial ones ([ADR 0008](/dev/adr/0008-language-packs)). Below: voices, output delay, background work and model delivery. Our first run of the voices on a Mac is [below](#first-run-of-the-voices), speed on phones is [here](/dev/research/phone-test#voices); the rest we have not measured ourselves.
 
 ## First run of the voices
 
@@ -22,7 +22,7 @@ Then TinyASR listened to the voices. Voices of one language differ little in mis
 - **Numbers are better turned into words by our own code.** Only Silero said “2 tablets” with the right Russian form, because it was given the number as a word.
 - **In Greek** “7:45” was understood with only one of the seven voices on the listening page. Whether the voice or the recognizer is wrong is unknown.
 
-`NOT_RUN`: Pocket TTS in Spanish (the license of the ready voice sample is not stated), Kokoro (needs MediaPipe, which sends usage statistics to Google by default), system voices, any phone, time to first sound inside a phrase.
+`NOT_RUN`: Pocket TTS in Spanish (the license of the ready voice sample is not stated), Kokoro (needs MediaPipe, which sends usage statistics to Google by default), system voices. Speed on phones and time to first sound are in the [phone test](/dev/research/phone-test#voices).
 
 Greek Pocket TTS was given two voice samples from its authors, `eleni` and `kostas`. They say these are Mozilla Common Voice recordings (CC0). The model runs through our own code, so it may sound different in the authors’ version.
 
@@ -43,7 +43,7 @@ The owner does not speak Greek and asked us to choose by an automatic check (D-4
 
 The other seven Supertonic voices got 5.6 to 8.5%. The phrases hold only about 200 words, so a gap of 1–2 points settles nothing: 8 and 6 are equal. The check shows how clear a voice is, not how pleasant. The Greek voices have no long pauses inside a phrase, which the owner disliked in other languages: the longest is 0.46 s.
 
-Supertonic is the slowest of our engines. If it cannot keep up on a phone, the fallback is Pocket TTS, kostas.
+Supertonic is the slowest of our engines. On phones [five steps instead of eight](/dev/research/phone-test#voices) are enough for it. Pocket TTS cannot replace it on a weak phone, because it falls behind there.
 
 ## Voices for Greek, Russian and English
 

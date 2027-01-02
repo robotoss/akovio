@@ -27,9 +27,22 @@ In the tables, **ready** means the engine has an official build for the system, 
 | [Parakeet Redux, int4](https://huggingface.co/moondream/parakeet-redux) | EL RU EN ES | 388 MB | ready / ready | Claimed Greek error 32%, so mostly for the other three |
 | [TranscribePsy2 0.6B, q4](https://huggingface.co/qvac/TranscribePsy2-0.6B) | EL RU EN ES | 431 MB | adapt / adapt | Does not stream |
 | [GigaAM v4](https://huggingface.co/ai-sage/GigaAM-v4) | RU EN | 247 MB | ready / ready | Claimed Russian error 6.0%. This build does not stream |
+| [GigaAM Multilingual v2](https://huggingface.co/handy-computer/gigaam-multilingual-v2-e2e-rnnt-gguf) | RU EN ES | 465 MB | port / port | One pack for 21 languages, DE, FR, IT and PT among them. No Greek. In Russian, level with GigaAM v4 [in quiet](/dev/research/first-run), more accurate [in heavy noise](/dev/research/noise) |
 | [Canary 180M Flash](https://huggingface.co/nvidia/canary-180m-flash) | EN ES | 207 MB | ready / ready | Does not stream |
 
 Second wave: Phonon-2.5 (156 MB), Omnilingual 300M, Greek fine-tunes of Cohere Nano and Whisper small, small streaming Vosk for Russian, Kroko for Spanish. Nemotron 3.5 is slightly over the limit at 677–682 MB, and its Greek is only "adaptation-ready".
+
+### Which languages the big models know, and whether they can be fine-tuned
+
+Of the eight release languages, Cohere Nano knows all but Russian, and GigaAM Multilingual v2 all but Greek. Together they cover all eight. Neither knows Turkish or Ukrainian.
+
+Both can be fine-tuned: their licenses, Apache-2.0 and MIT, allow it. These are the authors' claims; we haven't fine-tuned anything.
+
+| Attempt | Result |
+|---|---|
+| [Turkish, which Cohere Nano did not know](https://huggingface.co/ekremcet/cohere-transcribe-2.0-nano-tr) | 13.5% errors after training on 540 thousand phrases |
+| [Greek, which it already knew](https://huggingface.co/Petrouil/cohere-transcribe-2.0-nano-greek) | 7.56% on FLEURS against 7.38% for the original: no gain there |
+| [GigaAM](https://github.com/salute-developers/GigaAM) | The authors published fine-tuning code. We found no recipe for Multilingual v2 itself |
 
 ## Translation
 

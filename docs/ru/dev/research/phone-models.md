@@ -27,9 +27,22 @@
 | [Parakeet Redux, int4](https://huggingface.co/moondream/parakeet-redux) | EL RU EN ES | 388 МБ | готово / готово | Заявлено 32% ошибок на греческом, поэтому скорее для остальных трёх |
 | [TranscribePsy2 0.6B, q4](https://huggingface.co/qvac/TranscribePsy2-0.6B) | EL RU EN ES | 431 МБ | адаптировать / адаптировать | Не потоковая |
 | [GigaAM v4](https://huggingface.co/ai-sage/GigaAM-v4) | RU EN | 247 МБ | готово / готово | Заявлено 6,0% ошибок на русском. Эта сборка не потоковая |
+| [GigaAM Multilingual v2](https://huggingface.co/handy-computer/gigaam-multilingual-v2-e2e-rnnt-gguf) | RU EN ES | 465 МБ | порт / порт | Один пакет на 21 язык: ещё DE, FR, IT, PT. Греческого нет. На русском [в тишине](/ru/dev/research/first-run) наравне с GigaAM v4, [в сильном шуме](/ru/dev/research/noise) точнее |
 | [Canary 180M Flash](https://huggingface.co/nvidia/canary-180m-flash) | EN ES | 207 МБ | готово / готово | Не потоковая |
 
 Вторая волна: Phonon-2.5 (156 МБ), Omnilingual 300M, дообученные на греческом Cohere Nano и Whisper small, маленькая потоковая Vosk для русского, Kroko для испанского. Nemotron 3.5 немного не влезает (677–682 МБ), а греческий у неё только «готов к дообучению».
+
+### Какие языки знают большие модели и можно ли их дообучить
+
+Из восьми языков релиза Cohere Nano знает все, кроме русского, а GigaAM Multilingual v2 все, кроме греческого. Вместе они закрывают все восемь. Турецкого и украинского нет ни у одной.
+
+Дообучить можно обе: лицензии Apache-2.0 и MIT это разрешают. Ниже заявления авторов, сами мы ничего не дообучали.
+
+| Опыт | Что получилось |
+|---|---|
+| [Турецкий, которого в Cohere Nano не было](https://huggingface.co/ekremcet/cohere-transcribe-2.0-nano-tr) | 13,5% ошибок после обучения на 540 тысячах фраз |
+| [Греческий, который в ней уже был](https://huggingface.co/Petrouil/cohere-transcribe-2.0-nano-greek) | На FLEURS 7,56% против 7,38% у исходной: там лучше не стало |
+| [GigaAM](https://github.com/salute-developers/GigaAM) | Код для дообучения выложили авторы. Рецепта именно для Multilingual v2 не нашли |
 
 ## Перевод
 

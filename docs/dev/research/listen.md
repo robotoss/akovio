@@ -1,6 +1,6 @@
 # Listen to the voices
 
-Here you can compare the voices we are choosing from. Nothing is final: the ratings below come from one person, the project owner, and you may prefer something else.
+Here you can compare the voices we chose from. [The choice is made](/dev/research/step-1-status#voices), but the ratings below come from one person, the project owner, and you may prefer something else.
 
 ::: warning A computer generated all of this speech
 Models made these samples on a Mac on 2027-01-02. No real person said these words, so don't present them as real speech. How pleasant a voice is depends on taste. Native speakers have not checked the Greek and Spanish phrases yet.
@@ -15,7 +15,7 @@ Models made these samples on a Mac on 2027-01-02. No real person said these word
 | Spanish | Supertonic 3 and Pokka Mini (male): 4 each | No clear leader |
 | Greek | Supertonic 3, voice 8 (male) and 4 (female) | The owner does not speak Greek, so an [automatic check](/dev/research/voices-and-audio#the-greek-voice) chose them. The owner gave Piper 1 |
 
-The owner listened without knowing the names. Ratings go from 1 (“can't listen to it”) to 5 (“could listen for an hour”). The voices have not been tried on phones: `NOT_RUN`. For size, speed and licenses see [Voices and audio](/dev/research/voices-and-audio).
+The owner listened without knowing the names. Ratings go from 1 (“can't listen to it”) to 5 (“could listen for an hour”). Three of these engines have run on [two phones](/dev/research/phone-test#voices). For size, speed and licenses see [Voices and audio](/dev/research/voices-and-audio).
 
 ## Russian
 

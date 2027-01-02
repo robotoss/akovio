@@ -3,7 +3,7 @@
 The largest avoidable delay is waiting for a whole sentence. The best plan for Akovio is a cascade: separate models that translate while the person is still talking and speak each finished clause at once. Below are the methods, ranked by benefit, where the delay comes from, and the S1 experiments.
 
 ::: info How to read the numbers
-**Reported** means measured by the authors of the cited paper, on their hardware and languages. **Estimate** is ours and unmeasured. Nothing here was measured by Akovio, and we found no published simultaneous result for Greek → Russian. All links were opened on 2027-01-01.
+**Reported** means measured by the authors of the cited paper, on their hardware and languages. **Estimate** is ours and unmeasured. Our own measurements are [on another page](/dev/research/phone-test), and we found no published simultaneous result for Greek → Russian. All links were opened on 2027-01-01.
 :::
 
 ## What cuts the delay most
@@ -77,6 +77,16 @@ Listeners do not simply want the minimum. In a test with 10 people, five chose 3
 Machines can already be faster than people. At IWSLT 2025, Czech → English, a professional interpreter measured 4.16 s, a student 4.34 s and the CUNI system 1.51 s. Raters who read the growing text scored the system about equal to the student and below the professional ([findings, 2025](https://aclanthology.org/2025.iwslt-1.44/)).
 
 So a median of 2–3 s with correct meaning is human-level. Below about 2 s, every gain must prove that it does not damage meaning.
+
+### The limit we picked {#limit}
+
+**The median is at most 3 s, and 95% of phrases start within 5 s** (D-53). We count from the end of the last word to the first sound of the translation, without the delay of the headphones.
+
+- **3 s** is the middle of the usual lag of interpreters, and listeners in the test above chose it most often.
+- **5 s**: beyond this it clearly gets harder for people. In [an experiment with prompts for interpreters](https://arxiv.org/abs/2201.02792) their speech stayed fluent with prompts up to 3 s late, got much worse at 4 s and was worst at 5 s. That was a test with interpreters, not listeners, so 5 s is our choice, not a proven border.
+- Studies count the delay in different ways, so the comparison is rough. We have asked no listeners of our own except the owner.
+
+The [phone measurements](/dev/research/phone-test#the-whole-translation-with-a-voice) show what passes and what doesn't.
 
 ## Policies: when to translate and when to wait
 

@@ -29,8 +29,9 @@ Share of wrong, missing and extra words, %. Lower is better. All numbers are mea
 | Parakeet Redux, 388 MB | 33.6 | 7.8 | 6.2 | 4.4 |
 | Canary 180M, 207 MB | – | – | 8.5 | 7.0 |
 | GigaAM v4, 247 MB | – | **3.7** | 5.9 | – |
+| GigaAM Multilingual v2, 465 MB | – | **3.5** | 5.1 | 3.0 |
 
-A dash means the model doesn't know the language. In English and Spanish, Cohere Nano and Whisper are equal within chance.
+A dash means the model doesn't know the language. In English and Spanish, Cohere Nano and Whisper are equal within chance. We didn't run that check on the two GigaAM models in Russian, 0.2 points apart, so treat them as equal.
 
 **TinyASR loses nothing when it streams.** We fed it pieces of 0.1 s and compared the final text. How late the words appear is `NOT_RUN`. The other models were tested on whole recordings only.
 
@@ -62,6 +63,7 @@ Lost numbers / lost negations. The heading shows how many there were. "Ten", "10
 | Parakeet Redux | 13 / 7 | 7 / 1 | 3 / 1 | 2 / 0 |
 | Canary 180M | – | – | 10 / 2 | 12 / 0 |
 | GigaAM v4 | – | 2 / 2 | 1 / 1 | – |
+| GigaAM Multilingual v2 | – | 4 / 2 | 3 / 1 | 7 / 0 |
 
 ::: danger TinyASR drops a zero in Spanish
 40,000 became 4,000, 10,000 became 1,000 and 30,000 became 3,000. Such a mistake sounds believable, so a listener won't notice it.
@@ -136,6 +138,6 @@ This is a suggestion, not a decision.
 
 1. **Chains to try first:** TinyASR with Firefox as the small one; Cohere Nano for Greek and Spanish and GigaAM for Russian with Firefox as the accurate one.
 2. **Protect numbers** in TinyASR, above all Spanish thousands. This belongs to task S1-09.
-3. **Still `NOT_RUN`:** voices, previous phrases as context, noise and phones.
+3. Voices, earlier phrases, noise and phones were tested later: [what we picked and what is left](/dev/research/step-1-status).
 
 Raw tables are in [`benchmarks/reports/2027-01-02-first-run`](https://github.com/robotoss/akovio/tree/main/benchmarks/reports/2027-01-02-first-run).
