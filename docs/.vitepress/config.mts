@@ -42,6 +42,8 @@ const sections: Record<string, Group[]> = {
     ]],
     ['Why it is this way', 'Почему именно так', [
       ['/dev/research/experiments', 'Step 1: experiments', 'Шаг 1: эксперименты'],
+      ['/dev/research/ai-repair', 'Can AI fix misheard words?', 'Может ли ИИ исправить ослышки'],
+      ['/dev/research/ai-repair-evidence', 'AI repair: all the numbers', 'ИИ-исправление: все цифры'],
       ['/dev/adr/', 'Architecture decisions', 'Архитектурные решения', [
         ['/dev/adr/0001-repository-layout', '0001 Repository layout', '0001 Структура репозитория'],
         ['/dev/adr/0002-hedged-output', '0002 Say it, but flag doubt', '0002 Говорим, но с оговоркой'],
@@ -51,6 +53,7 @@ const sections: Record<string, Group[]> = {
         ['/dev/adr/0006-shared-core', '0006 Shared core', '0006 Общее ядро'],
         ['/dev/adr/0007-clause-speech', '0007 Translate clause by clause', '0007 Переводим по частям фразы'],
         ['/dev/adr/0008-language-packs', '0008 Language packs', '0008 Языковые пакеты'],
+        ['/dev/adr/0009-no-ai-repair', '0009 No AI correction layer', '0009 Без ИИ-слоя для исправлений'],
       ]],
       ['/dev/research/', 'Research', 'Исследования', [
         ['/dev/research/latency', 'Reducing delay', 'Как сократить задержку'],

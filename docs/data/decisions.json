@@ -358,5 +358,20 @@
     "ownerWords": "давай гриллинг ан каждом этапе запускать тогда сейчас на 0 не будем",
     "status": "accepted",
     "adr": null
+  },
+  {
+    "id": "D-38",
+    "date": "2027-01-01",
+    "title": {
+      "en": "AI layer that corrects text: postponed",
+      "ru": "ИИ-слой для исправления текста отложен"
+    },
+    "decision": {
+      "en": "The layer was planned, but the research shows it is not needed now; it may return later. All research and numbers stay in the project so that nobody starts again from zero and repeats the mistake. This narrows D-36: models for AI help are not tested now.",
+      "ru": "Такой слой планировали, но по итогам исследования сейчас он не нужен, возможно, вернёмся к нему позже. Всё исследование с цифрами сохраняем в проекте, чтобы потом не начинать с нуля и не повторить ошибку. Это сужает D-36: модели для ИИ-помощи сейчас не проверяем."
+    },
+    "ownerWords": "видно что описываем что он планировался туда все иследования цифры и что сейчас он как таковый не нужен возмоно в будущем как подход тоесть информация важная хорошо бы ее оставить что бы не терять и через пол года не прийти к жтому и снвоа начать с 0 разбирать а там ошибка",
+    "status": "accepted",
+    "adr": "0009"
   }
 ]
