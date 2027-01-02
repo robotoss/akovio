@@ -1,6 +1,6 @@
 # Step 1: experiments
 
-Step 0 collected candidates from sources. Step 1 runs them and picks the set of recognition, translation and voice that works best **together**. Experiments 1, 3 and 4 have started on a Mac, with clean read speech only: [first results](/dev/research/first-run). The rest is `NOT_RUN`.
+Step 0 collected candidates from sources. Step 1 runs them and picks the set of recognition, translation and voice that works best **together**. What we have picked so far and what is not checked yet is on the page [What we picked and what is left](/dev/research/step-1-status).
 
 ```mermaid From candidates to one chosen set
 flowchart TB

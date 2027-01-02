@@ -60,7 +60,7 @@ Recordings go one after another at the speed of real speech. The lag is the time
 2. **As an option for strong phones:** Cohere Nano for Greek, Spanish and English, GigaAM for Russian. They are more accurate on clean speech but take 257–335 MB.
 3. **Streaming TinyASR** stays a candidate for strong phones only.
 
-The choice itself is made in step 2, after voices and the long runs.
+The choice itself is made at the end of step 1, after voices and the long runs: [what is left](/dev/research/step-1-status).
 
 ## What we learned about building
 
