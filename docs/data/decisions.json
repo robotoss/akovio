@@ -718,5 +718,20 @@
     "ownerWords": "Как то так но это мое обхективное мнение возмонжно кому то другие можно просто вот что используется вот кандидаты можно даже к сайту приложить mp3 для прослушивания",
     "status": "accepted",
     "adr": null
+  },
+  {
+    "id": "D-49",
+    "date": "2027-01-02",
+    "title": {
+      "en": "Greek voice by automatic check",
+      "ru": "Греческий голос по автоматической проверке"
+    },
+    "decision": {
+      "en": "The owner does not speak Greek and leaves the choice to the automatic check: speech recognizers listen to every voice and we count what they misheard. For now it is Supertonic 3, voice 8 (male) or 4 (female). The check says how clear a voice is, not how natural it sounds.",
+      "ru": "Владелец не знает греческого и доверяет выбор автоматической проверке: распознаватели слушают каждый голос, а мы считаем, что они не поняли. Пока это Supertonic 3, голос 8 (мужской) или 4 (женский). Проверка показывает, насколько голос разборчив, а не насколько он естественный."
+    },
+    "ownerWords": "по греческому ничего сказать ен смогу я не понима/ ок там или нет послушай сам и реши у тебя есть аудио проверка",
+    "status": "accepted",
+    "adr": null
   }
 ]

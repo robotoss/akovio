@@ -28,6 +28,23 @@ Greek Pocket TTS was given two voice samples from its authors, `eleni` and `kost
 
 Script: `benchmarks/voice_bench.py`, phrases: `benchmarks/fixtures/voice-phrases.json`.
 
+### The Greek voice
+
+The owner does not speak Greek and asked us to choose by an automatic check (D-49). Three recognizers listened to 13 voices, 30 phrases each. The table shows the share of words they misheard; lower is better.
+
+| Voice | TinyASR | Cohere Nano | Whisper turbo | Average |
+|---|---|---|---|---|
+| **Supertonic 8, male** | 3.4% | 3.4% | 6.3% | **4.4%** |
+| Supertonic 6, male | 3.9% | 3.4% | 6.3% | 4.5% |
+| **Supertonic 4, female** | 4.8% | 3.4% | 8.2% | **5.5%** |
+| Pocket TTS, kostas | 6.8% | 4.8% | 7.7% | 6.4% |
+| Piper, rapunzelina | 8.2% | 6.3% | 12.1% | 8.9% |
+| Pocket TTS, eleni | 10.1% | 8.7% | 11.6% | 10.1% |
+
+The other seven Supertonic voices got 5.6 to 8.5%. The phrases hold only about 200 words, so a gap of 1–2 points settles nothing: 8 and 6 are equal. The check shows how clear a voice is, not how pleasant. The Greek voices have no long pauses inside a phrase, which the owner disliked in other languages: the longest is 0.46 s.
+
+Supertonic is the slowest of our engines. If it cannot keep up on a phone, the fallback is Pocket TTS, kostas.
+
 ## Voices for Greek, Russian and English
 
 | Voice | EL / RU / EN | Download size | Terms | Main problem |

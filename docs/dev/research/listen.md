@@ -13,7 +13,7 @@ Models made these samples on a Mac on 2027-01-02. No real person said these word
 | Russian | Silero, ekaterina: 5 | We turned numbers into words ourselves and took the stress from another project's dictionary. The app will need this too |
 | English | Supertonic 3 and Pokka Mini: 4 each | No clear leader |
 | Spanish | Supertonic 3 and Pokka Mini (male): 4 each | No clear leader |
-| Greek | None yet | Only Piper is rated: 1 |
+| Greek | Supertonic 3, voice 8 (male) and 4 (female) | The owner does not speak Greek, so an [automatic check](/dev/research/voices-and-audio#the-greek-voice) chose them. The owner gave Piper 1 |
 
 The owner listened without knowing the names. Ratings go from 1 (“can't listen to it”) to 5 (“could listen for an hour”). The voices have not been tried on phones: `NOT_RUN`. For size, speed and licenses see [Voices and audio](/dev/research/voices-and-audio).
 

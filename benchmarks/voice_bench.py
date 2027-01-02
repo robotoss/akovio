@@ -4,6 +4,7 @@
     PY=.cache/venv/bin/python
     $PY voice_bench.py say ru piper-denis ...   speak the phrases; without names, every voice of the language
     $PY voice_bench.py check ru                 how well a recognizer understands each voice, pitch, speed
+    $PY voice_bench.py check el --by cohere-nano   the same by another recognizer, and the longest pause
     $PY voice_bench.py page                     one page with hidden names; the key stays in out/voices/key.json
     $PY voice_bench.py page --greek             the second page: Greek only, seven voices
     $PY voice_bench.py site                     samples for the documentation site
@@ -225,7 +226,36 @@ def pitch(pcm, rate=16000):
     return statistics.median(found) if found else 0
 
 
+def check_by(a):
+    """The same check by another recognizer of asr_bench.py, and the longest pause inside a phrase."""
+    import tempfile
+
+    import numpy as np
+    import soundfile as sf
+    from scipy.signal import resample_poly
+
+    from asr_bench import ENGINE
+    folders = [f for f in sorted((OUT / a.lang).iterdir()) if (f / "log.json").exists() and (not a.voices or f.name in a.voices)]
+    with tempfile.TemporaryDirectory() as d:
+        files, pauses = [], {f: [] for f in folders}
+        for f in folders:
+            for p in PHRASES:
+                x, rate = sf.read(f / f"{p['id']}.wav", dtype="float32")
+                x = resample_poly(x, 160, rate // 100)
+                level = [float(np.sqrt((x[i:i + 320] ** 2).mean())) for i in range(0, len(x) - 320, 320)]
+                on = [i for i, v in enumerate(level) if v > max(level) / 50]
+                pauses[f].append(max([b - a - 1 for a, b in zip(on, on[1:])] or [0]) * .02)
+                files.append(f"{d}/{f.name}_{p['id']}.wav")
+                sf.write(files[-1], np.concatenate([np.zeros(4800), x, np.zeros(8000)]), 16000, subtype="PCM_16")
+        heard = [text for text, _ in ENGINE[a.by][0](a.by, a.lang, files)]
+    for i, f in enumerate(folders):
+        t = measure([{"reference": p[a.lang], "output": x} for p, x in zip(PHRASES, heard[i * len(PHRASES):])], a.lang)
+        print(f"{a.lang} {f.name:<20} {a.by} misheard {100 * t['errors'] / t['words']:5.1f}%, numbers lost {t['numbersMissed']}/{t['numbers']}, longest pause {max(pauses[f]):.2f} s")
+
+
 def check(a):
+    if a.by:
+        return check_by(a)
     import numpy as np
     import soundfile as sf
     from scipy.signal import resample_poly
@@ -360,6 +390,7 @@ def main():
             q.add_argument("lang", choices=VOICES)
         if name in ("say", "check"):
             q.add_argument("voices", nargs="*")
+            q.add_argument("--by", help="check: another recognition model instead of TinyASR")
     a = p.parse_args()
     a.fn(a)
 

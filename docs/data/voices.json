@@ -372,7 +372,10 @@
       "license": "OpenRAIL-M",
       "url": "https://huggingface.co/Supertone/supertonic-3",
       "rating": null,
-      "note": null
+      "note": {
+        "en": "picked by the automatic check",
+        "ru": "выбран автоматической проверкой"
+      }
     },
     {
       "lang": "el",
@@ -402,7 +405,10 @@
       "license": "OpenRAIL-M",
       "url": "https://huggingface.co/Supertone/supertonic-3",
       "rating": null,
-      "note": null
+      "note": {
+        "en": "picked by the automatic check",
+        "ru": "выбран автоматической проверкой"
+      }
     },
     {
       "lang": "el",
