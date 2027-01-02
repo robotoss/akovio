@@ -42,9 +42,10 @@ const sections: Record<string, Group[]> = {
     ]],
     ['Why it is this way', 'Почему именно так', [
       ['/dev/research/experiments', 'Step 1: experiments', 'Шаг 1: эксперименты'],
-      ['/dev/research/step-1-status', 'Step 1: picked and left', 'Шаг 1: выбрали и осталось'],
+      ['/dev/research/step-1-status', 'Step 1: what we picked', 'Шаг 1: что выбрали'],
       ['/dev/research/first-run', 'First results on a Mac', 'Первые результаты на Mac'],
       ['/dev/research/live-speech', 'First test on live speech', 'Первая проверка на живой речи'],
+      ['/dev/research/noise', 'Street and noise', 'Улица и шум'],
       ['/dev/research/phone-test', 'Phone test', 'Тест на телефонах'],
       ['/dev/research/short-pieces', 'Cutting speech into pieces', 'Как резать речь на куски'],
       ['/dev/research/earlier-phrases', 'Do earlier phrases help?', 'Помогают ли прошлые фразы'],

@@ -3,7 +3,7 @@
 Fluent text is not always correct text. To tell them apart we need the right test speech, clear rules for judging meaning and a bar that every new processing path must clear.
 
 ::: info Only the beginning
-So far we have four short [YouTube clips](#clips) and public recordings of sentences read aloud ([first results](/dev/research/first-run)). There is no full corpus yet.
+So far we have seven short [YouTube clips](#clips) and public recordings of sentences read aloud ([first results](/dev/research/first-run)). There is no full corpus yet.
 :::
 
 ## Rules for the material
@@ -31,10 +31,13 @@ Nobody can check standard or Cypriot Greek for us yet (D-28), so results for the
 | RU | [Леонид Пашковский, TEDxSadovoeRing](https://www.youtube.com/watch?v=pRcKycdYEW8&t=56s) | 0:56–3:55 | Talk | Leonid Pashkovsky and the TEDxSadovoeRing team |
 | ES | [Zulma Ortiz, TEDxRíodelaPlata](https://www.youtube.com/watch?v=kJiK36Fozn4&t=56s) | 0:56–3:55 | Talk | Zulma Ortiz, TEDxRíodelaPlata, and subtitle authors Federico Papagno (Spanish), Josefina de los Reyes (English) and Gisela Giardino (coordination) |
 | EN | [Easy English 107, Easy Languages](https://www.youtube.com/watch?v=caHsExeTVsM&t=56s) | 0:56–3:55 | Street interviews | Mitchell Hargreaves and Isabell Hargreaves-Schmid, and everyone who answered them |
+| EL | [Easy Greek 249](https://www.youtube.com/watch?v=1s9OxfR-X7g&t=61s) | 1:01–3:50 | Street interviews, Athens | Vasso, Tassos, Dimitris Hall and everyone who answered |
+| RU | [Easy Russian 9](https://www.youtube.com/watch?v=hcYSfMjqzqk&t=61s) | 1:01–3:19 | Street interviews, Moscow | The Easy Russian team and everyone who answered |
+| ES | [Easy Spanish 340](https://www.youtube.com/watch?v=MqXRaJQsvxY&t=66s) | 1:06–3:26 | Street interviews, Barcelona | The Easy Spanish team and everyone who answered |
 
 Thank you! Your speech helps us build a free interpreter. We haven't asked for permission separately. If you are an author and don't want your clip here, [tell us](https://github.com/robotoss/akovio/issues), and we'll remove it.
 
-The reference for all four is the clip's own subtitle track, not marked as automatic. We haven't checked it against the sound ourselves. The video descriptions name no open license, so we only link to the clips and store neither sound nor subtitles. Results: [First test on live speech](/dev/research/live-speech).
+The reference is the clip's own subtitles, not automatic ones. In the last three clips they are part of the picture, so an AI assistant read them off the frames. We haven't checked it against the sound ourselves. The video descriptions name no open license, so we only link to the clips and store neither sound nor subtitles. Results: [First test on live speech](/dev/research/live-speech) and [Street and noise](/dev/research/noise).
 
 ## What the corpus contains
 

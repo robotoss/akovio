@@ -5,7 +5,7 @@ We played four YouTube clips and let the leading models hear the same playback. 
 ::: warning What these numbers don't tell you
 - One clip and about three minutes per language. This is a first look, not a ranking.
 - Three of the four clips are prepared talks with a stage microphone. Only the English one was recorded in the street, so the languages can't be compared with each other.
-- The sound came straight from the browser on a Mac. A phone microphone, a distant speaker and strong noise are `NOT_RUN`.
+- The sound came straight from the browser on a Mac. A phone microphone is `NOT_RUN`. Streets in other languages, a distant speaker and strong noise have a [test of their own](/dev/research/noise).
 - The reference is the clip's own subtitles. We know who wrote them only for the Spanish clip, and nobody checked the Greek ones for us (D-28).
 :::
 
@@ -61,6 +61,6 @@ This is a suggestion, not a decision.
 
 1. TinyASR with Firefox stays a good small chain. In Greek it did not get worse on live speech.
 2. Cohere Nano is worth its size where people interrupt each other. Check it on phones.
-3. Next clips should be street speech in Greek, Russian and Spanish, with numbers and several speakers.
+3. Street clips in Greek, Russian and Spanish are done: [Street and noise](/dev/research/noise). Clips with many numbers are still missing.
 
 Raw counts are in [`benchmarks/reports/2027-01-02-live-speech`](https://github.com/robotoss/akovio/tree/main/benchmarks/reports/2027-01-02-live-speech). Clean speech is on the page [First results on a Mac](/dev/research/first-run).
