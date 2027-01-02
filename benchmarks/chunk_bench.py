@@ -19,6 +19,8 @@ before it, and the words of the last H s wait for the next time. A "c" at the en
 by parts of a phrase, after a punctuation mark or a pause, and never more than 12 at once.
 hybridN: cut at a pause like pauseN+; after N s without one, only the finished part of the phrase is
 given out, or all but the last second if there is none, and the rest stays for the next piece.
+easeN (tried after the first live listening, worse): like pauseN, but the longer the piece, the shorter the pause that is enough: 0.25 s at 1.5 s,
+0.06 s from 4 s on.
 
 The wait is measured from the end of a word in the sound to the moment its piece can be translated.
 It includes the recognition time of the slowest phone, a Redmi Note 10: an estimate from its measured
@@ -108,7 +110,8 @@ def cuts(way, seconds, voice):
         quiet, heard = (quiet + f, heard) if p < .5 else (0.0, heard + f)
         if heard == 0 and now - start > 1:  # nobody speaks: keep a second, drop the rest
             start = now - 1
-        if quiet >= PAUSE and now - start >= LEAST and heard > 0:
+        enough = PAUSE - max(0, min(1, (now - start - LEAST) / 2.5)) * (PAUSE - .06) if way.startswith("ease") else PAUSE
+        if quiet >= enough and now - start >= LEAST and heard > 0:
             result.append((start, now, now))
             start, heard = now, 0.0
         elif now - start >= most:
@@ -229,7 +232,7 @@ def run(a):
     if not cache.exists():
         cache.parent.mkdir(parents=True, exist_ok=True)
         cache.write_text(json.dumps([speech(s) for s in streams]))
-    voices, speed = json.loads(cache.read_text()), PHONE[a.model][a.lang]
+    voices, speed = json.loads(cache.read_text()), a.speed or PHONE[a.model][a.lang]
     asr = TinyASR(a.lang, a.threads) if a.model == "tinyasr" else None
     for way in a.ways or WAYS:
         start = time.perf_counter()
@@ -328,6 +331,8 @@ def selftest(_):
     assert abs(got[0][1] - 3.25) < .1, got           # at the pause
     assert all(b <= now + 1e-9 and now - a <= 6.1 for a, b, now in got), got  # never longer than asked, never from the future
     assert all(abs(x[1] - y[0]) < 1e-9 for x, y in zip(got, got[1:])) and got[-1][1] == total, got  # nothing lost between pieces
+    short = [1.0] * round(4 / f) + [0.0] * 3 + [1.0] * round(3 / f)
+    assert len(cuts("ease6", len(short) * f, short)) == 2 and abs(cuts("ease6", len(short) * f, short)[0][1] - 4.06) < .05  # a short pause is enough late
     assert cuts("pause6", 10, [0.0] * 312) == []      # silence gives nothing
     assert [round(x[1]) for x in cuts("fixed3", 7, [])] == [3, 6, 7]
     import numpy as np
@@ -362,6 +367,7 @@ def main():
             q.add_argument("set", choices=SETS)
             q.add_argument("ways", nargs="*")
             q.add_argument("--threads", type=int, default=2)
+            q.add_argument("--speed", type=float, help="s of work per s of sound, for another phone")
     a = p.parse_args()
     a.fn(a)
 

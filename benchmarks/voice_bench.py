@@ -5,6 +5,7 @@
     $PY voice_bench.py say ru piper-denis ...   speak the phrases; without names, every voice of the language
     $PY voice_bench.py check ru                 how well a recognizer understands each voice, pitch, speed
     $PY voice_bench.py check el --by cohere-nano   the same by another recognizer, and the longest pause
+    $PY voice_bench.py phone M2101K7AG          lay out the sound collected by phone/run_phone.py, then `check` it
     $PY voice_bench.py page                     one page with hidden names; the key stays in out/voices/key.json
     $PY voice_bench.py page --greek             the second page: Greek only, seven voices
     $PY voice_bench.py site                     samples for the documentation site
@@ -34,7 +35,7 @@ OUT = ROOT / "benchmarks" / "out" / "voices"
 PHRASES = json.loads((ROOT / "benchmarks/fixtures/voice-phrases.json").read_text())["phrases"]
 SUPERTONIC = {f"supertonic-{i}": ("supertonic", i) for i in range(10)}
 VOICES = {
-    "el": {**SUPERTONIC, "piper-rapunzelina": ("piper", "el/el_GR/rapunzelina/medium/el_GR-rapunzelina-medium", 0),
+    "el": {**SUPERTONIC, **{f"supertonic-{i}-{n}steps": ("supertonic", i, n) for i in (8, 4) for n in (5, 4, 3, 2)}, "piper-rapunzelina": ("piper", "el/el_GR/rapunzelina/medium/el_GR-rapunzelina-medium", 0),
            "pocket-eleni": ("pocket", "eleni"), "pocket-kostas": ("pocket", "kostas")},
     "ru": {**SUPERTONIC, "piper-denis": ("piper", "ru/ru_RU/denis/medium/ru_RU-denis-medium", 0),
            "piper-natasha": ("piper", "ru/ru_RU/natasha/medium/ru_RU-natasha-medium", 0),
@@ -49,7 +50,7 @@ WORDS = {"45": "сорок пять", "85 000": "восемьдесят пять
          "3 марта": "третьего марта", "1987 году": "тысяча девятьсот восемьдесят седьмом году", "2 таб": "две таб", "8 часов": "восемь часов"}
 
 
-def supertonic(lang, sid):
+def supertonic(lang, sid, steps=8):
     import sherpa_onnx as s
     h = str(MODELS / "csukuangfj2/sherpa-onnx-supertonic-3-tts-int8-2026-05-11") + "/"
     model = s.OfflineTtsSupertonicModelConfig(h + "duration_predictor.int8.onnx", h + "text_encoder.int8.onnx", h + "vector_estimator.int8.onnx",
@@ -58,7 +59,7 @@ def supertonic(lang, sid):
 
     def say(text):
         g = s.GenerationConfig()
-        g.sid, g.num_steps, g.speed, g.extra = sid, 8, 1.0, {"lang": lang}
+        g.sid, g.num_steps, g.speed, g.extra = sid, steps, 1.0, {"lang": lang}
         a = tts.generate(text, g)
         return a.samples, a.sample_rate
     return say
@@ -168,26 +169,86 @@ def stressed(text, known):
     return re.sub(r"[а-яёА-ЯЁ]+", mark, text)
 
 
+def silero_ids(text, known):
+    # Table and special marks: frontend.json of LeCogito/tts-silero-v5-cis-base
+    ids = {c: i + 2 for i, c in enumerate("|!'+,-.:;?hабвгдежзийклмнопрстуфхцчшщъыьэюяёєіїјўґғҕҗҙқҝҡңҥҫүұҳҷҹһӑӗәӝӟӣӥӧөӯӱӳӵӏ—… ")}
+    for a, b in WORDS.items():
+        text = text.replace(a, b)
+    return [2, *(ids[c] for c in stressed(text, known).lower() if c in ids), 1]
+
+
+def stress():
+    return json.load(gzip.open(MODELS / "bgub/pokka/pokka-mini-q8/assets/ru_stress.json.gz"))
+
+
 def silero(lang, speaker):
     import numpy as np
     import onnxruntime as ort
     from scipy.signal import istft
     h = MODELS / "ttsfree/silero-v5-cis-base-nostress-onnx"
     acoustic, vocoder = (ort.InferenceSession(str(h / f"{n}.fp16.onnx")) for n in ("acoustic", "vocoder"))
-    known = json.load(gzip.open(MODELS / "bgub/pokka/pokka-mini-q8/assets/ru_stress.json.gz"))
-    # Table and special marks: frontend.json of LeCogito/tts-silero-v5-cis-base
-    ids = {c: i + 2 for i, c in enumerate("|!'+,-.:;?hабвгдежзийклмнопрстуфхцчшщъыьэюяёєіїјўґғҕҗҙқҝҡңҥҫүұҳҷҹһӑӗәӝӟӣӥӧөӯӱӳӵӏ—… ")}
+    known = stress()
 
     def say(text):
-        for a, b in WORDS.items():
-            text = text.replace(a, b)
-        seq = [2, *(ids[c] for c in stressed(text, known).lower() if c in ids), 1]
+        seq = silero_ids(text, known)
         one = np.ones((1, len(seq)), np.float32)
         mel, _ = acoustic.run(None, {"sequence": np.array([seq]), "speaker_ids": np.array([speaker]), "durs_rate": one, "pitch_coefs": one})
         mag, x, y = vocoder.run(None, {"mel": mel})
         # 1201 bins give a window of 2400; the step of 600 is our reading, it gives a normal pace of speech
         return istft((mag * (x + 1j * y))[0], 48000, "hann", 2400, 1800, input_onesided=True)[1].astype("float32"), 48000
     return say
+
+
+def pocket_files(voice, folder):
+    """Greek Pocket TTS for a phone: the models, the voice already encoded, and the list of states as plain text."""
+    import numpy as np
+    import onnxruntime as ort
+    import soundfile as sf
+    h = MODELS / "iezekiel/pocket-tts-greek-onnx/onnx/greek"
+    conf = json.loads((h / "bundle.json").read_text())
+    sample, _ = sf.read(MODELS / f"myned-ai/pocket-tts-greek/voices/{voice}.wav", dtype="float32")
+    sample = sample[:len(sample) // 1920 * 1920]
+    heard = ort.InferenceSession(str(h / "mimi_encoder_int8.onnx")).run(None, {"audio": sample[None, None]})[0]
+    np.concatenate([np.load(h / conf["bos_before_voice_file"]).reshape(1, -1, 1024), heard], 1).astype("<f4").tofile(folder / "voice.f32")
+    (folder / "state.txt").write_text("".join(f"{model} {m['input_name']} {m['dtype']} {m['fill']} {' '.join(map(str, m['shape']))}\n"
+                                              for model, key in (("main", "flow_lm_state_manifest"), ("decoder", "mimi_state_manifest")) for m in conf[key]))
+    return {"main": h / "flow_lm_main_int8.onnx", "flow": h / "flow_lm_flow_int8.onnx", "decoder": h / "mimi_decoder_int8.onnx", "texts": h / "text_conditioner_int8.onnx"}
+
+
+def numbers(lang, name):
+    """What a phone gets instead of text, one line per phrase: the text is prepared here, and the phone only speaks."""
+    import unicodedata
+    kind, voice, *_ = VOICES[lang][name]
+    if kind == "pocket":
+        import sentencepiece
+        tokens = sentencepiece.SentencePieceProcessor(model_file=str(MODELS / "iezekiel/pocket-tts-greek-onnx/onnx/greek/tokenizer.model"))
+        return [" ".join(map(str, [5 if len(x.split()) <= 4 else 3, *tokens.encode(x[0].upper() + x[1:])])) for x in (p[lang] for p in PHRASES)]
+    if kind == "silero":
+        known = stress()
+        return [" ".join(map(str, silero_ids(p[lang], known))) for p in PHRASES]
+    if kind == "supertonic":  # the part of sherpa-onnx's text preparation that our phrases need
+        import numpy as np
+        table = np.fromfile(MODELS / "csukuangfj2/sherpa-onnx-supertonic-3-tts-int8-2026-05-11/unicode_indexer.bin", np.int32)
+        return [" ".join(str(table[ord(c)]) for c in f"<{lang}>{unicodedata.normalize('NFKD', p[lang].strip())}</{lang}>") for p in PHRASES]
+    from pokka import PokkaTTS
+    tts = PokkaTTS.from_pretrained(str(MODELS / "bgub/pokka/pokka-mini-q8"), backend="cpu")
+    engine, parts = tts.model.engine, []
+
+    class Listen:
+        def __getattr__(self, name):
+            return getattr(engine, name)
+
+        def synthesize_with_latents(self, ids, latents, **k):
+            assert (k["chunk_frames"], k["seed"], k["temp"]) == (4, 470, 0.25), k  # what bench_pokka_speak uses
+            parts.append(" ".join(map(str, [k["max_steps"], k["max_silence_samples"] or 0, *ids])))
+            return engine.synthesize_with_latents(ids, latents, **k)
+
+    tts.model.engine, lines = Listen(), []
+    for p in PHRASES:
+        parts.clear()
+        tts.generate(p[lang], lang=lang, voice=voice)
+        lines.append("|".join(parts))
+    return lines
 
 
 def say(a):
@@ -346,6 +407,25 @@ def site(_):
     print(len(sizes), "samples", f"{sum(sizes) / 1e6:.1f} MB")
 
 
+def phone(a):
+    """out/phone/PHONE/sound as voices named voice@PHONE. Number 0 is the warm-up."""
+    import numpy as np
+    import soundfile as sf
+    home = ROOT / "benchmarks/out/phone" / a.name
+    for run in sorted(home.glob("voice_*_2threads.json")):  # the last run of a voice, its sound is the one that stayed
+        r = json.loads(run.read_text())
+        _, name, lang, _ = r["run"].split("_")
+        kind, *voice = VOICES[lang][name]
+        folder, log = OUT / lang / f"{name}@{a.name}", []
+        folder.mkdir(parents=True, exist_ok=True)
+        for i, line in enumerate(r["lines"][1:], 1):
+            said, pcm = json.loads(line["outputs"][0]), np.fromfile(home / "sound" / f"{kind}_{'-'.join(map(str, [lang, *voice]))}_{i}.pcm", "<i2")
+            sf.write(folder / f"{line['id']}.wav", pcm, round(len(pcm) / said["seconds"] / 50) * 50)
+            log.append({"id": line["id"], "ms": said["ms"], "seconds": said["seconds"]})
+        (folder / "log.json").write_text(json.dumps(log))
+        print(lang, folder.name, len(log))
+
+
 def page(a):
     """No names anywhere in the file."""
     shown, letters, seed, end = (GREEK, "PQRSTUV", 3, "-el") if a.greek else (SHOWN, "ABCDEFGHIJ", 20270102, "")
@@ -381,11 +461,13 @@ def selftest(_):
 def main():
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     s = p.add_subparsers(required=True)
-    for name, fn in (("say", say), ("check", check), ("page", page), ("site", site), ("selftest", selftest)):
+    for name, fn in (("say", say), ("check", check), ("phone", phone), ("page", page), ("site", site), ("selftest", selftest)):
         q = s.add_parser(name)
         q.set_defaults(fn=fn)
         if name == "page":
             q.add_argument("--greek", action="store_true")
+        if name == "phone":
+            q.add_argument("name")
         if name in ("say", "check"):
             q.add_argument("lang", choices=VOICES)
         if name in ("say", "check"):

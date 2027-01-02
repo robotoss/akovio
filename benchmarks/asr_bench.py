@@ -145,7 +145,8 @@ def sherpa(name, lang, files):
 
 def transcribe_cpp(name, lang, files):
     gguf = {"nemotron-unified": "nemotron-labs-unified-asr-0.6b-gguf/nemotron-labs-unified-asr-0.6b-Q4_K_M.gguf",
-            "cohere-nano": "cohere-transcribe-2.0-nano-gguf/cohere-transcribe-2.0-nano-Q4_K_M.gguf"}[name]
+            "cohere-nano": "cohere-transcribe-2.0-nano-gguf/cohere-transcribe-2.0-nano-Q4_K_M.gguf",
+            "gigaam-multi": "gigaam-multilingual-v2-e2e-rnnt-gguf/gigaam-multilingual-v2-e2e-rnnt-Q4_K_M.gguf"}[name]
     with tempfile.NamedTemporaryFile("w", suffix=".list") as listing:
         listing.write("\n".join(files) + "\n")
         listing.flush()
@@ -196,7 +197,7 @@ def transcribepsy(_, lang, files):
 
 ENGINE = {"transcribepsy2": (transcribepsy, "el ru en es"), "tinyasr": (tinyasr, "el ru en es"), "tinyasr-live": (tinyasr, "el ru en es"), "gigaam-v4": (sherpa, "ru en"),
           "parakeet-redux": (sherpa, "el ru en es"), "canary-180m": (sherpa, "en es"),
-          "nemotron-unified": (transcribe_cpp, "el ru en es"), "cohere-nano": (transcribe_cpp, "el en es"),
+          "nemotron-unified": (transcribe_cpp, "el ru en es"), "cohere-nano": (transcribe_cpp, "el en es"), "gigaam-multi": (transcribe_cpp, "ru en es"),
           "whisper-turbo-q5": (whisper, "el ru en es")}
 
 

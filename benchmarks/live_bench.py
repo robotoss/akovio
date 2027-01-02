@@ -21,7 +21,9 @@ import asr_bench as A
 OUT = A.ROOT / "benchmarks" / "out" / "live"
 
 
-FILLERS = re.compile(r"\b(erm|er|um|uh|uhm|hmm|mm)\b[.,]*", re.I)  # English hesitations: subtitles keep them, some models drop them
+# Hesitations: some subtitles keep them, some models drop them, the translation does not need them
+FILLERS = {l: re.compile(rf"(?<!\w)({w})(?!\w)[.,…]*", re.I) for l, w in
+           {"en": "erm|er|um|uh|uhm|hmm|mm", "ru": "э+м*|м{2,}|а{2,}", "es": "eh+|em|mhm|mm+", "el": "ε+|εμ|μμ+"}.items()}
 
 
 def pieces(pcm, low=15, high=25, rate=16000):
@@ -69,8 +71,7 @@ def run(a):
         wall = time.perf_counter() - start
     Path(a.sound).with_name(f"{a.clip}_{a.model}.txt").write_text(text)
     reference = Path(a.reference).read_text()
-    if a.lang == "en":
-        reference, text = FILLERS.sub(" ", reference), FILLERS.sub(" ", text)
+    reference, text = FILLERS[a.lang].sub(" ", reference), FILLERS[a.lang].sub(" ", text)
     t = A.measure([{"reference": reference, "output": trim(reference, text)}], a.lang)
     OUT.mkdir(parents=True, exist_ok=True)
     meta = {"model": a.model, "lang": a.lang, "clip": a.clip, "audioSeconds": round(len(pcm) / 16000, 1), "wallSeconds": round(wall, 1),
@@ -117,7 +118,8 @@ def selftest(_):
     assert cuts[0][0] == 0 and cuts[-1][1] == len(pcm) and all(a[1] == b[0] for a, b in zip(cuts, cuts[1:]))
     assert 20 <= cuts[0][1] / 16000 <= 20.4 and all(y - x <= 25 * 16000 for x, y in cuts)
     assert pieces(pcm[:16000]) == [(0, 16000)]
-    assert A.words(FILLERS.sub(" ", "Erm... her, er, number")) == ["her", "number"]
+    assert A.words(FILLERS["en"].sub(" ", "Erm... her, er, number")) == ["her", "number"]
+    assert A.words(FILLERS["ru"].sub(" ", "Эээ, это ммм… метро")) == ["это", "метро"] and A.words(FILLERS["el"].sub(" ", "Ε, είναι")) == ["είναι"]
     assert trim("b c d", "ad ad B, x d. tail") == "B, x d." and trim("a b", "a b") == "a b" and trim("a", "") == ""
     print("selftest passed")
 
