@@ -4,7 +4,7 @@ As of 2027-01-01 we found no voice that covers Greek, Russian and English with c
 
 ## First run of the voices
 
-On 2027-01-02 we spoke the same 30 phrases in 61 voices on a Mac. The owner decides which voices sound better by listening without names; there are no ratings yet. The Greek and Spanish phrases have not been checked by a native speaker.
+On 2027-01-02 we spoke the same 30 phrases in 61 voices on a Mac. The owner rated some of them without knowing the names: [ratings and samples](/dev/research/listen). The Greek and Spanish phrases have not been checked by a native speaker.
 
 | Engine | Languages | Work per second of sound, Mac | Usual whole phrase, Mac |
 |---|---|---|---|

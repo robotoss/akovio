@@ -87,6 +87,8 @@ keystore.properties
 *.webm
 !/benchmarks/fixtures/**/*.flac
 !/benchmarks/fixtures/**/*.wav
+# Synthetic voice samples on the documentation site, see docs/data/voices.json
+!/docs/public/voices/**/*.mp3
 
 # Test and measurement output
 coverage/

@@ -264,7 +264,8 @@
       "S1-01"
     ],
     "evidence": [
-      "/dev/research/voices-and-audio"
+      "/dev/research/voices-and-audio",
+      "/dev/research/listen"
     ],
     "priority": "P0",
     "type": "spike",

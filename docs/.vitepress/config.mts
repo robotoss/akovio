@@ -46,6 +46,7 @@ const sections: Record<string, Group[]> = {
       ['/dev/research/live-speech', 'First test on live speech', 'Первая проверка на живой речи'],
       ['/dev/research/phone-test', 'Phone test', 'Тест на телефонах'],
       ['/dev/research/short-pieces', 'Cutting speech into pieces', 'Как резать речь на куски'],
+      ['/dev/research/listen', 'Listen to the voices', 'Послушать голоса'],
       ['/dev/research/phone-models', 'Models for the phone', 'Модели для телефона'],
       ['/dev/research/ai-repair', 'Can AI fix misheard words?', 'Может ли ИИ исправить ослышки'],
       ['/dev/research/ai-repair-evidence', 'AI repair: all the numbers', 'ИИ-исправление: все цифры'],

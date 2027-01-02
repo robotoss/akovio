@@ -1,5 +1,5 @@
 // Checks what the VitePress build cannot: EN/RU parity and project data.
-import { readFileSync, readdirSync } from 'node:fs'
+import { existsSync, readFileSync, readdirSync } from 'node:fs'
 import { dirname, join, relative } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
@@ -74,6 +74,14 @@ for (const r of [...requirements, ...metrics]) {
   const url = r.page.split('#')[0]
   const p = url.slice(1) + (url.endsWith('/') ? 'index.md' : '.md')
   if (!en.has(p)) fail(`${r.id}: page ${r.page} not found`)
+}
+
+const voices = load('voices')
+for (const v of voices.voices) {
+  translated(v, `voices/${v.lang}/${v.id}`)
+  if (!v.credit || !v.license) fail(`voices/${v.lang}/${v.id}: needs a credit and a license`)
+  for (const p of voices.phrases)
+    if (!existsSync(join(docs, 'public/voices', v.lang, `${v.id}-${p.id}.mp3`))) fail(`voices/${v.lang}/${v.id}: no sample ${p.id}`)
 }
 
 if (errors.length) { console.error(errors.map((e) => `✗ ${e}`).join('\n')); process.exit(1) }

@@ -245,5 +245,18 @@
     },
     "neededBy": "S2",
     "status": "open"
+  },
+  {
+    "id": "Q-28",
+    "question": {
+      "en": "Should people be able to choose among several voices for a language?",
+      "ru": "Давать ли человеку выбор из нескольких голосов для одного языка?"
+    },
+    "recommendation": {
+      "en": "One voice by default, others as separate downloads. Decide after the voices are tried on phones.",
+      "ru": "Один голос по умолчанию, остальные можно скачать отдельно. Решим, когда проверим голоса на телефонах."
+    },
+    "neededBy": "S2",
+    "status": "open"
   }
 ]

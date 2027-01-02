@@ -6,6 +6,7 @@
     $PY voice_bench.py check ru                 how well a recognizer understands each voice, pitch, speed
     $PY voice_bench.py page                     one page with hidden names; the key stays in out/voices/key.json
     $PY voice_bench.py page --greek             the second page: Greek only, seven voices
+    $PY voice_bench.py site                     samples for the documentation site
     $PY voice_bench.py selftest
 
 The models run with the network closed (sandbox-exec). Times are from the Mac and say nothing about phones.
@@ -293,8 +294,30 @@ SHOWN = {"ru": ["supertonic-4", "supertonic-5", "piper-denis", "piper-natasha", 
 GREEK = {"el": [*SHOWN["el"], "pocket-eleni", "pocket-kostas"]}
 
 
+def loudness(wav):
+    """Gain in dB that brings a recording to -20 LUFS. Otherwise the louder voice wins."""
+    level = subprocess.run(["ffmpeg", "-hide_banner", "-i", wav, "-af", "apad=pad_dur=1,ebur128", "-f", "null", "-"], capture_output=True, text=True, check=True).stderr
+    return -20 - float(re.findall(r"I:\s+(-?[\d.]+) LUFS", level)[-1])
+
+
+def site(_):
+    """Samples for the documentation site: the voices and phrases of docs/data/voices.json."""
+    data, folder = json.loads((ROOT / "docs/data/voices.json").read_text()), ROOT / "docs/public/voices"
+
+    def write(job):
+        v, p = job
+        wav, mp3 = OUT / v["lang"] / v["id"] / f"{p['id']}.wav", folder / v["lang"] / f"{v['id']}-{p['id']}.mp3"
+        mp3.parent.mkdir(parents=True, exist_ok=True)
+        subprocess.run(["ffmpeg", "-hide_banner", "-loglevel", "error", "-y", "-i", wav, "-map_metadata", "-1", "-af", f"volume={loudness(wav)}dB,alimiter=limit=0.9:level=false",
+                        "-ar", "24000", "-ac", "1", "-c:a", "libmp3lame", "-b:a", "48k", "-metadata", "comment=Machine-generated speech", mp3], check=True)
+        return mp3.stat().st_size
+    with ThreadPoolExecutor(6) as pool:
+        sizes = list(pool.map(write, [(v, p) for v in data["voices"] for p in data["phrases"]]))
+    print(len(sizes), "samples", f"{sum(sizes) / 1e6:.1f} MB")
+
+
 def page(a):
-    """Sounds are made equally loud, otherwise the louder voice wins. No names anywhere in the file."""
+    """No names anywhere in the file."""
     shown, letters, seed, end = (GREEK, "PQRSTUV", 3, "-el") if a.greek else (SHOWN, "ABCDEFGHIJ", 20270102, "")
     key, sounds, box = {}, {}, random.Random(seed)
     for lang, names in shown.items():
@@ -303,9 +326,7 @@ def page(a):
         for letter, name in key[lang].items():
             def loud(p):
                 wav = OUT / lang / name / f"{p['id']}.wav"
-                level = subprocess.run(["ffmpeg", "-hide_banner", "-i", wav, "-af", "apad=pad_dur=1,ebur128", "-f", "null", "-"], capture_output=True, text=True, check=True).stderr
-                gain = -20 - float(re.findall(r"I:\s+(-?[\d.]+) LUFS", level)[-1])
-                sound = subprocess.run(["ffmpeg", "-hide_banner", "-loglevel", "error", "-i", wav, "-map_metadata", "-1", "-af", f"volume={gain}dB,alimiter=limit=0.9:level=false",
+                sound = subprocess.run(["ffmpeg", "-hide_banner", "-loglevel", "error", "-i", wav, "-map_metadata", "-1", "-af", f"volume={loudness(wav)}dB,alimiter=limit=0.9:level=false",
                                         "-ar", "24000", "-ac", "1", "-c:a", "aac", "-b:a", "40k", "-movflags", "frag_keyframe+empty_moov", "-f", "mp4", "-"], capture_output=True, check=True).stdout
                 return base64.b64encode(sound).decode()
             with ThreadPoolExecutor(6) as pool:
@@ -330,7 +351,7 @@ def selftest(_):
 def main():
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     s = p.add_subparsers(required=True)
-    for name, fn in (("say", say), ("check", check), ("page", page), ("selftest", selftest)):
+    for name, fn in (("say", say), ("check", check), ("page", page), ("site", site), ("selftest", selftest)):
         q = s.add_parser(name)
         q.set_defaults(fn=fn)
         if name == "page":

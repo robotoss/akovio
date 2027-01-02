@@ -703,5 +703,20 @@
     "ownerWords": "Скип без кабеля",
     "status": "accepted",
     "adr": null
+  },
+  {
+    "id": "D-48",
+    "date": "2027-01-02",
+    "title": {
+      "en": "Voice ratings and samples on the site",
+      "ru": "Оценки голосов и примеры на сайте"
+    },
+    "decision": {
+      "en": "The owner's blind ratings are one person's opinion, not a final choice. The site shows what is used and what the candidates are, with samples to listen to.",
+      "ru": "Оценки владельца, поставленные вслепую, — мнение одного человека, а не окончательный выбор. На сайте показываем, что используется и какие есть кандидаты, с примерами для прослушивания."
+    },
+    "ownerWords": "Как то так но это мое обхективное мнение возмонжно кому то другие можно просто вот что используется вот кандидаты можно даже к сайту приложить mp3 для прослушивания",
+    "status": "accepted",
+    "adr": null
   }
 ]

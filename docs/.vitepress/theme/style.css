@@ -126,3 +126,15 @@
 .ak-steps ol ol [data-now] b { background: #ffc53d; border-color: #ffc53d; color: #1b1b1f; }
 .ak-steps em { display: block; font-style: normal; font-size: 13px; color: var(--vp-c-brand-1); }
 .ak-steps ol ol [data-done] b { background: var(--vp-c-green-soft); }
+
+/* Voice samples */
+.vp-doc .ak-voices ul { margin: 16px 0 0; padding: 0; list-style: none; border: 1px solid var(--vp-c-divider); border-radius: 10px; }
+.vp-doc .ak-voices ul > li { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 16px; margin: 0; padding: 12px 16px; }
+.vp-doc .ak-voices ul > li + li { border-top: 1px solid var(--vp-c-divider); }
+.ak-voices li > div:first-child { flex: 1 1 260px; min-width: 0; }
+.ak-voices span { display: block; font-size: 14px; line-height: 1.5; color: var(--vp-c-text-2); }
+.ak-voices-play { display: flex; gap: 8px; }
+.ak-voices button { min-width: 56px; min-height: 44px; border: 1px solid var(--vp-c-border); border-radius: 8px; color: var(--vp-c-text-1); background: var(--vp-c-bg-soft); }
+.ak-voices button:hover { border-color: var(--vp-c-brand-2); }
+.ak-voices button[aria-pressed='true'] { background: var(--vp-c-brand-3); border-color: var(--vp-c-brand-3); color: #1b1b1f; }
+.ak-voices button:focus-visible { outline: 2px solid var(--vp-c-brand-2); outline-offset: 2px; }
