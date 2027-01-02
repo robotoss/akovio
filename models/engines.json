@@ -1,0 +1,152 @@
+{
+  "checked": "2027-01-01",
+  "status": "approved (D-39) and downloaded for the Mac test bench; not a choice of product engines",
+  "note": "Sizes are download sizes read from the publishers; null means not measured. Small Python and Rust dependencies are not listed.",
+  "engines": [
+    {
+      "name": "sherpa-onnx",
+      "version": "2.0.4",
+      "source": "https://pypi.org/project/sherpa-onnx/2.0.4/",
+      "megabytes": 13.5,
+      "license": "Apache-2.0",
+      "for": "GigaAM v4, Parakeet Redux, Canary, Supertonic 3, Pocket TTS, Piper"
+    },
+    {
+      "name": "onnxruntime",
+      "version": "1.32.0",
+      "source": "https://pypi.org/project/onnxruntime/1.32.0/",
+      "megabytes": 22.5,
+      "license": "MIT",
+      "for": "Silero; run with ORT_DISABLE_TELEMETRY=1"
+    },
+    {
+      "name": "ctranslate2",
+      "version": "4.9.5",
+      "source": "https://pypi.org/project/ctranslate2/4.9.5/",
+      "megabytes": 1.8,
+      "license": "MIT",
+      "for": "NLLB, OPUS tiny after conversion"
+    },
+    {
+      "name": "sentencepiece",
+      "version": "0.2.3",
+      "source": "https://pypi.org/project/sentencepiece/0.2.3/",
+      "megabytes": 1.4,
+      "license": "Apache-2.0",
+      "for": "NLLB, OPUS tiny"
+    },
+    {
+      "name": "transformers",
+      "version": "5.27.1",
+      "source": "https://pypi.org/project/transformers/5.27.1/",
+      "megabytes": 14.0,
+      "license": "Apache-2.0",
+      "for": "converting OPUS tiny, once"
+    },
+    {
+      "name": "torch",
+      "version": "2.16.0",
+      "source": "https://pypi.org/project/torch/2.16.0/",
+      "megabytes": 125.0,
+      "license": "BSD-3-Clause and others",
+      "for": "converting OPUS tiny, once"
+    },
+    {
+      "name": "numpy",
+      "version": "2.6.0",
+      "source": "https://pypi.org/project/numpy/2.6.0/",
+      "megabytes": 11.4,
+      "license": "BSD-3-Clause",
+      "for": "shared dependency"
+    },
+    {
+      "name": "pokka-tts",
+      "version": "1.2.0",
+      "source": "https://pypi.org/project/pokka-tts/1.2.0/",
+      "megabytes": 14.1,
+      "license": "Apache-2.0",
+      "for": "Pokka Mini"
+    },
+    {
+      "name": "litert-lm-api",
+      "version": "0.21.0",
+      "source": "https://pypi.org/project/litert-lm-api/0.21.0/",
+      "megabytes": 17.3,
+      "license": "Apache-2.0",
+      "for": "Kokoro; telemetry not checked"
+    },
+    {
+      "name": "llama.cpp",
+      "version": "b13886",
+      "source": "https://github.com/ggml-org/llama.cpp/releases/download/b13886/llama-b13886-bin-macos-arm64.tar.gz",
+      "megabytes": 18.0,
+      "license": "MIT",
+      "for": "LMT-60"
+    },
+    {
+      "name": "whisper.cpp",
+      "commit": "c331e9ca30",
+      "source": "https://github.com/ggml-org/whisper.cpp",
+      "megabytes": 10.6,
+      "license": "MIT",
+      "for": "Whisper turbo q5"
+    },
+    {
+      "name": "transcribe.cpp",
+      "commit": "fcdf11ce39",
+      "source": "https://github.com/handy-computer/transcribe.cpp",
+      "megabytes": 54.2,
+      "license": "MIT",
+      "for": "Nemotron Unified, Cohere Nano"
+    },
+    {
+      "name": "qvac-fabric-speech.cpp",
+      "commit": "931b63be72",
+      "source": "https://github.com/tetherto/qvac-fabric-speech.cpp",
+      "megabytes": 31.8,
+      "license": "MIT",
+      "for": "TranscribePsy2"
+    },
+    {
+      "name": "tinyasr",
+      "commit": "82df8aaa26",
+      "source": "https://github.com/dkaraush/tinyasr",
+      "megabytes": null,
+      "license": "Apache-2.0",
+      "for": "TinyASR; source only, without model files"
+    },
+    {
+      "name": "tinytranslate",
+      "commit": "7a5531ca12",
+      "source": "https://github.com/dkaraush/tinytranslate",
+      "megabytes": null,
+      "license": "Apache-2.0",
+      "for": "TinyTranslate; source only, without model files"
+    },
+    {
+      "name": "translate-kit",
+      "commit": "afa99dbb8e",
+      "source": "https://github.com/duckduckgo/translate-kit",
+      "megabytes": null,
+      "license": "Apache-2.0",
+      "for": "Firefox Translations; also pulls mozilla/translations, cld2 and zstd"
+    }
+  ],
+  "testData": [
+    {
+      "name": "google/fleurs",
+      "revision": "70bb2e84b976b7e960aa89f1c648e09c59f894dd",
+      "source": "https://huggingface.co/datasets/google/fleurs",
+      "files": [
+        "data/el_gr/audio/test.tar.gz",
+        "data/ru_ru/audio/test.tar.gz",
+        "data/en_us/audio/test.tar.gz",
+        "data/es_419/audio/test.tar.gz",
+        "data/*/test.tsv"
+      ],
+      "megabytes": 1656.4,
+      "license": "CC-BY-4.0",
+      "for": "reproducing the authors' claimed recognition errors on the same public recordings"
+    }
+  ]
+}
