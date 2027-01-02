@@ -50,7 +50,7 @@ Recordings go one after another at the speed of real speech. The lag is the time
 | Cohere Nano, Firefox, EL→RU | 0.6 s (0.8) | 4.8 s (7.0) |
 | GigaAM v4, Firefox, RU→EL | 0.2 s (0.3) | 5.6 s (9.4) |
 
-- **This is not yet the lag a listener will feel.** A whole piece has to be heard to its end first, and our recordings last about 11 s. Shorter pieces are still to be tested.
+- **This is not yet the lag a listener will feel.** A whole piece has to be heard to its end first, and our recordings last about 11 s. How to cut speech into shorter pieces: [first results on the Mac](/dev/research/short-pieces).
 - **Heat is an open question.** The iPhone reported serious heating from the 5th minute in one run, streaming TinyASR with Firefox. The same recognition with TinyTranslate stayed cool. None of these runs slowed down. We will measure heat and battery use without a charger in the 60-minute runs (D-47). The Xiaomi reported no heating, its battery stayed at 34–36 °C.
 - **Memory on the Xiaomi.** The Cohere Nano chain took 868 MB at its peak, GigaAM 660 MB. On a phone with 4 GB this is risky.
 

@@ -9,6 +9,7 @@ Replay harness, public fixtures, result schemas and reports. Results: `reports/2
 | `mt_bench.py` | Translation: direct or through English, from correct or recognized text |
 | `tap.swift` | Lets the models hear one app on a Mac without saving the sound. macOS asks for permission |
 | `live_bench.py` | Live speech: recognition and translation of one playback, stores counts only |
+| `chunk_bench.py` | Ways to cut live speech into pieces: errors, estimated wait, translation of the pieces |
 | `phone/` | Akovio Bench, a temporary app that runs the models on phones (D-40). `build.sh` builds it, `prepare.py` lays out the data, `run_phone.py` runs it over the cable, `compare.py` compares the texts with the Mac |
 
 Downloads live in `.cache/`, raw results in `out/`. Neither is committed.
