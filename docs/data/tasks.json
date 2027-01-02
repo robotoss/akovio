@@ -259,11 +259,13 @@
     "requirements": [
       "R07"
     ],
-    "status": "TODO",
+    "status": "IN_PROGRESS",
     "dependsOn": [
       "S1-01"
     ],
-    "evidence": [],
+    "evidence": [
+      "/dev/research/voices-and-audio"
+    ],
     "priority": "P0",
     "type": "spike",
     "blocker": null
