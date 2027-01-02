@@ -1,15 +1,12 @@
 #include "bench.h"
+#include "engine.h"
 
-#include <chrono>
 #include <cstdint>
 #include <cstdio>
 #include <cstdlib>
 #include <cstring>
 #include <memory>
-#include <stdexcept>
-#include <string>
 #include <thread>
-#include <vector>
 
 #ifdef __APPLE__
 #include <mach/mach.h>
@@ -20,12 +17,9 @@
 #include "transcribe.h"
 #include "translate_kit/translate_kit.h"
 
-using Clock = std::chrono::steady_clock;
 using std::string;
 
-static double ms_since(Clock::time_point t) { return std::chrono::duration<double, std::milli>(Clock::now() - t).count(); }
-
-static string quote(const string &s) {
+string quote(const string &s) {
     string out = "\"";
     for (unsigned char c : s) {
         if (c == '"' || c == '\\') { out += '\\'; out += char(c); }
@@ -34,24 +28,6 @@ static string quote(const string &s) {
     }
     return out + "\"";
 }
-
-// Sound that arrives in pieces: with pace on, a piece is not available before it would have been spoken.
-struct Sound {
-    std::vector<float> pcm;
-    Clock::time_point start;  // when the first sample was spoken
-    bool paced;
-    void wait(size_t samples) const {
-        if (paced) std::this_thread::sleep_until(start + std::chrono::microseconds(samples * 1000000 / 16000));
-    }
-};
-
-struct ab_engine {
-    Clock::time_point next{};  // end of the sound heard so far
-    string info = "CPU";       // where the model runs
-    virtual ~ab_engine() = default;
-    virtual string audio(const Sound &, double &) { throw std::runtime_error("not a recognizer"); }
-    virtual string text(const string &) { throw std::runtime_error("not a translator"); }
-};
 
 namespace {
 
@@ -187,8 +163,9 @@ extern "C" ab_engine *ab_open(const char *kind, const char *lang, const char *mo
     string k = kind, l = lang, home = models;
     try {
         if (k == "tinyasr" || k == "tinyasr-live") return new TinyAsr(home + "/tinyasr", l, threads, k == "tinyasr-live");
-        if (k == "cohere-nano") return new Transcribe(home + "/" + k + ".gguf", l, threads);
+        if (k == "cohere-nano" || k == "gigaam-multi") return new Transcribe(home + "/" + k + ".gguf", l, threads);
         if (k == "gigaam-v4") return new Transcribe(home + "/" + k + ".gguf", "", threads);  // finds the language itself
+        if (ab_engine *voice = open_voice(k, l, home, threads)) return voice;
         string src = l.substr(0, 2), tgt = l.substr(l.size() - 2);
         if (k == "firefox") return new Firefox(home + "/firefox", src, tgt);
         if (k == "tinytranslate") return new TinyTranslate(home + "/tinytranslate", src, tgt, threads);

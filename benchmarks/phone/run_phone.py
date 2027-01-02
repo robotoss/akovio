@@ -5,6 +5,7 @@
     python3 run_phone.py android run [WORD ...]  start runs whose name contains a WORD,
                                                  one app launch each; ~WORD leaves runs out
     python3 run_phone.py android pull            collect what is already there
+    python3 run_phone.py android sound           collect the sound the voices made
     python3 run_phone.py android clean           remove the app with all its files
     python3 run_phone.py summary                 table of everything collected
 
@@ -40,7 +41,7 @@ class Android:
         if not serial:
             raise SystemExit("no Android phone connected")
         self.adb = [adb, "-s", serial]
-        self.name = self.shell("getprop ro.product.model").strip()
+        self.name = self.shell("getprop ro.product.model").strip().replace(" ", "-")
 
     def shell(self, cmd, check=True):
         return sh(*self.adb, "shell", cmd, check=check)
@@ -58,6 +59,10 @@ class Android:
 
     def forget(self, run):
         self.shell(f"rm -f {self.home}/results/{run}.json")
+
+    def sound(self, out):
+        (out / "sound").mkdir(exist_ok=True)
+        sh(*self.adb, "pull", f"{self.home}/results/.", out / "sound")
 
     def alive(self):
         return bool(self.shell(f"pidof {APP}", check=False).strip())
@@ -82,7 +87,8 @@ class IPhone:
 
     def push(self):
         for f in ("plan.json", "models", "audio"):
-            self.copy("to", DATA / f, f"Documents/{f}")
+            if (DATA / f).exists():  # a plan with voices has no recordings
+                self.copy("to", DATA / f, f"Documents/{f}")
 
     def copy(self, way, source, destination, check=True):
         self.ctl("copy", way, "--device", self.udid, "--domain-type", "appDataContainer", "--domain-identifier", APP,
@@ -98,6 +104,9 @@ class IPhone:
         empty = HERE / "build" / "empty.json"
         empty.write_text("{}")
         self.copy("to", empty, f"Documents/results/{run}.json", check=False)
+
+    def sound(self, out):
+        self.copy("from", "Documents/results", out / "sound")
 
     def alive(self):
         return "AkovioBench.app" in self.ctl("info", "processes", "--device", self.udid)
@@ -127,7 +136,12 @@ def describe(r):
     load, mb = sum(r["loadMs"]), (r.get("after") or {}).get("peakMb", -1)
     head = f"{r['run']:<46} {'ok' if r.get('finished') else 'STOPPED'} {r.get('error') or ''} load {load / 1000:.1f} s, peak {mb:.0f} MB"
     heard = [l for l in lines if l.get("seconds")]
-    if heard:  # work per 10 s of speech; the first sentence is left in
+    if r["run"].startswith("voice_"):
+        said = [json.loads(l["outputs"][0]) for l in lines[1:]]  # the first phrase only warms up
+        slow = sorted(s["ms"] for s in said)
+        head += (f", {statistics.median(slow):.0f} ms per phrase, slowest 5% {slow[int(.95 * (len(slow) - 1))]:.0f} ms, first sound after "
+                 f"{statistics.median(s['first'] for s in said):.0f} ms, {sum(slow) / 1000 / sum(s['seconds'] for s in said):.2f} s of work per second of sound")
+    elif heard:  # work per 10 s of speech; the first sentence is left in
         per = sorted(10 * l["ms"][0] / 1000 / l["seconds"] for l in heard)
         head += f", {statistics.median(per):.1f} s per 10 s of speech, slowest 5% {per[int(.95 * (len(per) - 1))]:.1f} s"
     else:
@@ -161,6 +175,8 @@ def main():
     action, words = sys.argv[2], sys.argv[3:]
     if action == "push":
         phone.push()
+    elif action == "sound":
+        phone.sound(out)
     elif action == "clean":
         phone.clean()
     elif action == "pull":

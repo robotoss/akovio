@@ -7,6 +7,8 @@ import android.os.BatteryManager
 import android.os.Build
 import android.os.PowerManager
 import java.io.File
+import java.nio.ByteBuffer
+import java.nio.ByteOrder
 
 internal object Native {
     init { System.loadLibrary("bench") }
@@ -16,6 +18,11 @@ internal object Native {
     external fun info(engine: Long): ByteArray
     external fun close(engine: Long)
     external fun peakMb(): Double
+    external fun liveOpen(kind: ByteArray, src: ByteArray, tgt: ByteArray, models: ByteArray, threads: Int): Long
+    external fun livePush(live: Long, pcm: ShortArray, count: Int)
+    external fun livePull(live: Long, pcm: ShortArray): Int
+    external fun liveEvent(live: Long): ByteArray?
+    external fun liveClose(live: Long)
 }
 
 private class NativeEngine(private val p: Long) : Engine {
@@ -23,6 +30,12 @@ private class NativeEngine(private val p: Long) : Engine {
     override fun audio(path: String, paced: Boolean) = checkNotNull(Native.audio(p, path.encodeToByteArray(), paced)).decodeToString()
     override fun text(text: String) = checkNotNull(Native.text(p, text.encodeToByteArray())) { "no translation" }.decodeToString()
     override fun close() = Native.close(p)
+}
+
+private class NativeLive(override val handle: Long) : LiveEngine {
+    override fun push(pcm: ShortArray, count: Int) = Native.livePush(handle, pcm, count)
+    override fun event() = Native.liveEvent(handle)?.decodeToString()
+    override fun close() = Native.liveClose(handle)
 }
 
 class AndroidPhone(private val context: Context) : Phone {
@@ -46,6 +59,14 @@ class AndroidPhone(private val context: Context) : Phone {
 
     override fun open(step: Step, models: String, threads: Int): Engine =
         NativeEngine(Native.open(step.engine.encodeToByteArray(), step.lang.encodeToByteArray(), models.encodeToByteArray(), threads))
+
+    override fun openLive(choice: LiveChoice, models: String, threads: Int): LiveEngine =
+        NativeLive(Native.liveOpen(choice.recognizer.encodeToByteArray(), choice.from.encodeToByteArray(), choice.target.encodeToByteArray(), models.encodeToByteArray(), threads))
+
+    override fun pcm(path: String): ShortArray {
+        val b = ByteBuffer.wrap(File(path).readBytes()).order(ByteOrder.LITTLE_ENDIAN).asShortBuffer()
+        return ShortArray(b.remaining()).also { b.get(it) }
+    }
 
     override fun read(path: String) = File(path).readText()
     override fun write(path: String, text: String) { File(path).apply { parentFile?.mkdirs() }.writeText(text) }

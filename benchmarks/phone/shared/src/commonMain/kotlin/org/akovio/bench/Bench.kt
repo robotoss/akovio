@@ -29,6 +29,9 @@ interface Phone {
     val home: String
     fun health(): Health
     fun open(step: Step, models: String, threads: Int): Engine
+    fun openLive(choice: LiveChoice, models: String, threads: Int): LiveEngine
+    /** Raw 16-bit sound. */
+    fun pcm(path: String): ShortArray
     fun read(path: String): String
     fun write(path: String, text: String)
 }

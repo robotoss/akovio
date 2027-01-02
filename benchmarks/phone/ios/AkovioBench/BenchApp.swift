@@ -1,13 +1,19 @@
 import Shared
 import SwiftUI
 
-/// `devicectl device process launch … org.akovio.bench --run ID` starts a run at once.
+/// `devicectl device process launch … org.akovio.bench --run ID` starts a run at once,
+/// `--live "tinyasr el ru mic 0"` the live translation, see LiveChoice.
 @main
 struct BenchApp: App {
     @State private var model = BenchModel()
+    @State private var live = LiveModel()
+    @Environment(\.scenePhase) private var phase
 
     var body: some Scene {
-        WindowGroup { BenchView(model: model) }
+        WindowGroup {
+            BenchView(model: model, live: live)
+                .onChange(of: phase) { if phase == .background { live.leave() } }
+        }
     }
 }
 
@@ -21,9 +27,12 @@ final class BenchModel {
         _ = bench.watch { [weak self] s in
             MainActor.assumeIsolated { self?.state = s }
         }
+        start(Self.argument("--run"))
+    }
+
+    static func argument(_ name: String) -> String? {
         let args = CommandLine.arguments
-        let flag = args.firstIndex(of: "--run")
-        start(flag.flatMap { args.indices.contains($0 + 1) ? args[$0 + 1] : nil })
+        return args.firstIndex(of: name).flatMap { args.indices.contains($0 + 1) ? args[$0 + 1] : nil }
     }
 
     func start(_ id: String?) { bench.start(id: id) }
@@ -31,6 +40,8 @@ final class BenchModel {
 
 struct BenchView: View {
     let model: BenchModel
+    let live: LiveModel
+    @State private var showsLive = BenchModel.argument("--live") != nil
 
     var body: some View {
         NavigationStack {
@@ -41,6 +52,7 @@ struct BenchView: View {
                         if !s.last.isEmpty { Text(s.last) }
                     }
                     if !s.busy {
+                        Section { Button("Live translation") { showsLive = true } }
                         Section {
                             ForEach(s.runs, id: \.self) { id in
                                 Button(id) { model.start(id) }
@@ -51,6 +63,8 @@ struct BenchView: View {
             }
             .navigationTitle(model.state?.run ?? "Akovio Bench")
             .navigationBarTitleDisplayMode(.inline)
+            .navigationDestination(isPresented: $showsLive) { LiveView(model: live) }
+            .task { live.launch(BenchModel.argument("--live")) }
         }
     }
 }

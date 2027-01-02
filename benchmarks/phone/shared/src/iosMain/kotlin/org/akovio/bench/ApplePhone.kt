@@ -6,15 +6,24 @@ import kotlinx.cinterop.ByteVar
 import kotlinx.cinterop.CPointer
 import kotlinx.cinterop.allocArray
 import kotlinx.cinterop.memScoped
+import kotlinx.cinterop.addressOf
 import kotlinx.cinterop.toKString
+import kotlinx.cinterop.toLong
+import kotlinx.cinterop.usePinned
 import org.akovio.bench.native.ab_audio
 import org.akovio.bench.native.ab_close
 import cnames.structs.ab_engine
+import cnames.structs.ab_live
 import org.akovio.bench.native.ab_info
+import org.akovio.bench.native.ab_live_close
+import org.akovio.bench.native.ab_live_event
+import org.akovio.bench.native.ab_live_open
+import org.akovio.bench.native.ab_live_push
 import org.akovio.bench.native.ab_open
 import org.akovio.bench.native.ab_peak_mb
 import org.akovio.bench.native.ab_string_free
 import org.akovio.bench.native.ab_text
+import platform.Foundation.NSData
 import platform.Foundation.NSDocumentDirectory
 import platform.Foundation.NSFileManager
 import platform.Foundation.NSProcessInfo
@@ -24,12 +33,14 @@ import platform.Foundation.NSString
 import platform.Foundation.NSUTF8StringEncoding
 import platform.Foundation.NSUserDomainMask
 import platform.Foundation.create
+import platform.Foundation.dataWithContentsOfFile
 import platform.Foundation.stringByDeletingLastPathComponent
 import platform.Foundation.stringWithContentsOfFile
 import platform.Foundation.thermalState
 import platform.Foundation.writeToFile
 import platform.UIKit.UIDevice
 import platform.UIKit.UIDeviceBatteryState
+import platform.posix.memcpy
 
 private class NativeEngine(private val p: CPointer<ab_engine>) : Engine {
     override val backend = ab_info(p)?.toKString().orEmpty()
@@ -40,6 +51,13 @@ private class NativeEngine(private val p: CPointer<ab_engine>) : Engine {
         checkNotNull(s) { "no translation" }
         return s.toKString().also { ab_string_free(s) }
     }
+}
+
+private class NativeLive(private val p: CPointer<ab_live>) : LiveEngine {
+    override val handle = p.toLong()
+    override fun push(pcm: ShortArray, count: Int) { if (count > 0) pcm.usePinned { ab_live_push(p, it.addressOf(0), count) } }
+    override fun event(): String? = ab_live_event(p)?.let { s -> s.toKString().also { ab_string_free(s) } }
+    override fun close() = ab_live_close(p)
 }
 
 class ApplePhone : Phone {
@@ -64,6 +82,18 @@ class ApplePhone : Phone {
     override fun open(step: Step, models: String, threads: Int): Engine = memScoped {
         val err = allocArray<ByteVar>(500)
         NativeEngine(checkNotNull(ab_open(step.engine, step.lang, models, threads, err, 500)) { err.toKString() })
+    }
+
+    override fun openLive(choice: LiveChoice, models: String, threads: Int): LiveEngine = memScoped {
+        val err = allocArray<ByteVar>(500)
+        NativeLive(checkNotNull(ab_live_open(choice.recognizer, choice.from, choice.target, models, threads, err, 500)) { err.toKString() })
+    }
+
+    override fun pcm(path: String): ShortArray {
+        val data = NSData.dataWithContentsOfFile(path) ?: throw IllegalStateException("cannot read $path")
+        val out = ShortArray((data.length / 2u).toInt())
+        if (out.isNotEmpty()) out.usePinned { memcpy(it.addressOf(0), data.bytes, out.size.toULong() * 2u) }
+        return out
     }
 
     override fun read(path: String) =

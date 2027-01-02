@@ -1,4 +1,4 @@
-# Both Rust engines in one library. Linked separately, each brings its own copy of the
+# All Rust engines in one library. Linked separately, each brings its own copy of the
 # Rust standard library and the app does not link (320 duplicate symbols).
 [package]
 name = "bench-rust"
@@ -11,6 +11,7 @@ crate-type = ["staticlib"]
 
 [dependencies]
 tinyasr = { path = "../../../.cache/engines/tinyasr", features = ["c-api"] }
+pokka-core = { path = "../../../.cache/engines/pokka/rust/pokka-core" }
 tinytranslate = { path = "../../../.cache/engines/tinytranslate", features = ["c-api"] }
 
 [profile.release]

@@ -9,6 +9,7 @@ Replay harness, public fixtures, result schemas and reports. Results: `reports/2
 | `mt_bench.py` | Translation: direct or through English, from correct or recognized text |
 | `tap.swift` | Lets the models hear one app on a Mac without saving the sound. macOS asks for permission |
 | `live_bench.py` | Live speech: recognition and translation of one playback, stores counts only |
+| `noise_bench.py` | The same recordings with voices around and a phone 3 m away |
 | `chunk_bench.py` | Ways to cut live speech into pieces: errors, estimated wait, translation of the pieces |
 | `context_bench.py` | Does the translator do better when it sees earlier phrases |
 | `voice_bench.py` | The same 30 phrases in every voice, a page for blind listening |
