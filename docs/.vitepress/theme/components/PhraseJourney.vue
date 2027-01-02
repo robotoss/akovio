@@ -29,6 +29,6 @@ const { l } = useLang()
       <q>{{ l('Where is the station?', 'Где вокзал?') }}</q>
       <small>{{ l('in ordinary headphones', 'в обычных наушниках') }}</small>
     </div>
-    <figcaption>{{ l('The goal is to stay 2–3 seconds behind the speaker. Nothing has been measured yet.', 'Цель — отставать от говорящего на 2–3 секунды. Пока это не измерено.') }}</figcaption>
+    <figcaption>{{ l('The goal is to start within 3 seconds after the phrase ends. From Greek into Russian two phones manage it.', 'Цель — начинать перевод не позже 3 секунд после конца фразы. С греческого на русский два телефона уже успевают.') }}</figcaption>
   </figure>
 </template>

@@ -258,5 +258,18 @@
     },
     "neededBy": "S2",
     "status": "open"
+  },
+  {
+    "id": "Q-29",
+    "question": {
+      "en": "How does the app tell a strong phone from a weak one, when Android has thousands of models?",
+      "ru": "Как приложение отличит сильный телефон от слабого, если Android-моделей тысячи?"
+    },
+    "recommendation": {
+      "en": "Measure on the phone itself instead of keeping a list of models. Check memory, time a few seconds of ready-made speech on the small model, test the big one again after download. If the translation starts to lag or the phone overheats, go back to the small model and say so. People can choose by hand in settings. Not tested: how well the small model's time predicts the big one.",
+      "ru": "Замерить прямо на телефоне, а не вести список моделей. Проверить память, засечь время маленькой модели на нескольких секундах готовой речи, а большую проверить ещё раз после загрузки. Если перевод начал отставать или телефон перегрелся, вернуться на маленькую модель и сказать об этом. В настройках можно выбрать вручную. Не проверено, насколько точно скорость маленькой модели предсказывает скорость большой."
+    },
+    "neededBy": "S2",
+    "status": "open"
   }
 ]

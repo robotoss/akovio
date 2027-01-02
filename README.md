@@ -9,7 +9,7 @@
 Listens to the speech around you and speaks the translation into your headphones.<br>
 No cloud. No account. No ads. Free for everyone.
 
-[![Status: step 1](https://img.shields.io/badge/status-step_1_%C2%B7_experiments-ffc53d)](docs/project/roadmap.md)
+[![Status: step 1 done](https://img.shields.io/badge/status-step_1_%C2%B7_done-ffc53d)](docs/project/roadmap.md)
 [![License: Apache-2.0](https://img.shields.io/badge/license-Apache--2.0-1b1b1f)](LICENSE)
 ![Platforms: iOS and Android](https://img.shields.io/badge/platforms-iOS_%C2%B7_Android-1b1b1f)
 

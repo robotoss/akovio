@@ -733,5 +733,110 @@
     "ownerWords": "по греческому ничего сказать ен смогу я не понима/ ок там или нет послушай сам и реши у тебя есть аудио проверка",
     "status": "accepted",
     "adr": null
+  },
+  {
+    "id": "D-50",
+    "date": "2027-01-02",
+    "title": {
+      "en": "Step 1 is cut to two checks",
+      "ru": "Шаг 1 сокращён до двух проверок"
+    },
+    "decision": {
+      "en": "To close step 1 we need only two checks: difficult sound, and the whole translation on a phone with a microphone and headphones. Folding, store delivery, the database and Kotlin with Swift move to development. Reducing errors without AI waits until noise proves it necessary. Comparing similar apps is no longer part of step 1. We stop tuning for the old Xiaomi and try a newer Android phone, a Pixel 9.",
+      "ru": "Чтобы закрыть шаг 1, нужны только две проверки: трудный звук и весь перевод на телефоне с микрофоном и наушниками. Складывание телефона, доставка через магазины, база данных и связь Kotlin со Swift переходят в разработку. Способы уменьшить ошибки без ИИ откладываем, пока шум не покажет, что они нужны. Сравнение похожих приложений из шага 1 убираем. Под старый Xiaomi больше ничего не подгоняем, берём более новый Android — Pixel 9."
+    },
+    "ownerWords": "мы не раздуваем работу? у нас аж 6 пунктов еще думаю при складывание это уже в разарботку отдавать / xiaomi довольно старый телефон стоил ли из-за него заморачиваться? / могу подключить посе xiaomi pixel 9 / почитсти что не нужно что бы закрыть фазу 1",
+    "status": "accepted",
+    "adr": null
+  },
+  {
+    "id": "D-51",
+    "date": "2027-01-02",
+    "title": {
+      "en": "The first live listening is fine",
+      "ru": "Живой перевод слушать можно"
+    },
+    "decision": {
+      "en": "The owner listened to live Greek and Spanish on a Pixel 9 Pro XL with Bluetooth headphones and found the translation fine overall. Two remarks: sometimes it starts quickly and sometimes waits long for the end of a phrase, and there should be a choice of voices, at least in Russian.",
+      "ru": "Владелец послушал живой перевод с греческого и испанского на Pixel 9 Pro XL в Bluetooth-наушниках: в целом нормально. Два замечания: перевод то начинается быстро, то долго ждёт конца фразы, и нужен выбор голосов, хотя бы на русском."
+    },
+    "ownerWords": "да вроде ок тока почему то иногда начинает переводить быстр о а иногда ждет долго пока фраза видимо дозакончится но в целов все ок тока как будто голоса бы тоже повыбирать как минимум на русском",
+    "status": "accepted",
+    "adr": null
+  },
+  {
+    "id": "D-52",
+    "date": "2027-01-02",
+    "title": {
+      "en": "Russian voices: Ekaterina and Roman",
+      "ru": "Русские голоса: Ekaterina и Roman"
+    },
+    "decision": {
+      "en": "Russian gets two Silero voices, Ekaterina as the female one and Roman as the male one. For the other languages the voices picked so far stay for now.",
+      "ru": "Для русского берём два голоса Silero: женский Ekaterina и мужской Roman. Для остальных языков пока остаются голоса, выбранные раньше."
+    },
+    "ownerWords": "ekaterina и roman то их можно и оставлять как женский мужской по другим языка не скажу там то что ты выбирал пока",
+    "status": "accepted",
+    "adr": null
+  },
+  {
+    "id": "D-53",
+    "date": "2027-01-02",
+    "title": {
+      "en": "The delay limit: 3 s typically, 5 s at the slowest",
+      "ru": "Предел задержки: обычно до 3 с, в медленных случаях до 5 с"
+    },
+    "decision": {
+      "en": "The owner asked us to work out a delay that is comfortable for people. From the end of the last word to the first sound of the translation, the median is at most 3 s and 95% of phrases start within 5 s. The delay of wireless headphones is not included. This is a choice based on research and our measurements, not a test with our own listeners.",
+      "ru": "Владелец поручил рассчитать удобную для людей задержку. От конца последнего слова до первого звука перевода медиана не больше 3 с, а 95% фраз начинаются не позже 5 с. Задержка беспроводных наушников сюда не входит. Это выбор по исследованиям и нашим замерам, а не проверка на своих слушателях."
+    },
+    "ownerWords": "Какую задержку считаем допустимой? сам расчитать точчн о удобно для люжей",
+    "status": "accepted",
+    "adr": null
+  },
+  {
+    "id": "D-54",
+    "date": "2027-01-02",
+    "title": {
+      "en": "The error limit: up to 15% of words",
+      "ru": "Предел ошибок: до 15% слов"
+    },
+    "decision": {
+      "en": "The owner asked us to work out how many errors are acceptable. When the speaker is near the phone and it is quiet, recognition in pieces gets at most 15% of words wrong, loses at most 10% of numbers and at most 5% of negations. Above 25% the translation can't be relied on. The word limits lean on studies of captions and transcripts; the limits for numbers and negations are our own choice, made after we saw the measurements.",
+      "ru": "Владелец поручил рассчитать, сколько ошибок допустимо. Когда говорящий рядом с телефоном и вокруг тихо, распознавание кусками ошибается не больше чем в 15% слов, теряет не больше 10% чисел и не больше 5% отрицаний. Если ошибок больше 25%, на перевод полагаться нельзя. Пределы для слов опираются на исследования субтитров и расшифровок, а для чисел и «не» это наш выбор, сделанный, когда замеры уже были."
+    },
+    "ownerWords": "Да, рассчитай",
+    "status": "accepted",
+    "adr": null
+  },
+  {
+    "id": "D-55",
+    "date": "2027-01-02",
+    "title": {
+      "en": "No Pixel run without a charger; translation and voices accepted",
+      "ru": "Pixel без зарядки не гоняем; перевод и голоса приняты"
+    },
+    "decision": {
+      "en": "Step 1 does not wait for the Pixel run without a charger: it stays NOT_RUN. Translation with Firefox through English and the voices are accepted: Silero Ekaterina and Roman for Russian, Pokka Mini for English and Spanish, Supertonic 3 for Greek. The owner worries that there are too many recognition models on one phone, so that part is still open.",
+      "ru": "Прогон Pixel без зарядки шаг 1 не держит, он остаётся NOT_RUN. Приняты перевод Firefox через английский и голоса: для русского Silero Ekaterina и Roman, для английского и испанского Pokka Mini, для греческого Supertonic 3. Владельца смущает, что моделей распознавания на одном телефоне слишком много, поэтому эта часть ещё открыта."
+    },
+    "ownerWords": "тут скип считаем все ок / не много сразу моделей на 1 телефоне если будет русский и греческий или слабый как будето слишком много всего нет? перевод ок голоса ок",
+    "status": "accepted",
+    "adr": null
+  },
+  {
+    "id": "D-56",
+    "date": "2027-01-02",
+    "title": {
+      "en": "Recognition: Cohere Nano, and TinyASR for Russian and weak phones",
+      "ru": "Распознавание: Cohere Nano, а для русского и слабых телефонов TinyASR"
+    },
+    "decision": {
+      "en": "Greek, English and Spanish speech is recognized by Cohere Nano, Russian speech by TinyASR, because Cohere Nano does not know Russian. Weak phones use TinyASR for everything. GigaAM is not in the first release; it can come later as a separate pack if Russian in noise turns out to matter.",
+      "ru": "Греческую, английскую и испанскую речь распознаёт Cohere Nano, русскую — TinyASR, потому что Cohere Nano русского не знает. На слабых телефонах всё распознаёт TinyASR. GigaAM в первый релиз не берём; её можно добавить позже отдельным пакетом, если русская речь в шуме окажется важна."
+    },
+    "ownerWords": "а что если просто брать всегда для всего Cohere? / Cohere не распознает русский? / давай",
+    "status": "accepted",
+    "adr": null
   }
 ]

@@ -27,10 +27,10 @@ const to = (p: string) => withBase((ru.value ? '/ru' : '') + p)
       </section>
       <p class="ak-map-link"><span>{{ l('the core tells the engines when to work', 'ядро решает, когда движкам работать') }}</span></p>
       <section data-k="model">
-        <h4>{{ l('Engines with models', 'Движки с моделями') }}<small>{{ l('candidates, chosen after step 1', 'кандидаты, выберем после шага 1') }}</small></h4>
+        <h4>{{ l('Engines with models', 'Движки с моделями') }}<small>{{ l('chosen in step 1', 'выбраны на шаге 1') }}</small></h4>
         <div>
-          <a :href="to('/dev/research/recognition')"><b>{{ l('1. Recognition', '1. Распознавание') }}</b><span>TinyASR</span></a>
-          <a :href="to('/dev/research/translation')"><b>{{ l('2. Translation', '2. Перевод') }}</b><span>TinyTranslate, Firefox</span></a>
+          <a :href="to('/dev/research/recognition')"><b>{{ l('1. Recognition', '1. Распознавание') }}</b><span>Cohere Nano, TinyASR</span></a>
+          <a :href="to('/dev/research/translation')"><b>{{ l('2. Translation', '2. Перевод') }}</b><span>Firefox</span></a>
           <a :href="to('/dev/research/voices-and-audio')"><b>{{ l('3. Voice', '3. Голос') }}</b><span>{{ l('one per language', 'свой для каждого языка') }}</span></a>
         </div>
       </section>

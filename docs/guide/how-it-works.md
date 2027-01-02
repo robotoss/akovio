@@ -18,7 +18,7 @@ To translate, you first have to hear at least part of the phrase. So Akovio work
 
 <LagStrip />
 
-We want the lag to be 2–3 seconds. That is a goal; we have not tested it on phones yet.
+We want the translation to start usually within 3 seconds after the phrase ends. In trials on two phones it did from Greek into Russian; from Russian into Greek it still sometimes takes longer.
 
 ## Where to put the phone
 

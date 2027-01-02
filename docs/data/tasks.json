@@ -212,7 +212,7 @@
     "requirements": [
       "R14"
     ],
-    "status": "IN_PROGRESS",
+    "status": "DONE",
     "dependsOn": [
       "S0-09"
     ],
@@ -236,7 +236,7 @@
       "R19",
       "R22"
     ],
-    "status": "IN_PROGRESS",
+    "status": "DONE",
     "dependsOn": [
       "S1-01"
     ],
@@ -244,7 +244,9 @@
       "/dev/research/first-run",
       "/dev/research/live-speech",
       "/dev/research/short-pieces",
-      "/dev/research/earlier-phrases"
+      "/dev/research/earlier-phrases",
+      "/dev/research/noise",
+      "/dev/research/step-1-status"
     ],
     "priority": "P0",
     "type": "spike",
@@ -260,13 +262,14 @@
     "requirements": [
       "R07"
     ],
-    "status": "IN_PROGRESS",
+    "status": "DONE",
     "dependsOn": [
       "S1-01"
     ],
     "evidence": [
       "/dev/research/voices-and-audio",
-      "/dev/research/listen"
+      "/dev/research/listen",
+      "/dev/research/phone-test"
     ],
     "priority": "P0",
     "type": "spike",
@@ -276,25 +279,28 @@
     "id": "S1-04",
     "sprint": "S1",
     "title": {
-      "en": "Audio routes, and whether full duplex is possible",
-      "ru": "Маршруты звука и возможен ли full duplex"
+      "en": "Sound in headphones while the microphone works; checked together with S1-07",
+      "ru": "Звук в наушниках, пока работает микрофон; проверяем вместе с S1-07"
     },
     "requirements": [
       "R03"
     ],
-    "status": "TODO",
+    "status": "DONE",
     "dependsOn": [
-      "S0-08",
-      "S0-09"
+      "S1-02",
+      "S1-03",
+      "S1-10"
     ],
-    "evidence": [],
+    "evidence": [
+      "/dev/research/phone-test"
+    ],
     "priority": "P0",
     "type": "spike",
     "blocker": null
   },
   {
     "id": "S1-05",
-    "sprint": "S1",
+    "sprint": "S3",
     "title": {
       "en": "Short experiment: does the session survive folding?",
       "ru": "Короткий эксперимент: не прервётся ли сессия, если сложить телефон"
@@ -304,8 +310,7 @@
     ],
     "status": "TODO",
     "dependsOn": [
-      "S0-08",
-      "S0-09"
+      "S2-05"
     ],
     "evidence": [],
     "priority": "P0",
@@ -314,7 +319,7 @@
   },
   {
     "id": "S1-06",
-    "sprint": "S1",
+    "sprint": "S3",
     "title": {
       "en": "Short experiments: store assets, SQLCipher, interop, mutation tools",
       "ru": "Короткие эксперименты: доставка через магазины, SQLCipher, interop, инструменты мутационных тестов"
@@ -326,8 +331,7 @@
     ],
     "status": "TODO",
     "dependsOn": [
-      "S0-07",
-      "S0-09"
+      "S2-05"
     ],
     "evidence": [],
     "priority": "P0",
@@ -338,29 +342,30 @@
     "id": "S1-07",
     "sprint": "S1",
     "title": {
-      "en": "Whole chains: 2–3 sets of models on a Mac, then on phones, pick the best",
-      "ru": "Связки целиком: 2–3 набора моделей на Mac, потом на телефонах, выбрать лучший"
+      "en": "The whole translation on a phone: microphone, translation, headphones; the owner listens, the iPhone runs without a charger",
+      "ru": "Весь перевод на телефоне: микрофон, перевод, наушники; владелец слушает, iPhone работает без зарядки"
     },
     "requirements": [
       "R01",
       "R14"
     ],
-    "status": "TODO",
+    "status": "DONE",
     "dependsOn": [
       "S1-02",
       "S1-03",
-      "S1-04",
-      "S1-09",
       "S1-10"
     ],
-    "evidence": [],
+    "evidence": [
+      "/dev/research/phone-test",
+      "/dev/research/step-1-status"
+    ],
     "priority": "P0",
     "type": "spike",
     "blocker": null
   },
   {
     "id": "S1-08",
-    "sprint": "S1",
+    "sprint": "S9",
     "title": {
       "en": "Install the closest existing apps and compare",
       "ru": "Установить самые похожие приложения и сравнить"
@@ -370,20 +375,19 @@
     ],
     "status": "TODO",
     "dependsOn": [
-      "S0-04",
-      "S0-09"
+      "S0-04"
     ],
     "evidence": [],
-    "priority": "P0",
+    "priority": "P2",
     "type": "research",
     "blocker": null
   },
   {
     "id": "S1-09",
-    "sprint": "S1",
+    "sprint": "S3",
     "title": {
-      "en": "Fewer recognition errors without AI: second pass, voting among variants, word scores; count fixed and damaged phrases",
-      "ru": "Меньше ошибок распознавания без ИИ: второй проход, голосование вариантов, оценка слов; считаем исправленное и испорченное"
+      "en": "Fewer recognition errors without AI: second pass, voting among variants, word scores; count fixed and damaged phrases. Returns to step 1 if noise breaks recognition",
+      "ru": "Меньше ошибок распознавания без ИИ: второй проход, голосование вариантов, оценка слов; считаем исправленное и испорченное. Вернётся в шаг 1, если распознавание не справится с шумом"
     },
     "requirements": [
       "R20",
@@ -392,11 +396,10 @@
     ],
     "status": "TODO",
     "dependsOn": [
-      "S1-02",
-      "S1-10"
+      "S1-02"
     ],
     "evidence": [],
-    "priority": "P0",
+    "priority": "P1",
     "type": "spike",
     "blocker": null
   },
@@ -404,13 +407,13 @@
     "id": "S1-10",
     "sprint": "S1",
     "title": {
-      "en": "Early launch of every candidate on an iPhone and an Android phone",
-      "ru": "Ранний запуск каждого кандидата на iPhone и на Android"
+      "en": "Early launch of the leading candidates on an iPhone and Android phones",
+      "ru": "Ранний запуск лучших кандидатов на iPhone и на Android"
     },
     "requirements": [
       "R14"
     ],
-    "status": "IN_PROGRESS",
+    "status": "DONE",
     "dependsOn": [
       "S1-01"
     ],
@@ -434,9 +437,7 @@
     ],
     "status": "TODO",
     "dependsOn": [
-      "S1-06",
-      "S1-07",
-      "S1-08"
+      "S1-07"
     ],
     "evidence": [],
     "priority": "P0",
@@ -455,8 +456,7 @@
     ],
     "status": "TODO",
     "dependsOn": [
-      "S1-04",
-      "S1-05"
+      "S1-04"
     ],
     "evidence": [],
     "priority": "P0",
@@ -477,7 +477,7 @@
     ],
     "status": "TODO",
     "dependsOn": [
-      "S1-05"
+      "S1-07"
     ],
     "evidence": [],
     "priority": "P0",
@@ -536,7 +536,8 @@
     ],
     "status": "TODO",
     "dependsOn": [
-      "S2-05"
+      "S2-05",
+      "S1-06"
     ],
     "evidence": [],
     "priority": "P0",
@@ -556,7 +557,8 @@
     ],
     "status": "TODO",
     "dependsOn": [
-      "S3-01"
+      "S3-01",
+      "S1-05"
     ],
     "evidence": [],
     "priority": "P0",
@@ -576,7 +578,8 @@
     ],
     "status": "TODO",
     "dependsOn": [
-      "S3-01"
+      "S3-01",
+      "S1-09"
     ],
     "evidence": [],
     "priority": "P0",
@@ -1058,7 +1061,8 @@
     ],
     "status": "TODO",
     "dependsOn": [
-      "S9-01"
+      "S9-01",
+      "S1-08"
     ],
     "evidence": [],
     "priority": "P0",

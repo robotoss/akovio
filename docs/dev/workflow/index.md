@@ -9,9 +9,9 @@ There is no app code yet, but you can already help. First, what you can do today
 | Check a fact or a number | Open any [research](/dev/research/) page: the source is next to the claim |
 | Improve the text or translation of this site | Edit the English and Russian pages together |
 | Check Greek, especially Cypriot Greek | Write in the [issues](https://github.com/robotoss/akovio/issues); we really need a native speaker (Q-05) |
-| Work with models | That is step 1. It starts when the owner approves step 0 |
+| Work with models | Step 1 is done: [what we picked and what is weak](/dev/research/step-1-status) |
 
-There are no separate free tasks until step 0 is approved. After that they will be in the [list](/project/backlog): the status is "To do", and everything under "Waits for" is done. Before taking one, say so in an issue so that two people don't do the same work.
+There are no free tasks until step 2 starts. Then they will be in the [list](/project/backlog): the status is "To do", and everything under "Waits for" is done. Before taking one, say so in an issue so that two people don't do the same work.
 
 ## What you can run
 

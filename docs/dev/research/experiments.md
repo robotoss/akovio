@@ -1,6 +1,6 @@
 # Step 1: experiments
 
-Step 0 collected candidates from sources. Step 1 runs them and picks the set of recognition, translation and voice that works best **together**. What we have picked so far and what is not checked yet is on the page [What we picked and what is left](/dev/research/step-1-status).
+Step 0 collected candidates from sources. Step 1 runs them and picks the set of recognition, translation and voice that works best **together**. The step is done: see [what we picked](/dev/research/step-1-status).
 
 ```mermaid From candidates to one chosen set
 flowchart TB
@@ -25,16 +25,16 @@ flowchart TB
 | # | Experiment | Result | Task |
 |---|---|---|---|
 | 1 | Build the test bench: one script, the same recordings, any set of models | Results in files that can be reproduced | S1-01 |
-| 2 | Launch every candidate briefly on an iPhone and an Android phone (D-35) | Which phone each model needs; speed, memory and warming, see the [first results](/dev/research/phone-test) | S1-10 |
+| 2 | Launch the leading candidates briefly on an iPhone and an Android phone (D-35) | Which phone each model needs; speed, memory and warming, see the [first results](/dev/research/phone-test) | S1-10 |
 | 3 | Recognition of Greek, Russian, English and Spanish (D-25): clean, noisy, far microphone | Errors per language, lost numbers and negations | S1-02 |
 | 4 | Translation of the correct text, then of the recognized text | How much each part gets wrong; direct or through English | S1-02 |
 | 5 | The same with 0, 1, 2 and 3 previous phrases | Whether context helps our languages | S1-02 |
-| 6 | [Reduce recognition errors](/dev/research/ai-repair) without AI: second pass, voting among variants, word scores | How many phrases they fix and how many they damage, added delay and memory | S1-09 |
-| 7 | The same 30 phrases in every voice, names hidden | The owner's choice per language, time to first sound | S1-03 |
-| 8 | Whole chains on long recordings, speaking clause by clause | Lag, mistakes, natural sound | S1-07 |
-| 9 | The best two chains on real phones, 60 minutes | Speed, memory, heat, battery | S1-07 |
+| – | Put off (D-50): [reduce recognition errors](/dev/research/ai-repair) without AI: second pass, voting among variants, word scores | How many phrases they fix and how many they damage, added delay and memory | S1-09 |
+| 6 | The same 30 phrases in every voice, names hidden | The owner's choice per language, time to first sound | S1-03 |
+| 7 | The whole translation on a phone with a microphone and headphones, the owner listens | Lag, mistakes, natural sound, whether it is usable | S1-04, S1-07 |
+| 8 | The same chain for 60 minutes without a charger on the iPhone and a Pixel 9 | Speed, memory, heat, battery | S1-07 |
 
-The first sample comes from YouTube, and songs are an extra test (D-26), see [Test speech](/dev/quality/corpus). Only the early launch and the last experiment need phones. Audio routes, folding phones and storage are short separate experiments (S1-04 to S1-06). The closest existing apps are installed and compared in S1-08.
+The first sample comes from YouTube, and songs are an extra test (D-26), see [Test speech](/dev/quality/corpus). Only the early launch and the last experiment need phones. Folding phones, storage (S1-05, S1-06) and the comparison of similar apps (S1-08) moved out of step 1 (D-50).
 
 ## Sets to compare
 
@@ -62,8 +62,8 @@ Details and sources: [Recognition](/dev/research/recognition), [Translation](/de
 
 | Check | Rule |
 |---|---|
-| Meaning | A set may get numbers wrong or lose a “not” more often than the best result we measured only within a margin the owner has accepted |
-| Delay | 2–3 s behind normal speech, see [Measurements and devices](/dev/quality/benchmarks) |
+| Meaning | A set may get numbers wrong or lose a “not” more often than the best result we measured only within [the limits we picked](/dev/research/short-pieces#error-limit) (D-54) |
+| Delay | The median up to 3 s, 95% of phrases up to 5 s ([why](/dev/research/latency#limit)) |
 | Size | App with one language pair up to 1 GB ([ADR 0003](/dev/adr/0003-size-budget)) |
 | Voice | The owner listens to male and female voices without knowing the names (D-29). Nobody can judge Greek as a native speaker yet (D-28) |
 | License | Terms allow us to hand out the pack ([ADR 0008](/dev/adr/0008-language-packs)) |
