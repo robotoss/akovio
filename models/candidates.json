@@ -84,6 +84,16 @@
     },
     {
       "part": "asr",
+      "repo": "handy-computer/gigaam-multilingual-v2-e2e-rnnt-gguf",
+      "revision": "900498822f139362454a97a487a9e9778ca57b01",
+      "file": "gigaam-multilingual-v2-e2e-rnnt-Q4_K_M.gguf",
+      "bytes": 465101952,
+      "sha256": "787de12c943d14c947376447260da75272e92a1ff3eb981203b3985fb82379b6",
+      "license": "mit",
+      "url": "https://huggingface.co/handy-computer/gigaam-multilingual-v2-e2e-rnnt-gguf/resolve/900498822f139362454a97a487a9e9778ca57b01/gigaam-multilingual-v2-e2e-rnnt-Q4_K_M.gguf"
+    },
+    {
+      "part": "asr",
       "repo": "csukuangfj/sherpa-onnx-nemo-transducer-punct-giga-am-v4-ru-en-2026-11-28",
       "revision": "963201ca6ea635f0c37efa8b1d1ab62f9b47cdb1",
       "file": "LICENSE",

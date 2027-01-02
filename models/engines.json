@@ -130,6 +130,33 @@
       "megabytes": null,
       "license": "Apache-2.0",
       "for": "Firefox Translations; also pulls mozilla/translations, cld2 and zstd"
+    },
+    {
+      "name": "onnxruntime for Android",
+      "version": "1.32.0",
+      "source": "https://repo1.maven.org/maven2/com/microsoft/onnxruntime/onnxruntime-android/1.32.0/onnxruntime-android-1.32.0.aar",
+      "megabytes": 59.3,
+      "sha256": "8e8dbb412ed4939675a157702f0c1e3621b436a645af7f7244536ac20bfad628",
+      "license": "MIT",
+      "for": "Silero and Supertonic in the phone test app; approved by the owner on 2027-01-02"
+    },
+    {
+      "name": "onnxruntime for iPhone, static",
+      "version": "1.32.0",
+      "source": "https://github.com/csukuangfj/onnxruntime-libs/releases/download/v1.32.0/onnxruntime-ios-static-xcframework-1.32.0.xcframework.zip",
+      "megabytes": 38.2,
+      "sha256": "2fd99488c8033955795fd5b8785cd7308486fdbff7ec304685e8fe2b83137172",
+      "license": "MIT",
+      "for": "the same on the iPhone; built by the author of sherpa-onnx, not by Microsoft"
+    },
+    {
+      "name": "pokka source",
+      "version": "1.2.0",
+      "commit": "0b9e0c7777",
+      "source": "https://github.com/bgub/pokka",
+      "megabytes": 11.6,
+      "license": "Apache-2.0",
+      "for": "Pokka Mini in the phone test app; Rust dependencies are locked in benchmarks/phone/native/rust/Cargo.lock, no GPL among them"
     }
   ],
   "testData": [
