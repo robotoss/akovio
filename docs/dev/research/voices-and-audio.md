@@ -53,7 +53,7 @@ Telegram released speech **recognition** ([TinyASR](https://t.me/s/durov)) and a
 |---|---|---|---|
 | [ZONOS3-Mini](https://huggingface.co/Zyphra/ZONOS3-Mini) | yes / yes | about 1.1 GB, GGUF model and codec (estimate) | Exceeds the whole limit by itself |
 | [ZONOS3-Small](https://huggingface.co/Zyphra/ZONOS3-Small) | yes / yes | 61B parameters | Not a phone model |
-| [Orin TTS](https://huggingface.co/iForge-Technologies/Orin-TTS) | yes / yes | 192 MB | Training data undocumented |
+| [Orin TTS](https://huggingface.co/iForge-Technologies/Orin-TTS) | yes / yes | 192 MB | Files look like a relabelled Supertonic 3 |
 | [Pokka Mini](https://huggingface.co/bgub/pokka) | no / yes | 162 MB, Q8 | No Greek |
 | [NeuTTS Mini 1](https://huggingface.co/neuphonic/neutts-mini-1) | no / no | 80 MB | Neither language |
 | [Gradium Phonon](https://gradium.ai/blog/phonon-15-languages-dec-2026) | no / no | 40M per language | Neither language |

@@ -53,7 +53,7 @@ Telegram выпустил **распознавание** речи ([TinyASR](htt
 |---|---|---|---|
 | [ZONOS3-Mini](https://huggingface.co/Zyphra/ZONOS3-Mini) | да / да | около 1,1 ГБ, GGUF-модель и кодек (оценка) | Одна больше всего лимита |
 | [ZONOS3-Small](https://huggingface.co/Zyphra/ZONOS3-Small) | да / да | 61B параметров | Не для телефона |
-| [Orin TTS](https://huggingface.co/iForge-Technologies/Orin-TTS) | да / да | 192 МБ | Не описано, на чём обучали |
+| [Orin TTS](https://huggingface.co/iForge-Technologies/Orin-TTS) | да / да | 192 МБ | Файлы похожи на переименованный Supertonic 3 |
 | [Pokka Mini](https://huggingface.co/bgub/pokka) | нет / да | 162 МБ, Q8 | Нет греческого |
 | [NeuTTS Mini 1](https://huggingface.co/neuphonic/neutts-mini-1) | нет / нет | 80 МБ | Нет ни греческого, ни русского |
 | [Gradium Phonon](https://gradium.ai/blog/phonon-15-languages-dec-2026) | нет / нет | 40M на язык | Нет ни греческого, ни русского |

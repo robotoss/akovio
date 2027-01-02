@@ -1,6 +1,6 @@
 # Translation
 
-S1 compares three translators: TinyTranslate, Firefox Translations and Hy-MT3 1.8B. Below is why we chose them, and which ways of repairing recognition errors are worth testing. Research date: **2027-01-01**. We have measured none of this ourselves.
+S1 tests every translator that fits on a phone: the current list is in [Models for the phone](/dev/research/phone-models#translation). This page is the first round of research: why we start with TinyTranslate and Firefox Translations, and which ways of repairing recognition errors are worth testing. Research date: **2027-01-01**. We have measured none of this ourselves.
 
 ## What we test in S1
 
@@ -8,9 +8,8 @@ S1 compares three translators: TinyTranslate, Firefox Translations and Hy-MT3 1.
 |---|---|---|---|
 | Primary | TinyTranslate | Smallest packs, direct translation with no pivot, Apache-2.0, ships in a Telegram Android beta | No published Greek quality |
 | Baseline and fallback | Mozilla Firefox Translations (Bergamot) | Mature, MPL-2.0, published Greek↔English scores | EL↔RU goes through English; packs are larger |
-| Quality reference on a workstation | Hy-MT3 1.8B | Direct, Apache-2.0, runs on a flagship GPU | 1.35 GB at 4 bits, over the [size limit](/dev/adr/0003-size-budget) |
 
-Do not put a small language model into the base path. First measure the translator alone. Then test in a separate experiment whether the model helps repair errors when it runs only in case of doubt.
+Do not put a small language model into the base path. First measure the translator alone. A model that repairs errors is postponed, see [ADR 0009](/dev/adr/0009-no-ai-repair).
 
 ::: warning Greek is the open question
 We found no published quality number for TinyTranslate on any pair with Greek, and no EL↔RU number for any small model. S1 has to produce its own.
@@ -56,7 +55,7 @@ File sizes come from the Hugging Face API. "Estimate" marks our arithmetic.
 |---|---|---|---|---|
 | [Firefox Translations](https://github.com/mozilla/translations) | 21–47 MB per direction | Both, through English | MPL-2.0 | Baseline |
 | [OPUS-MT big el-en](https://huggingface.co/Helsinki-NLP/opus-mt-tc-big-el-en) | 594 MB float; int8 export about 350 MB per direction | No direct EL↔RU found | Apache-2.0, CC-BY-4.0 | Too big per direction |
-| [NLLB-200 600M](https://huggingface.co/facebook/nllb-200-distilled-600M) | 2.46 GB float | Yes | CC-BY-NC-4.0 | Too big; non-commercial packs are allowed, so a small quantized version may be tested |
+| [NLLB-200 600M](https://huggingface.co/facebook/nllb-200-distilled-600M) | 2.46 GB float | Yes | CC-BY-NC-4.0 | To test: the int8 version is 647 MB and barely fits |
 | [MADLAD-400 3B](https://huggingface.co/google/madlad400-3b-mt) | 0.97 GB at 2 bits, 1.65 GB at 4 | Yes | Apache-2.0 | Too big |
 | [TranslateGemma 4B](https://huggingface.co/google/translategemma-4b-it) | 8.6 GB float | Yes | Gemma terms | Too big |
 | [SalamandraTA 2B](https://huggingface.co/BSC-LT/salamandraTA-2b-instruct) | 4.5 GB float; about 1.2 GB at 4 bits (estimate) | Yes | Apache-2.0 | Too big |
@@ -70,7 +69,7 @@ At 8 bits every model above 1 billion parameters is over 1 GB, so no 8-bit colum
 | Release | Date | What it is | Verdict and reason |
 |---|---|---|---|
 | TinyTranslate | 28–29 Dec | 82-language modular MT | Primary candidate |
-| [Hy-MT3](https://huggingface.co/tencent/Hy-MT3-1.8B) 1.8B, 7B, 30B | 17 Nov | 102 languages; [paper](https://arxiv.org/abs/2611.27673) | 1.8B: Q4 1.35 GB, Q8 1.91 GB. Reference only |
+| [Hy-MT3](https://huggingface.co/tencent/Hy-MT3-1.8B) 1.8B, 7B, 30B | 17 Nov | 102 languages; [paper](https://arxiv.org/abs/2611.27673) | 1.8B: Q4 1.35 GB, Q8 1.91 GB. Over the size limit, not tested (D-34) |
 | [MArMoT 270M](https://huggingface.co/Helsinki-NLP/marmot-16B-270M) | 8 Dec | Modular, EL↔RU trained directly | No license stated, no quality found. Desktop test only |
 | [Wren-Translate 270M, 340M](https://huggingface.co/blog/ELEJOAI/wren-translate-70-language-on-device-translation-b) | 2–16 Dec | 70 languages, compact int8 version 187–223 MB (vendor figure) | Gated access, redistribution unclear; worth a test if Greek is confirmed |
 | [VoxNexus-MT 0.6B](https://huggingface.co/voxnexusai/VoxNexus-MT-0.6B) | 25 Nov | 32 languages | Rejected: no Greek, custom license, gated |
@@ -160,7 +159,7 @@ A missing signal means "unknown", never "certain".
 
 | Unknown | Next experiment |
 |---|---|
-| Greek quality of TinyTranslate | EL↔RU and EL↔EN on FLORES-200 and our speech set, against Bergamot and Hy-MT3 |
+| Greek quality of TinyTranslate | EL↔RU and EL↔EN on FLORES-200 and our speech set, against the other phone translators |
 | iOS build, speed, memory | Build the Rust library for iPhone; measure first word, full sentence, peak RAM, heat |
 | Pivot or direct | Same EL sentences through both routes; count number and negation errors |
 | Recognition noise | Gold transcript against real ASR output |

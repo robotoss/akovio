@@ -139,7 +139,7 @@ More from 2026:
 
 | System | Languages | Size and licence | Reported delay | Verdict |
 |---|---|---|---|---|
-| [SeamlessStreaming](https://arxiv.org/abs/2312.05187) | 101 in, 36 out by voice; Greek output is text only | 8 GB repository, CC BY-NC | 2.7–2.9 s after the end, to English | Workstation reference |
+| [SeamlessStreaming](https://arxiv.org/abs/2312.05187) | 101 in, 36 out by voice; Greek output is text only | 8 GB repository, CC BY-NC | 2.7–2.9 s after the end, to English | Too big for a phone, not tested (D-34) |
 | [Hibiki-M](https://arxiv.org/abs/2502.03382) | FR→EN | 1.7B; smallest official file 1.5 GB plus 0.4 GB codec; CC BY | 2.3–2.8 s after the end | Real time on iPhone 16 Pro, but too big |
 | [Hibiki-Zero](https://arxiv.org/abs/2602.11072) | FR, ES, PT, DE→EN | 3B, CC BY-NC-SA | 1.9–2.6 s after the end | Too big, non-commercial |
 | [LIVoice-Simul](https://arxiv.org/abs/2612.26159) | ZH, EN, JA, KO | 0.6B and 4B; the 4B is 15 GB, Apache-2.0 tag | 0.6B, ZH ↔ EN: first audio 1.3–3.2 s | No Greek or Russian |
@@ -190,7 +190,7 @@ Run all policies on the same recordings, recognizer, translator and voice. Pairs
 | E5 | Clause, two-word and full-sentence voice; overlap on or off | Where does speech stop sounding natural? | Listeners accept it and there are no gaps |
 | E6 | Source-order fine-tuning | Can we commit earlier? | Only if E1–E4 miss the target |
 
-Use SeamlessStreaming on a workstation as an external reference, never as shipped code. Start with E0–E2: they need no training and answer the largest question. As a starting limit, we propose losing at most 2 BLEU or 0.02 COMET against E0. The owner decides.
+Start with E0–E2: they need no training and answer the largest question. As a starting limit, we propose losing at most 2 BLEU or 0.02 COMET against E0. The owner decides.
 
 ## How to measure
 

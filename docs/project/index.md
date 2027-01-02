@@ -4,7 +4,7 @@ Akovio is a free, open-source speech interpreter for iPhone and Android that wor
 
 <StepsLine />
 
-We are at **step 0**: the research is collected, and the documentation is written and waiting for the owner's approval. The checks on GitHub have not run yet. There is no app code, and no model has been run yet.
+We are at **step 1**: experiments with models. The owner approved the research and documentation of step 0. There is no app code, and the first models have been compared on a Mac: [first results](/dev/research/first-run).
 
 ## Main decisions and why
 
@@ -22,12 +22,11 @@ All of them are in [Decisions and questions](/project/decisions). [What we use a
 
 ## What we need from the owner {#owner}
 
-1. **Read** this page, [What is Akovio](/guide/), [What we use and why](/dev/stack) and the [decisions](/project/decisions). The rest is optional.
-2. **Say whether it is fine**, or send comments.
+1. **Answer the questions** for [step 1](/dev/research/experiments). The other [open questions](/project/decisions#open-questions) wait for their steps.
+2. **Approve the list of files** before any model is downloaded.
+3. **Listen to the voices** without knowing their names, when the samples are ready.
 
-The owner has already answered the questions for step 0; the other [open questions](/project/decisions#open-questions) wait for their steps. The commit and step 1 happen only on a separate request. Once the docs reach `main`, the site publishes itself.
-
-Next comes [step 1](/dev/research/experiments): we run the models and choose the best combination.
+At the end of the step the owner chooses the set of models. Once the docs reach `main`, the site publishes itself.
 
 ## Want to help?
 

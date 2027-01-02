@@ -360,6 +360,201 @@
     "adr": null
   },
   {
+    "id": "D-25",
+    "date": "2027-01-01",
+    "title": {
+      "en": "Languages in the first experiments",
+      "ru": "Языки первых экспериментов"
+    },
+    "decision": {
+      "en": "Step 1 starts with four languages: English, Russian, Greek and Spanish.",
+      "ru": "Шаг 1 начинаем с четырёх языков: английского, русского, греческого и испанского."
+    },
+    "ownerWords": "языков давай возьмем несколько больше для начала Английский Русский Греческий Испанский",
+    "status": "accepted",
+    "adr": null
+  },
+  {
+    "id": "D-26",
+    "date": "2027-01-01",
+    "title": {
+      "en": "First test sample: YouTube, songs as an extra",
+      "ru": "Первая выборка: YouTube, песни дополнительно"
+    },
+    "decision": {
+      "en": "The first sample comes from YouTube. Songs are an extra test. The rules of D-19 stay: we keep links and time codes and do not download videos.",
+      "ru": "Первую выборку берём с YouTube. Песни — дополнительный тест. Правила D-19 остаются: храним ссылки и таймкоды, видео не скачиваем."
+    },
+    "ownerWords": "я бы все же для первой выборки брал youtube можно доп тестом по песням тоже считаю ок",
+    "status": "accepted",
+    "adr": null
+  },
+  {
+    "id": "D-27",
+    "date": "2027-01-01",
+    "title": {
+      "en": "Phones for measurements",
+      "ru": "Телефоны для замеров"
+    },
+    "decision": {
+      "en": "iPhone 14 Pro Max, iPhone 17 Pro Max, Google Pixel 9 and Samsung Galaxy Z Fold5.",
+      "ru": "iPhone 14 Pro Max, iPhone 17 Pro Max, Google Pixel 9 и Samsung Galaxy Z Fold5."
+    },
+    "ownerWords": "Iphone 14 Pro Max / Google pixel / Z fold 5 Samsung / Iphone 17 pro max; Pixel 9",
+    "status": "accepted",
+    "adr": null
+  },
+  {
+    "id": "D-28",
+    "date": "2027-01-01",
+    "title": {
+      "en": "No Greek reviewer for now",
+      "ru": "Греческий пока некому проверить"
+    },
+    "decision": {
+      "en": "Nobody can check Greek or Cypriot yet. Step 1 goes on without a reviewer, and our Greek phrases are not called a reference.",
+      "ru": "Ни греческий, ни кипрский пока некому проверить. Шаг 1 идёт без проверяющего, а свои греческие фразы эталоном не называем."
+    },
+    "ownerWords": "Пока никого",
+    "status": "accepted",
+    "adr": "0005"
+  },
+  {
+    "id": "D-29",
+    "date": "2027-01-01",
+    "title": {
+      "en": "Male or female voice",
+      "ru": "Мужской или женский голос"
+    },
+    "decision": {
+      "en": "The owner listens to both without knowing the names and then chooses.",
+      "ru": "Владелец послушает оба, не зная названий, и потом выберет."
+    },
+    "ownerWords": "Послушаю оба",
+    "status": "accepted",
+    "adr": null
+  },
+  {
+    "id": "D-30",
+    "date": "2027-01-01",
+    "title": {
+      "en": "Normal voice tempo",
+      "ru": "Обычный темп голоса"
+    },
+    "decision": {
+      "en": "By default the voice speaks at its natural tempo. Sync stays a separate switch (D-16).",
+      "ru": "По умолчанию голос говорит в своём естественном темпе. Sync остаётся отдельным переключателем (D-16)."
+    },
+    "ownerWords": "Обычный",
+    "status": "accepted",
+    "adr": "0007"
+  },
+  {
+    "id": "D-31",
+    "date": "2027-01-01",
+    "title": {
+      "en": "Who picks the clips, and thanks to their authors",
+      "ru": "Кто подбирает ролики и благодарность авторам"
+    },
+    "decision": {
+      "en": "We find the clips ourselves and list them in the docs with thanks to each author, so that an author who visits is pleased and does not feel used.",
+      "ru": "Ролики ищем сами и перечисляем в документации с благодарностью каждому автору, чтобы ему было приятно, если он зайдёт, и он не чувствовал, что его просто использовали."
+    },
+    "ownerWords": "ты сам ищешь указываешь в доках для проверки пишешь благодарность что если автор зайдет ему было приятно что ен просто использовали без разрешения",
+    "status": "accepted",
+    "adr": null
+  },
+  {
+    "id": "D-32",
+    "date": "2027-01-01",
+    "title": {
+      "en": "One playback for all models",
+      "ru": "Один показ ролика для всех моделей"
+    },
+    "decision": {
+      "en": "The clip plays with sound in a browser, and all models listen to the same playback.",
+      "ru": "Ролик звучит в браузере, и все модели слушают один и тот же показ."
+    },
+    "ownerWords": "а в чем проблема запускать бразуер со звуком всем моделям?",
+    "status": "accepted",
+    "adr": null
+  },
+  {
+    "id": "D-33",
+    "date": "2027-01-01",
+    "title": {
+      "en": "Our own ranking of models",
+      "ru": "Свой рейтинг моделей"
+    },
+    "decision": {
+      "en": "We keep our own ranking that shows what the authors claim next to what we measured. Results are compared with and without correcting mistakes from context.",
+      "ru": "Ведём свой рейтинг: рядом стоит то, что заявили авторы, и то, что намерили мы. Сравниваем результаты с исправлением ошибок по контексту и без него."
+    },
+    "ownerWords": "наверное делаем еще свой топ тоесть что заявклено чт овыявленно нами и так далее к тому же мы будем стараться же править ошибки контекстом помнишь?",
+    "status": "accepted",
+    "adr": null
+  },
+  {
+    "id": "D-34",
+    "date": "2027-01-01",
+    "title": {
+      "en": "Only models that run offline on a phone",
+      "ru": "Только модели, которые работают в телефоне без интернета"
+    },
+    "decision": {
+      "en": "Models that do not fit on a phone are not tested, not even for comparison.",
+      "ru": "Модели, которые не помещаются в телефон, не проверяем даже для сравнения."
+    },
+    "ownerWords": "Убираем нам не нужен муссор смотрим тока телефон оффлай вещи нас остальное не интересует",
+    "status": "accepted",
+    "adr": null
+  },
+  {
+    "id": "D-35",
+    "date": "2027-01-01",
+    "title": {
+      "en": "Early launch on iOS and Android",
+      "ru": "Ранний запуск на iOS и Android"
+    },
+    "decision": {
+      "en": "Every candidate is launched early on both an iPhone and an Android phone. First we look for forks of the major engines already adapted for phones; if there are none, we find out how to adapt the model ourselves.",
+      "ru": "Каждого кандидата рано запускаем и на iPhone, и на Android. Сначала ищем форки крупных движков, уже адаптированные под телефон; если их нет, выясняем, как адаптировать самим."
+    },
+    "ownerWords": "Рано на iOS и Android и внимательно смотри форки от крупных двизжков ест ьил адаптирвоанный внимательно все ищи или как адаптировать запустить самим на телефоне android . iOS",
+    "status": "accepted",
+    "adr": null
+  },
+  {
+    "id": "D-36",
+    "date": "2027-01-01",
+    "title": {
+      "en": "We try every suitable model",
+      "ru": "Пробуем все подходящие модели"
+    },
+    "decision": {
+      "en": "For recognition, translation, voice and AI help we try all suitable models, not a short list.",
+      "ru": "Для распознавания, перевода, голоса и ИИ-помощи пробуем все подходящие модели, а не короткий список."
+    },
+    "ownerWords": "Все подходящие",
+    "status": "accepted",
+    "adr": null
+  },
+  {
+    "id": "D-37",
+    "date": "2027-01-01",
+    "title": {
+      "en": "Download the whole first wave of models",
+      "ru": "Скачать всю первую волну моделей"
+    },
+    "decision": {
+      "en": "All files listed in models/candidates.json are downloaded into the project folder on the external drive, in a place git ignores. Engines are approved separately.",
+      "ru": "Все файлы из models/candidates.json скачиваем в папку проекта на внешнем диске, туда, где их не видит git. Движки согласуем отдельно."
+    },
+    "ownerWords": "качай всю первую аолну но на внешний жесткий [...] ты уже работает в папке преокта на нее и качай [...] тока пока в гит игноре",
+    "status": "accepted",
+    "adr": null
+  },
+  {
     "id": "D-38",
     "date": "2027-01-01",
     "title": {
@@ -373,5 +568,20 @@
     "ownerWords": "видно что описываем что он планировался туда все иследования цифры и что сейчас он как таковый не нужен возмоно в будущем как подход тоесть информация важная хорошо бы ее оставить что бы не терять и через пол года не прийти к жтому и снвоа начать с 0 разбирать а там ошибка",
     "status": "accepted",
     "adr": "0009"
+  },
+  {
+    "id": "D-39",
+    "date": "2027-01-01",
+    "title": {
+      "en": "Engines and public recordings for the first test",
+      "ru": "Движки и общедоступные записи для первого теста"
+    },
+    "decision": {
+      "en": "Download the engines from models/engines.json with their small dependencies and the FLEURS test recordings in four languages, all into the project folder outside git, and start the test.",
+      "ru": "Скачать движки из models/engines.json с мелкими зависимостями и тестовые записи FLEURS на четырёх языках, всё в папку проекта вне git, и начать тест."
+    },
+    "ownerWords": "Движки и записи / Около 2 ГБ в папку проекта вне git, с мелкими зависимостями. Ставлю и запускаю тест",
+    "status": "accepted",
+    "adr": null
   }
 ]

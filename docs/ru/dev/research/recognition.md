@@ -1,8 +1,8 @@
 # Распознавание
 
-В S1 проверяем три модели распознавания: TinyASR как кандидата в продукт, Nemotron 3.5 и TranscribePsy2 — для сравнения. Ниже — почему именно они, какие ещё варианты мы смотрели и чем определять голос (VAD) и язык (LID). Источники открывали 2027-01-01. Сами мы ничего не запускали: каждое число — **заявление авторов**, если не помечено как **оценка**.
+В S1 проверяем все модели распознавания, которые помещаются в телефон: актуальный список — на странице [Модели для телефона](/ru/dev/research/phone-models#распознавание). Здесь первый круг исследования: почему начинаем с TinyASR, какие ещё варианты мы смотрели и чем определять голос (VAD) и язык (LID). Источники открывали 2027-01-01. Наши замеры — на странице [«Первые результаты на Mac»](/ru/dev/research/first-run), а здесь каждое число — **заявление авторов**, если не помечено как **оценка**.
 
-## Что берём в S1
+## Первый короткий список
 
 1. **TinyASR** (Telegram), пакеты `el` и `en-ru-uk`. Из всего, что мы нашли, только он распознаёт потоком, знает греческий, русский и английский, имеет опубликованный пример встраивания в мобильное приложение и весит около 35 МБ на пакет. Это кандидат в продукт.
 2. **Nemotron 3.5 ASR Streaming 0.6B** через sherpa-onnx — потоковая модель для сравнения. Греческий у неё только «готов к дообучению», а веса съедают большую часть лимита в 1 ГБ.
@@ -70,12 +70,12 @@
 
 | Кандидат | EL / RU / EN | Поток | Размер и лицензия | Вывод |
 |---|---|---|---|---|
-| [Nemotron 3.5 0.6B](https://huggingface.co/nvidia/nemotron-3.5-asr-streaming-0.6b) | слабо / да / да | да, 80–1120 мс | 682–742 МБ, OpenMDW-1.1 | Для сравнения |
+| [Nemotron 3.5 0.6B](https://huggingface.co/nvidia/nemotron-3.5-asr-streaming-0.6b) | слабо / да / да | да, 80–1120 мс | 677–742 МБ, OpenMDW-1.1 | Немного не влезает в лимит |
 | [TranscribePsy2 0.6B](https://huggingface.co/qvac/TranscribePsy2-0.6B) | да / да / да | нет | 431 МБ q4, Apache-2.0 | Для сравнения |
 | [TranscribePsy 250M EU](https://huggingface.co/qvac/TranscribePsy-250M-EU) | слабо / да / да | нет | 1016 МБ float, Apache-2.0 | Нет: греческий WER 32,8 на Common Voice |
 | [Parakeet TDT 0.6B v3](https://huggingface.co/nvidia/parakeet-tdt-0.6b-v3) | да / да / да | порциями | 714 МБ q8, CC-BY-4.0 | Нет: греческий WER 20,7 |
 | [Cohere Transcribe 2 Nano](https://huggingface.co/CohereLabs/cohere-transcribe-2.0-nano) | да / **нет** / да | нет | 912 МБ, Apache-2.0 | Нет: нет русского |
-| Whisper turbo ([whisper.cpp](https://github.com/ggml-org/whisper.cpp), WhisperKit) | да / да / да | окно прогоняется заново | 574 МБ q5, MIT | Эталон на компьютере |
+| Whisper turbo ([whisper.cpp](https://github.com/ggml-org/whisper.cpp), WhisperKit) | да / да / да | окно прогоняется заново | 574 МБ q5, MIT | Проверяем: q5 помещается в телефон |
 | [Vosk](https://alphacephei.com/vosk/models) `el-gr-0.7` | да / нет / нет | да | 1,1 ГБ, Apache-2.0 | Нет: серверная модель |
 
 Размеры взяты из списков файлов, память мы не измеряли. Возможно, есть и более сжатые версии, или их можно сделать самим, но какой тогда будет точность, неизвестно.
@@ -100,7 +100,7 @@
 | [Кипрский Whisper от ILSP](https://huggingface.co/ilsp/Cypriot_Greek_whisper) | 10-14 | Точка отсчёта для исследований, small — 967 МБ |
 | [Trelis Streaming 2](https://huggingface.co/Trelis/streaming-transcription-2) | 12-30 | Распознаёт EL/RU/EN потоком, но занимает 1,6 ГБ даже в Q4 |
 | [VoxNexus-ASR-v1](https://arxiv.org/abs/2612.14803) | 12-09 | Только английский и китайский |
-| [argmaxinc/tinyasrkit](https://huggingface.co/argmaxinc/tinyasrkit) | 12-30 | Обёртка над TinyASR, не новая модель; не изучали |
+| [argmaxinc/tinyasrkit](https://huggingface.co/argmaxinc/tinyasrkit) | 12-30 | Пустой репозиторий-заготовка |
 | [Qwen-Audio-4](https://www.marktechpost.com/2026/12/31/qwen-audio-4-live-asr-tts/), MAI-Transcribe-2.5 | 12-30, 12-03 | Только облако |
 
 Из моделей постарше тоже не подошли Moonshine (не распознаёт греческий и русский), Kyutai STT (только английский и французский), Voxtral Mini Realtime (нет греческого, 8,9 ГБ) и Qwen3-ASR 0.6B (греческий WER 48,13 в таблице Cohere). Все даты в таблице — 2026 год.

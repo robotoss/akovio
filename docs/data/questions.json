@@ -1,28 +1,15 @@
 [
   {
-    "id": "Q-02",
-    "question": {
-      "en": "Which exact phones do we measure on?",
-      "ru": "На каких именно телефонах делаем замеры?"
-    },
-    "recommendation": {
-      "en": "Decide before the first run on phones. For now the types are enough: a regular iPhone, an Android phone and a foldable.",
-      "ru": "Решим перед первым запуском на телефонах. Пока достаточно типов: обычный iPhone, Android-телефон и складной."
-    },
-    "neededBy": "S1",
-    "status": "open"
-  },
-  {
     "id": "Q-05",
     "question": {
-      "en": "Can someone who speaks Cypriot Greek review samples?",
-      "ru": "Найдётся ли человек, который говорит на кипрском греческом и проверит примеры?"
+      "en": "Can someone who speaks Greek, and ideally Cypriot, review samples?",
+      "ru": "Найдётся ли человек, который знает греческий, а лучше и кипрский, и проверит примеры?"
     },
     "recommendation": {
-      "en": "Not a release blocker (D-07), but one reviewer before S5 would catch errors tests cannot.",
-      "ru": "Релиз от этого не зависит (D-07), но один такой человек до S5 найдёт ошибки, которые не поймают тесты."
+      "en": "Nobody for now (D-28), and the release does not depend on it (D-07). One reviewer before S5 would catch errors tests cannot.",
+      "ru": "Пока никого нет (D-28), и релиз от этого не зависит (D-07). Но один такой человек до S5 найдёт ошибки, которые не поймают тесты."
     },
-    "neededBy": "S1",
+    "neededBy": "S5",
     "status": "open"
   },
   {

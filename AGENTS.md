@@ -1,6 +1,6 @@
 # Akovio
 
-Free, open-source, offline speech interpreter for iOS and Android. The project is in step 0: research and documentation. Step 1 is experiments with models. There is no product code yet.
+Free, open-source, offline speech interpreter for iOS and Android. The project is in step 1: experiments with models. Step 0, research and documentation, is done. There is no product code yet.
 
 ## Read first
 

@@ -47,9 +47,11 @@
     "requirements": [
       "R26"
     ],
-    "status": "IN_PROGRESS",
+    "status": "DONE",
     "dependsOn": [],
-    "evidence": [],
+    "evidence": [
+      "https://github.com/robotoss/akovio/actions/runs/53190505085"
+    ],
     "priority": "P0",
     "type": "test",
     "blocker": null
@@ -182,7 +184,7 @@
       "R18",
       "R25"
     ],
-    "status": "IN_PROGRESS",
+    "status": "DONE",
     "dependsOn": [
       "S0-01",
       "S0-02",
@@ -210,11 +212,14 @@
     "requirements": [
       "R14"
     ],
-    "status": "TODO",
+    "status": "IN_PROGRESS",
     "dependsOn": [
       "S0-09"
     ],
-    "evidence": [],
+    "evidence": [
+      "/dev/research/first-run",
+      "/dev/research/live-speech"
+    ],
     "priority": "P0",
     "type": "spike",
     "blocker": null
@@ -223,19 +228,22 @@
     "id": "S1-02",
     "sprint": "S1",
     "title": {
-      "en": "Recognition and translation: compare EL/RU/EN quality, with and without context",
-      "ru": "Распознавание и перевод: сравнить качество EL/RU/EN, с контекстом и без"
+      "en": "Recognition and translation: compare EL/RU/EN/ES quality, with and without context",
+      "ru": "Распознавание и перевод: сравнить качество EL/RU/EN/ES, с контекстом и без"
     },
     "requirements": [
       "R05",
       "R19",
       "R22"
     ],
-    "status": "TODO",
+    "status": "IN_PROGRESS",
     "dependsOn": [
       "S1-01"
     ],
-    "evidence": [],
+    "evidence": [
+      "/dev/research/first-run",
+      "/dev/research/live-speech"
+    ],
     "priority": "P0",
     "type": "spike",
     "blocker": null
@@ -336,7 +344,9 @@
     "dependsOn": [
       "S1-02",
       "S1-03",
-      "S1-04"
+      "S1-04",
+      "S1-09",
+      "S1-10"
     ],
     "evidence": [],
     "priority": "P0",
@@ -361,6 +371,47 @@
     "evidence": [],
     "priority": "P0",
     "type": "research",
+    "blocker": null
+  },
+  {
+    "id": "S1-09",
+    "sprint": "S1",
+    "title": {
+      "en": "Fewer recognition errors without AI: second pass, voting among variants, word scores; count fixed and damaged phrases",
+      "ru": "Меньше ошибок распознавания без ИИ: второй проход, голосование вариантов, оценка слов; считаем исправленное и испорченное"
+    },
+    "requirements": [
+      "R20",
+      "R21",
+      "R22"
+    ],
+    "status": "TODO",
+    "dependsOn": [
+      "S1-02",
+      "S1-10"
+    ],
+    "evidence": [],
+    "priority": "P0",
+    "type": "spike",
+    "blocker": null
+  },
+  {
+    "id": "S1-10",
+    "sprint": "S1",
+    "title": {
+      "en": "Early launch of every candidate on an iPhone and an Android phone",
+      "ru": "Ранний запуск каждого кандидата на iPhone и на Android"
+    },
+    "requirements": [
+      "R14"
+    ],
+    "status": "TODO",
+    "dependsOn": [
+      "S1-01"
+    ],
+    "evidence": [],
+    "priority": "P0",
+    "type": "spike",
     "blocker": null
   },
   {
