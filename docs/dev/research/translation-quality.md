@@ -1,6 +1,6 @@
 # Context and mixed languages
 
-A plain recognizer plus translator can lose meaning. This is the plan for testing whether context, error repair or a small language model does better. An extra LLM is a **candidate**, not an approved architecture (requirements R19–R22). Speech that [mixes languages](#mixed-languages) is covered at the end.
+A plain recognizer plus translator can lose meaning. This is the plan for testing whether context, error repair or a small language model does better. An extra LLM that corrects text is **postponed** ([ADR 0009](/dev/adr/0009-no-ai-repair)); the parts of this plan about it apply only if we return to the idea (requirements R19–R22). Speech that [mixes languages](#mixed-languages) is covered at the end.
 
 ## Goal and limits
 
@@ -25,7 +25,7 @@ Priority: Cypriot Greek, Standard Modern Greek, Greek–English insertions and f
 | Direct speech translation | Speech-to-text or speech-to-speech models | EL↔RU, code switching, iOS and Android export; missing source text hurts transparency |
 | Lightweight local rules | Number and text normalization, currency, entity protection, glossary, confidence-gated checks | No guessing of acoustic ambiguity |
 
-The smallest candidate with an open license, Qwen3 0.6B at 4 bits, is a 344 MB file with a reported peak memory of 1.5–2.1 GB, see [Translation](/dev/research/translation). Heavier optional profiles need an ADR, a stated size and agreement. Check the newest releases and papers, beyond models named here, including GGUF, ONNX and Core ML quantization, direct pairs and tokenizer or context limits. No external LLM API, ever, including runtime correction. Open models on a workstation may serve as baselines; mobile claims need mobile benchmarks.
+The smallest candidate with an open license, Qwen3 0.6B at 4 bits, is a 344 MB file with a reported peak memory of 1.5–2.1 GB, see [Translation](/dev/research/translation). Heavier optional profiles need an ADR, a stated size and agreement. Check the newest releases and papers, beyond models named here, including GGUF, ONNX and Core ML quantization, direct pairs and tokenizer or context limits. No external LLM API, ever, including runtime correction. We test only models that fit on a phone (D-34), and mobile claims need mobile benchmarks.
 
 ## Rules for any correction path
 

@@ -1,6 +1,6 @@
 # Roadmap and risks
 
-We work in steps. We are in step 0; next come [experiments with models](/dev/research/experiments). A step is a finished piece of the product, not a calendar period. We will set dates after the S1 experiments, when there is something to base them on.
+We work in steps. Step 0 and step 1, [experiments with models](/dev/research/step-1-status), are done. Step 2 starts when the owner says so. A step is a finished piece of the product, not a calendar period. We will set dates after the S1 experiments, when there is something to base them on.
 
 <StepsLine />
 

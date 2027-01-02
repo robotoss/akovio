@@ -2,8 +2,8 @@
 
 Here are the speed and resource targets, how we measure them and which devices we check. The targets are starting points for engineering, not promises.
 
-::: info Nothing measured yet
-No benchmark has been run. The replay harness does not exist yet.
+::: info Nothing measured on phones yet
+None of the targets below has been measured. Accuracy of models on a Mac is in [First results](/dev/research/first-run). The bench reads files; it does not replay them in real time yet.
 :::
 
 ## Targets
@@ -52,7 +52,7 @@ Report the parts of the delay separately: waiting for meaning, ASR compute, MT c
 
 ## Method
 
-1. Build a reproducible replay harness: the same audio files, streamed in real time. Use openly licensed or our own recordings for this; YouTube material (D-19) is only played next to the phone.
+1. Build a reproducible replay harness: the same audio files, streamed in real time. The first sample is YouTube (D-26): the clip plays in a browser, and all models get the sound of the same playback (D-32). The sound is not saved. Speed is measured separately, one model at a time, on openly licensed or our own files: models running together slow each other down.
 2. Then measure end to end on devices.
 3. Publish the scripts, aggregated results and permitted fixtures. Private recordings are never published.
 
@@ -89,19 +89,21 @@ Accuracy measures are on [Test speech](/dev/quality/corpus). There is no univers
 
 ## Device matrix {#devices}
 
-These are the devices to check, the manual scenarios and the adaptive layout requirements for a release. Every result is currently **NOT RUN**.
+These are the devices to check, the manual scenarios and the adaptive layout requirements for a release. Almost every result is **NOT RUN**; two phones have had their first model runs.
 
 ### What is available
 
 | Device | Access | Result |
 |---|---|---|
-| Regular iPhone | Physical | NOT RUN |
-| Android phone | Physical | NOT RUN |
-| Android Fold/Flip | Physical | NOT RUN |
+| iPhone 14 Pro Max | Physical | [Short and 10-minute runs](/dev/research/phone-test) |
+| iPhone 17 Pro Max | Physical | NOT RUN |
+| Google Pixel 9 | Physical | NOT RUN |
+| Samsung Galaxy Z Fold5 | Physical | NOT RUN |
+| Xiaomi Redmi Note 10, 4 GB of memory, Android 12 (D-43) | Physical | [Short and 10-minute runs](/dev/research/phone-test) |
 | iPhone Duo | Simulator only | NOT RUN |
 | iPad | Simulator only | NOT RUN |
 
-For now only the types of device matter. We choose exact models and OS versions before the first run on phones (Q-02).
+The owner chose these phones (D-27). OS versions are written down with every run. Both iPhones were top models when they came out, so they say little about the oldest phones we want to support.
 
 ::: warning A simulator is not a device
 A simulator can check layout and a deterministic engine. It cannot prove real Bluetooth latency, fold hardware, heat, battery drain or physical sound. Never report a simulator run as a device test.

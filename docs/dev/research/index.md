@@ -1,11 +1,11 @@
 # Research: what we learned
 
-These are the findings from sources in step 0, and the rules we use to decide what to trust. Everything was collected on **2027-01-01**. We haven't measured anything ourselves yet; that starts in [step 1](/dev/research/experiments).
+These are the findings from sources in step 0, and the rules we use to decide what to trust. Everything was collected on **2027-01-01**. Our own measurements began in [step 1](/dev/research/experiments): see the [first results](/dev/research/first-run).
 
 | Topic | Short answer |
 |---|---|
 | [Reducing delay](/dev/research/latency) | Speak by clause instead of waiting for the sentence |
-| [Recognition](/dev/research/recognition) | TinyASR from Telegram first, compared with Nemotron |
+| [Recognition](/dev/research/recognition) | TinyASR from Telegram first, then every other model that fits on a phone |
 | [Translation](/dev/research/translation) | TinyTranslate first, Firefox Translations as the fallback; Greek quality unknown |
 | [Voices and audio](/dev/research/voices-and-audio) | No single good voice for all three languages, so one per language |
 | [Context and mixed languages](/dev/research/translation-quality) | Keep 2–3 previous phrases; correct only behind strict checks |
@@ -20,7 +20,7 @@ These are the findings from sources in step 0, and the rules we use to decide wh
 | P1: public release target | P0 plus es, it, fr, de, pt |
 | Next candidates | Turkish (relevant in Cyprus), Ukrainian |
 
-We want all 56 translation directions between the eight languages, but claim none until it is confirmed. The six EL/RU/EN directions are checked first. Check `el-GR` and `el-CY`, `en-GB` and `en-US`, `pt-PT` and `pt-BR`, and Spanish regional variants separately: a model that knows a language may still not understand an accent. Interface languages are independent of speech languages: at least EN and RU for testing, all eight with human review for release.
+We want all 56 translation directions between the eight languages, but claim none until it is confirmed. The six EL/RU/EN directions are checked first; step 1 also measures Spanish (D-25). Check `el-GR` and `el-CY`, `en-GB` and `en-US`, `pt-PT` and `pt-BR`, and Spanish regional variants separately: a model that knows a language may still not understand an accent. Interface languages are independent of speech languages: at least EN and RU for testing, all eight with human review for release.
 
 ## How far to trust the data
 

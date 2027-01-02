@@ -1,0 +1,459 @@
+{
+  "phrases": [
+    {
+      "id": "10",
+      "ru": "Дом построен в 1987 году.",
+      "en": "The house was built in 1987.",
+      "el": "Το σπίτι χτίστηκε το 1987.",
+      "es": "La casa se construyó en 1987."
+    },
+    {
+      "id": "21",
+      "ru": "Я уже плачу за квартиру, а она плачет.",
+      "en": "I already pay for the flat, and she is crying.",
+      "el": "Εγώ πληρώνω ήδη το διαμέρισμα, κι εκείνη κλαίει.",
+      "es": "Yo ya pago el piso, y ella llora."
+    },
+    {
+      "id": "27",
+      "ru": "Врач посмотрел снимок и сказал, что перелома нет, но руку лучше неделю не нагружать.",
+      "en": "The doctor looked at the X-ray and said there is no fracture, but it is better to rest the arm for a week.",
+      "el": "Ο γιατρός είδε την ακτινογραφία και είπε ότι δεν υπάρχει κάταγμα, αλλά καλύτερα να ξεκουράσετε το χέρι για μία εβδομάδα.",
+      "es": "El médico miró la radiografía y dijo que no hay fractura, pero es mejor descansar el brazo una semana."
+    }
+  ],
+  "voices": [
+    {
+      "lang": "ru",
+      "id": "silero-ekaterina",
+      "name": {
+        "en": "ekaterina",
+        "ru": "ekaterina"
+      },
+      "gender": "f",
+      "engine": "Silero v5 CIS",
+      "credit": "Silero Team",
+      "license": "MIT",
+      "url": "https://github.com/snakers4/silero-models",
+      "rating": 5,
+      "note": null
+    },
+    {
+      "lang": "ru",
+      "id": "supertonic-5",
+      "name": {
+        "en": "voice 5",
+        "ru": "голос 5"
+      },
+      "gender": "m",
+      "engine": "Supertonic 3",
+      "credit": "Supertone",
+      "license": "OpenRAIL-M",
+      "url": "https://huggingface.co/Supertone/supertonic-3",
+      "rating": 4,
+      "note": null
+    },
+    {
+      "lang": "ru",
+      "id": "pokka-m",
+      "name": {
+        "en": "ru",
+        "ru": "ru"
+      },
+      "gender": "m",
+      "engine": "Pokka Mini",
+      "url": "https://huggingface.co/bgub/pokka",
+      "credit": "bgub, Kyutai Mimi, Google FLEURS-R",
+      "license": "Apache-2.0, CC BY 4.0",
+      "rating": 4,
+      "note": null
+    },
+    {
+      "lang": "ru",
+      "id": "pokka-f",
+      "name": {
+        "en": "ru-f",
+        "ru": "ru-f"
+      },
+      "gender": "f",
+      "engine": "Pokka Mini",
+      "url": "https://huggingface.co/bgub/pokka",
+      "credit": "bgub, Kyutai Mimi, Google FLEURS-R",
+      "license": "Apache-2.0, CC BY 4.0",
+      "rating": 4,
+      "note": {
+        "en": "long pauses",
+        "ru": "большие паузы"
+      }
+    },
+    {
+      "lang": "ru",
+      "id": "supertonic-4",
+      "name": {
+        "en": "voice 4",
+        "ru": "голос 4"
+      },
+      "gender": "f",
+      "engine": "Supertonic 3",
+      "credit": "Supertone",
+      "license": "OpenRAIL-M",
+      "url": "https://huggingface.co/Supertone/supertonic-3",
+      "rating": 3,
+      "note": {
+        "en": "the word “в” stands out too much",
+        "ru": "слишком сильно выговаривает «в»"
+      }
+    },
+    {
+      "lang": "ru",
+      "id": "piper-denis",
+      "name": {
+        "en": "denis",
+        "ru": "denis"
+      },
+      "gender": "m",
+      "engine": "Piper",
+      "credit": "rhasspy, OHF-Voice",
+      "license": "CC0",
+      "url": "https://huggingface.co/rhasspy/piper-voices/tree/main/ru/ru_RU/denis/medium",
+      "rating": 1,
+      "note": {
+        "en": "wrong stress",
+        "ru": "неверные ударения"
+      }
+    },
+    {
+      "lang": "ru",
+      "id": "piper-natasha",
+      "name": {
+        "en": "natasha",
+        "ru": "natasha"
+      },
+      "gender": "f",
+      "engine": "Piper",
+      "credit": "rhasspy, SOVA TTS",
+      "license": "CC BY 4.0",
+      "url": "https://huggingface.co/rhasspy/piper-voices/tree/main/ru/ru_RU/natasha/medium",
+      "rating": 1,
+      "note": {
+        "en": "terrible intonation",
+        "ru": "ужасная интонация"
+      }
+    },
+    {
+      "lang": "ru",
+      "id": "silero-eduard",
+      "name": {
+        "en": "eduard",
+        "ru": "eduard"
+      },
+      "gender": "m",
+      "engine": "Silero v5 CIS",
+      "credit": "Silero Team",
+      "license": "MIT",
+      "url": "https://github.com/snakers4/silero-models",
+      "rating": null,
+      "note": null
+    },
+    {
+      "lang": "en",
+      "id": "supertonic-3",
+      "name": {
+        "en": "voice 3",
+        "ru": "голос 3"
+      },
+      "gender": "f",
+      "engine": "Supertonic 3",
+      "credit": "Supertone",
+      "license": "OpenRAIL-M",
+      "url": "https://huggingface.co/Supertone/supertonic-3",
+      "rating": 4,
+      "note": null
+    },
+    {
+      "lang": "en",
+      "id": "supertonic-5",
+      "name": {
+        "en": "voice 5",
+        "ru": "голос 5"
+      },
+      "gender": "m",
+      "engine": "Supertonic 3",
+      "credit": "Supertone",
+      "license": "OpenRAIL-M",
+      "url": "https://huggingface.co/Supertone/supertonic-3",
+      "rating": 4,
+      "note": null
+    },
+    {
+      "lang": "en",
+      "id": "pokka-en-us-m2",
+      "name": {
+        "en": "en-us-m2",
+        "ru": "en-us-m2"
+      },
+      "gender": "m",
+      "engine": "Pokka Mini",
+      "url": "https://huggingface.co/bgub/pokka",
+      "credit": "bgub, Kyutai Mimi, CSTR VCTK (Veaux, Yamagishi, MacDonald)",
+      "license": "Apache-2.0, CC BY 4.0",
+      "rating": 4,
+      "note": null
+    },
+    {
+      "lang": "en",
+      "id": "pokka-en-gb-f",
+      "name": {
+        "en": "en-gb-f",
+        "ru": "en-gb-f"
+      },
+      "gender": "f",
+      "engine": "Pokka Mini",
+      "url": "https://huggingface.co/bgub/pokka",
+      "credit": "bgub, Kyutai Mimi, CSTR VCTK (Veaux, Yamagishi, MacDonald)",
+      "license": "Apache-2.0, CC BY 4.0",
+      "rating": 4,
+      "note": null
+    },
+    {
+      "lang": "en",
+      "id": "pokka-en-us-f",
+      "name": {
+        "en": "en-us-f",
+        "ru": "en-us-f"
+      },
+      "gender": "f",
+      "engine": "Pokka Mini",
+      "url": "https://huggingface.co/bgub/pokka",
+      "credit": "bgub, Kyutai Mimi",
+      "license": "Apache-2.0, CC0",
+      "rating": 3,
+      "note": null
+    },
+    {
+      "lang": "en",
+      "id": "pokka-en-gb-m2",
+      "name": {
+        "en": "en-gb-m2",
+        "ru": "en-gb-m2"
+      },
+      "gender": "m",
+      "engine": "Pokka Mini",
+      "url": "https://huggingface.co/bgub/pokka",
+      "credit": "bgub, Kyutai Mimi",
+      "license": "Apache-2.0, CC0",
+      "rating": 3,
+      "note": {
+        "en": "too slow",
+        "ru": "слишком медленно"
+      }
+    },
+    {
+      "lang": "es",
+      "id": "supertonic-3",
+      "name": {
+        "en": "voice 3",
+        "ru": "голос 3"
+      },
+      "gender": "f",
+      "engine": "Supertonic 3",
+      "credit": "Supertone",
+      "license": "OpenRAIL-M",
+      "url": "https://huggingface.co/Supertone/supertonic-3",
+      "rating": 4,
+      "note": null
+    },
+    {
+      "lang": "es",
+      "id": "supertonic-5",
+      "name": {
+        "en": "voice 5",
+        "ru": "голос 5"
+      },
+      "gender": "m",
+      "engine": "Supertonic 3",
+      "credit": "Supertone",
+      "license": "OpenRAIL-M",
+      "url": "https://huggingface.co/Supertone/supertonic-3",
+      "rating": 4,
+      "note": null
+    },
+    {
+      "lang": "es",
+      "id": "pokka-m",
+      "name": {
+        "en": "es-m",
+        "ru": "es-m"
+      },
+      "gender": "m",
+      "engine": "Pokka Mini",
+      "url": "https://huggingface.co/bgub/pokka",
+      "credit": "bgub, Kyutai Mimi, Google FLEURS-R",
+      "license": "Apache-2.0, CC BY 4.0",
+      "rating": 4,
+      "note": null
+    },
+    {
+      "lang": "es",
+      "id": "piper-sharvard-m",
+      "name": {
+        "en": "sharvard M",
+        "ru": "sharvard M"
+      },
+      "gender": "m",
+      "engine": "Piper",
+      "credit": "rhasspy, Sharvard Corpus, University of Edinburgh",
+      "license": "CC BY 3.0",
+      "url": "https://huggingface.co/rhasspy/piper-voices/tree/main/es/es_ES/sharvard/medium",
+      "rating": 3,
+      "note": null
+    },
+    {
+      "lang": "es",
+      "id": "piper-sharvard-f",
+      "name": {
+        "en": "sharvard F",
+        "ru": "sharvard F"
+      },
+      "gender": "f",
+      "engine": "Piper",
+      "credit": "rhasspy, Sharvard Corpus, University of Edinburgh",
+      "license": "CC BY 3.0",
+      "url": "https://huggingface.co/rhasspy/piper-voices/tree/main/es/es_ES/sharvard/medium",
+      "rating": 3,
+      "note": {
+        "en": "long pauses",
+        "ru": "большие паузы"
+      }
+    },
+    {
+      "lang": "es",
+      "id": "pokka-f",
+      "name": {
+        "en": "es",
+        "ru": "es"
+      },
+      "gender": "f",
+      "engine": "Pokka Mini",
+      "url": "https://huggingface.co/bgub/pokka",
+      "credit": "bgub, Kyutai Mimi, Google FLEURS-R",
+      "license": "Apache-2.0, CC BY 4.0",
+      "rating": 2,
+      "note": {
+        "en": "long pauses",
+        "ru": "большие паузы"
+      }
+    },
+    {
+      "lang": "el",
+      "id": "supertonic-0",
+      "name": {
+        "en": "voice 0",
+        "ru": "голос 0"
+      },
+      "gender": "f",
+      "engine": "Supertonic 3",
+      "credit": "Supertone",
+      "license": "OpenRAIL-M",
+      "url": "https://huggingface.co/Supertone/supertonic-3",
+      "rating": null,
+      "note": null
+    },
+    {
+      "lang": "el",
+      "id": "supertonic-4",
+      "name": {
+        "en": "voice 4",
+        "ru": "голос 4"
+      },
+      "gender": "f",
+      "engine": "Supertonic 3",
+      "credit": "Supertone",
+      "license": "OpenRAIL-M",
+      "url": "https://huggingface.co/Supertone/supertonic-3",
+      "rating": null,
+      "note": {
+        "en": "picked by the automatic check",
+        "ru": "выбран автоматической проверкой"
+      }
+    },
+    {
+      "lang": "el",
+      "id": "supertonic-6",
+      "name": {
+        "en": "voice 6",
+        "ru": "голос 6"
+      },
+      "gender": "m",
+      "engine": "Supertonic 3",
+      "credit": "Supertone",
+      "license": "OpenRAIL-M",
+      "url": "https://huggingface.co/Supertone/supertonic-3",
+      "rating": null,
+      "note": null
+    },
+    {
+      "lang": "el",
+      "id": "supertonic-8",
+      "name": {
+        "en": "voice 8",
+        "ru": "голос 8"
+      },
+      "gender": "m",
+      "engine": "Supertonic 3",
+      "credit": "Supertone",
+      "license": "OpenRAIL-M",
+      "url": "https://huggingface.co/Supertone/supertonic-3",
+      "rating": null,
+      "note": {
+        "en": "picked by the automatic check",
+        "ru": "выбран автоматической проверкой"
+      }
+    },
+    {
+      "lang": "el",
+      "id": "pocket-eleni",
+      "name": {
+        "en": "eleni",
+        "ru": "eleni"
+      },
+      "gender": "f",
+      "engine": "Pocket TTS Greek",
+      "credit": "myned-ai, Kyutai, Mozilla Common Voice",
+      "license": "CC BY 4.0, CC0",
+      "url": "https://huggingface.co/myned-ai/pocket-tts-greek",
+      "rating": null,
+      "note": null
+    },
+    {
+      "lang": "el",
+      "id": "pocket-kostas",
+      "name": {
+        "en": "kostas",
+        "ru": "kostas"
+      },
+      "gender": "m",
+      "engine": "Pocket TTS Greek",
+      "credit": "myned-ai, Kyutai, Mozilla Common Voice",
+      "license": "CC BY 4.0, CC0",
+      "url": "https://huggingface.co/myned-ai/pocket-tts-greek",
+      "rating": null,
+      "note": null
+    },
+    {
+      "lang": "el",
+      "id": "piper-rapunzelina",
+      "name": {
+        "en": "rapunzelina",
+        "ru": "rapunzelina"
+      },
+      "gender": "f",
+      "engine": "Piper",
+      "credit": "rhasspy, Kyubyong Park, Greek Single Speaker Speech Dataset",
+      "license": "CC0",
+      "url": "https://huggingface.co/rhasspy/piper-voices/tree/main/el/el_GR/rapunzelina/medium",
+      "rating": 1,
+      "note": null
+    }
+  ]
+}

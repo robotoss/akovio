@@ -1,6 +1,6 @@
 # Contributing
 
-Akovio is in step 0: research and documentation. There is no app code yet, so the most useful help is checking facts, translations and [open questions](docs/data/questions.json).
+Akovio has finished step 1, experiments with models. There is no app code yet, so the most useful help is checking facts, translations and [open questions](docs/data/questions.json).
 
 Read [AGENTS.md](AGENTS.md) first: it lists the limits that do not change. Never post private conversations or recordings of other people.
 

@@ -1,0 +1,2 @@
+headers = bench.h
+package = org.akovio.bench.native

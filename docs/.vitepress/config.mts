@@ -42,6 +42,17 @@ const sections: Record<string, Group[]> = {
     ]],
     ['Why it is this way', 'Почему именно так', [
       ['/dev/research/experiments', 'Step 1: experiments', 'Шаг 1: эксперименты'],
+      ['/dev/research/step-1-status', 'Step 1: what we picked', 'Шаг 1: что выбрали'],
+      ['/dev/research/first-run', 'First results on a Mac', 'Первые результаты на Mac'],
+      ['/dev/research/live-speech', 'First test on live speech', 'Первая проверка на живой речи'],
+      ['/dev/research/noise', 'Street and noise', 'Улица и шум'],
+      ['/dev/research/phone-test', 'Phone test', 'Тест на телефонах'],
+      ['/dev/research/short-pieces', 'Cutting speech into pieces', 'Как резать речь на куски'],
+      ['/dev/research/earlier-phrases', 'Do earlier phrases help?', 'Помогают ли прошлые фразы'],
+      ['/dev/research/listen', 'Listen to the voices', 'Послушать голоса'],
+      ['/dev/research/phone-models', 'Models for the phone', 'Модели для телефона'],
+      ['/dev/research/ai-repair', 'Can AI fix misheard words?', 'Может ли ИИ исправить ослышки'],
+      ['/dev/research/ai-repair-evidence', 'AI repair: all the numbers', 'ИИ-исправление: все цифры'],
       ['/dev/adr/', 'Architecture decisions', 'Архитектурные решения', [
         ['/dev/adr/0001-repository-layout', '0001 Repository layout', '0001 Структура репозитория'],
         ['/dev/adr/0002-hedged-output', '0002 Say it, but flag doubt', '0002 Говорим, но с оговоркой'],
@@ -51,6 +62,7 @@ const sections: Record<string, Group[]> = {
         ['/dev/adr/0006-shared-core', '0006 Shared core', '0006 Общее ядро'],
         ['/dev/adr/0007-clause-speech', '0007 Translate clause by clause', '0007 Переводим по частям фразы'],
         ['/dev/adr/0008-language-packs', '0008 Language packs', '0008 Языковые пакеты'],
+        ['/dev/adr/0009-no-ai-repair', '0009 No AI correction layer', '0009 Без ИИ-слоя для исправлений'],
       ]],
       ['/dev/research/', 'Research', 'Исследования', [
         ['/dev/research/latency', 'Reducing delay', 'Как сократить задержку'],

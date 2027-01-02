@@ -1,6 +1,49 @@
 # Voices and audio
 
-As of 2027-01-01 we found no voice that covers Greek, Russian and English with clear terms, proven speed on a phone and continuing support. Supertonic 3 is still the only compact candidate for all three, but its maker has archived it. The owner therefore chose a separate best voice for each language, and allowed non-commercial ones ([ADR 0008](/dev/adr/0008-language-packs)). Below: voices, output delay, background work and model delivery. We have measured nothing ourselves.
+As of 2027-01-01 we found no voice that covers Greek, Russian and English with clear terms, proven speed on a phone and continuing support. Supertonic 3 is still the only compact candidate for all three, but its maker has archived it. The owner therefore chose a separate best voice for each language, and allowed non-commercial ones ([ADR 0008](/dev/adr/0008-language-packs)). Below: voices, output delay, background work and model delivery. Our first run of the voices on a Mac is [below](#first-run-of-the-voices), speed on phones is [here](/dev/research/phone-test#voices); the rest we have not measured ourselves.
+
+## First run of the voices
+
+On 2027-01-02 we spoke the same 30 phrases in 61 voices on a Mac. The owner rated some of them without knowing the names: [ratings and samples](/dev/research/listen). The Greek and Spanish phrases have not been checked by a native speaker.
+
+| Engine | Languages | Work per second of sound, Mac | Usual whole phrase, Mac |
+|---|---|---|---|
+| Silero v5 CIS base | RU | 0.008 s | 24 ms |
+| Piper | EL, RU, ES | 0.02–0.03 s | 59–63 ms |
+| Pokka Mini | RU, EN, ES | 0.028 s | 69 ms |
+| Pocket TTS, INT8 | EL | 0.14 s | 353–404 ms |
+| Supertonic 3, INT8 | all four | 0.19 s | 565–686 ms |
+
+One run, processor only, one or two voices per engine: Silero and Pokka in Russian, Piper and Supertonic in Russian and Greek, Pocket TTS in Greek. These numbers say nothing about speed on a phone, but the order is clear: Supertonic is about seven times slower than Piper.
+
+Then TinyASR listened to the voices. Voices of one language differ little in misheard words, and the recognizer makes errors of its own, so this does not measure how pleasant a voice is. Something else stands out:
+
+- **Supertonic is weak on Russian numbers.** With both chosen voices “15%” is recognized as 50% or 53%, “1987” as another year, and “sixty” as “6:10”. Piper, Pokka and Silero do not do this on these phrases. It has to be confirmed by ear.
+- **Numbers are better turned into words by our own code.** Only Silero said “2 tablets” with the right Russian form, because it was given the number as a word.
+- **In Greek** “7:45” was understood with only one of the seven voices on the listening page. Whether the voice or the recognizer is wrong is unknown.
+
+`NOT_RUN`: Pocket TTS in Spanish (the license of the ready voice sample is not stated), Kokoro (needs MediaPipe, which sends usage statistics to Google by default), system voices. Speed on phones and time to first sound are in the [phone test](/dev/research/phone-test#voices).
+
+Greek Pocket TTS was given two voice samples from its authors, `eleni` and `kostas`. They say these are Mozilla Common Voice recordings (CC0). The model runs through our own code, so it may sound different in the authors’ version.
+
+Script: `benchmarks/voice_bench.py`, phrases: `benchmarks/fixtures/voice-phrases.json`.
+
+### The Greek voice
+
+The owner does not speak Greek and asked us to choose by an automatic check (D-49). Three recognizers listened to 13 voices, 30 phrases each. The table shows the share of words they misheard; lower is better.
+
+| Voice | TinyASR | Cohere Nano | Whisper turbo | Average |
+|---|---|---|---|---|
+| **Supertonic 8, male** | 3.4% | 3.4% | 6.3% | **4.4%** |
+| Supertonic 6, male | 3.9% | 3.4% | 6.3% | 4.5% |
+| **Supertonic 4, female** | 4.8% | 3.4% | 8.2% | **5.5%** |
+| Pocket TTS, kostas | 6.8% | 4.8% | 7.7% | 6.4% |
+| Piper, rapunzelina | 8.2% | 6.3% | 12.1% | 8.9% |
+| Pocket TTS, eleni | 10.1% | 8.7% | 11.6% | 10.1% |
+
+The other seven Supertonic voices got 5.6 to 8.5%. The phrases hold only about 200 words, so a gap of 1–2 points settles nothing: 8 and 6 are equal. The check shows how clear a voice is, not how pleasant. The Greek voices have no long pauses inside a phrase, which the owner disliked in other languages: the longest is 0.46 s.
+
+Supertonic is the slowest of our engines. On phones [five steps instead of eight](/dev/research/phone-test#voices) are enough for it. Pocket TTS cannot replace it on a weak phone, because it falls behind there.
 
 ## Voices for Greek, Russian and English
 
@@ -53,7 +96,7 @@ Telegram released speech **recognition** ([TinyASR](https://t.me/s/durov)) and a
 |---|---|---|---|
 | [ZONOS3-Mini](https://huggingface.co/Zyphra/ZONOS3-Mini) | yes / yes | about 1.1 GB, GGUF model and codec (estimate) | Exceeds the whole limit by itself |
 | [ZONOS3-Small](https://huggingface.co/Zyphra/ZONOS3-Small) | yes / yes | 61B parameters | Not a phone model |
-| [Orin TTS](https://huggingface.co/iForge-Technologies/Orin-TTS) | yes / yes | 192 MB | Training data undocumented |
+| [Orin TTS](https://huggingface.co/iForge-Technologies/Orin-TTS) | yes / yes | 192 MB | Files look like a relabelled Supertonic 3 |
 | [Pokka Mini](https://huggingface.co/bgub/pokka) | no / yes | 162 MB, Q8 | No Greek |
 | [NeuTTS Mini 1](https://huggingface.co/neuphonic/neutts-mini-1) | no / no | 80 MB | Neither language |
 | [Gradium Phonon](https://gradium.ai/blog/phonon-15-languages-dec-2026) | no / no | 40M per language | Neither language |

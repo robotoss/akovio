@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:fitsSystemWindows="true"
+    android:orientation="vertical"
+    android:padding="16dp">
+
+    <TextView android:id="@+id/status" android:layout_width="match_parent" android:layout_height="wrap_content" android:accessibilityLiveRegion="polite" android:textAppearance="?android:attr/textAppearanceMedium" />
+    <TextView android:id="@+id/lag" android:layout_width="match_parent" android:layout_height="wrap_content" />
+    <LinearLayout android:id="@+id/choices" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:paddingTop="12dp">
+        <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:labelFor="@+id/recognizer" android:text="Recognizer" />
+        <Spinner android:id="@+id/recognizer" android:layout_width="match_parent" android:layout_height="48dp" />
+        <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:labelFor="@+id/from" android:text="From" />
+        <Spinner android:id="@+id/from" android:layout_width="match_parent" android:layout_height="48dp" />
+        <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:labelFor="@+id/to" android:text="To" />
+        <Spinner android:id="@+id/to" android:layout_width="match_parent" android:layout_height="48dp" />
+        <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:labelFor="@+id/voice" android:text="Voice" />
+        <Spinner android:id="@+id/voice" android:layout_width="match_parent" android:layout_height="48dp" />
+        <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:labelFor="@+id/source" android:text="Sound" />
+        <Spinner android:id="@+id/source" android:layout_width="match_parent" android:layout_height="48dp" />
+        <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:labelFor="@+id/minutes" android:text="Stop after" />
+        <Spinner android:id="@+id/minutes" android:layout_width="match_parent" android:layout_height="48dp" />
+    </LinearLayout>
+    <Button android:id="@+id/start" android:layout_width="match_parent" android:layout_height="wrap_content" />
+    <ScrollView android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1">
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical">
+            <TextView android:id="@+id/said" android:layout_width="match_parent" android:layout_height="wrap_content" android:paddingTop="16dp" android:textSize="28sp" android:textStyle="bold" />
+            <TextView android:id="@+id/heard" android:layout_width="match_parent" android:layout_height="wrap_content" android:paddingTop="16dp" android:textSize="20sp" />
+        </LinearLayout>
+    </ScrollView>
+</LinearLayout>

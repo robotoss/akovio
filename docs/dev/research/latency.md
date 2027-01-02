@@ -3,7 +3,7 @@
 The largest avoidable delay is waiting for a whole sentence. The best plan for Akovio is a cascade: separate models that translate while the person is still talking and speak each finished clause at once. Below are the methods, ranked by benefit, where the delay comes from, and the S1 experiments.
 
 ::: info How to read the numbers
-**Reported** means measured by the authors of the cited paper, on their hardware and languages. **Estimate** is ours and unmeasured. Nothing here was measured by Akovio, and we found no published simultaneous result for Greek → Russian. All links were opened on 2027-01-01.
+**Reported** means measured by the authors of the cited paper, on their hardware and languages. **Estimate** is ours and unmeasured. Our own measurements are [on another page](/dev/research/phone-test), and we found no published simultaneous result for Greek → Russian. All links were opened on 2027-01-01.
 :::
 
 ## What cuts the delay most
@@ -78,6 +78,16 @@ Machines can already be faster than people. At IWSLT 2025, Czech → English, a 
 
 So a median of 2–3 s with correct meaning is human-level. Below about 2 s, every gain must prove that it does not damage meaning.
 
+### The limit we picked {#limit}
+
+**The median is at most 3 s, and 95% of phrases start within 5 s** (D-53). We count from the end of the last word to the first sound of the translation, without the delay of the headphones.
+
+- **3 s** is the middle of the usual lag of interpreters, and listeners in the test above chose it most often.
+- **5 s**: beyond this it clearly gets harder for people. In [an experiment with prompts for interpreters](https://arxiv.org/abs/2201.02792) their speech stayed fluent with prompts up to 3 s late, got much worse at 4 s and was worst at 5 s. That was a test with interpreters, not listeners, so 5 s is our choice, not a proven border.
+- Studies count the delay in different ways, so the comparison is rough. We have asked no listeners of our own except the owner.
+
+The [phone measurements](/dev/research/phone-test#the-whole-translation-with-a-voice) show what passes and what doesn't.
+
 ## Policies: when to translate and when to wait
 
 | Policy | Idea | Reported result | Fit for us |
@@ -139,7 +149,7 @@ More from 2026:
 
 | System | Languages | Size and licence | Reported delay | Verdict |
 |---|---|---|---|---|
-| [SeamlessStreaming](https://arxiv.org/abs/2312.05187) | 101 in, 36 out by voice; Greek output is text only | 8 GB repository, CC BY-NC | 2.7–2.9 s after the end, to English | Workstation reference |
+| [SeamlessStreaming](https://arxiv.org/abs/2312.05187) | 101 in, 36 out by voice; Greek output is text only | 8 GB repository, CC BY-NC | 2.7–2.9 s after the end, to English | Too big for a phone, not tested (D-34) |
 | [Hibiki-M](https://arxiv.org/abs/2502.03382) | FR→EN | 1.7B; smallest official file 1.5 GB plus 0.4 GB codec; CC BY | 2.3–2.8 s after the end | Real time on iPhone 16 Pro, but too big |
 | [Hibiki-Zero](https://arxiv.org/abs/2602.11072) | FR, ES, PT, DE→EN | 3B, CC BY-NC-SA | 1.9–2.6 s after the end | Too big, non-commercial |
 | [LIVoice-Simul](https://arxiv.org/abs/2612.26159) | ZH, EN, JA, KO | 0.6B and 4B; the 4B is 15 GB, Apache-2.0 tag | 0.6B, ZH ↔ EN: first audio 1.3–3.2 s | No Greek or Russian |
@@ -190,7 +200,7 @@ Run all policies on the same recordings, recognizer, translator and voice. Pairs
 | E5 | Clause, two-word and full-sentence voice; overlap on or off | Where does speech stop sounding natural? | Listeners accept it and there are no gaps |
 | E6 | Source-order fine-tuning | Can we commit earlier? | Only if E1–E4 miss the target |
 
-Use SeamlessStreaming on a workstation as an external reference, never as shipped code. Start with E0–E2: they need no training and answer the largest question. As a starting limit, we propose losing at most 2 BLEU or 0.02 COMET against E0. The owner decides.
+Start with E0–E2: they need no training and answer the largest question. As a starting limit, we propose losing at most 2 BLEU or 0.02 COMET against E0. The owner decides.
 
 ## How to measure
 

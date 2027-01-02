@@ -1,6 +1,6 @@
 # When the app is unsure
 
-When the app did not hear clearly or doubts the translation, it voices what it heard and adds a hedge. What the listener hears is decided in [ADR 0002](/dev/adr/0002-hedged-output); the repair design is a proposal that still has to prove its value.
+When the app did not hear clearly or doubts the translation, it voices what it heard and adds a hedge. What the listener hears is decided in [ADR 0002](/dev/adr/0002-hedged-output); the repair design is a proposal that still has to prove its value. Repair by a language model is postponed ([ADR 0009](/dev/adr/0009-no-ai-repair)): for now it means a second pass or another variant from the recognizer.
 
 ::: warning Never fill a gap with a guess
 The app voices what an engine really heard, with a hedge if there is doubt. It does not add plausible content.

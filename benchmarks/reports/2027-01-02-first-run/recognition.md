@@ -1,0 +1,33 @@
+| lang | model | sentences | WER % | WER % without final ς | CER % | numbers lost | negations lost | negations added | empty |
+|---|---|---|---|---|---|---|---|---|---|
+| el | cohere-nano | 325 | 8.2 | 8.0 | 3.2 | 5/92 | 2/71 | 0 | 1 |
+| el | tinyasr | 325 | 10.7 | 10.4 | 4.4 | 9/92 | 3/71 | 1 | 0 |
+| el | tinyasr-live | 325 | 10.8 | 10.5 | 4.4 | 9/92 | 2/71 | 1 | 0 |
+| el | whisper-turbo-q5 | 325 | 14.1 | 13.9 | 6.1 | 8/92 | 2/71 | 1 | 0 |
+| el | transcribepsy2 | 325 | 25.1 | 16.7 | 7.6 | 18/92 | 3/71 | 0 | 0 |
+| el | nemotron-unified | 325 | 30.3 | 15.1 | 8.8 | 11/92 | 5/71 | 0 | 0 |
+| el | parakeet-redux | 325 | 33.6 | 19.2 | 10.6 | 13/92 | 7/71 | 2 | 0 |
+| ru | gigaam-v4 | 325 | 3.7 | – | 1.4 | 2/94 | 2/71 | 1 | 0 |
+| ru | whisper-turbo-q5 | 325 | 4.8 | – | 1.6 | 6/94 | 1/71 | 2 | 0 |
+| ru | transcribepsy2 | 325 | 5.2 | – | 2.1 | 8/94 | 2/71 | 4 | 0 |
+| ru | tinyasr | 325 | 5.7 | – | 1.7 | 4/94 | 2/71 | 3 | 0 |
+| ru | tinyasr-live | 325 | 5.9 | – | 1.7 | 4/94 | 2/71 | 4 | 0 |
+| ru | nemotron-unified | 325 | 6.7 | – | 2.1 | 8/94 | 2/71 | 2 | 0 |
+| ru | parakeet-redux | 325 | 7.8 | – | 2.2 | 7/94 | 1/71 | 3 | 0 |
+| en | cohere-nano | 325 | 4.5 | – | 2.1 | 5/91 | 1/60 | 0 | 0 |
+| en | transcribepsy2 | 325 | 4.6 | – | 2.0 | 1/91 | 1/60 | 0 | 0 |
+| en | whisper-turbo-q5 | 325 | 4.6 | – | 2.1 | 2/91 | 1/60 | 0 | 0 |
+| en | nemotron-unified | 325 | 5.2 | – | 2.3 | 6/91 | 1/60 | 0 | 0 |
+| en | gigaam-v4 | 325 | 5.9 | – | 2.6 | 1/91 | 1/60 | 1 | 0 |
+| en | parakeet-redux | 325 | 6.2 | – | 2.8 | 3/91 | 1/60 | 1 | 0 |
+| en | tinyasr-live | 325 | 7.8 | – | 3.5 | 4/91 | 1/60 | 1 | 0 |
+| en | tinyasr | 325 | 7.9 | – | 3.5 | 4/91 | 1/60 | 1 | 0 |
+| en | canary-180m | 325 | 8.5 | – | 5.4 | 10/91 | 2/60 | 1 | 0 |
+| es | whisper-turbo-q5 | 325 | 2.9 | – | 1.1 | 8/87 | 0/82 | 0 | 0 |
+| es | cohere-nano | 325 | 3.0 | – | 1.1 | 4/87 | 1/82 | 0 | 0 |
+| es | transcribepsy2 | 325 | 3.1 | – | 1.1 | 5/87 | 0/82 | 0 | 0 |
+| es | nemotron-unified | 325 | 3.3 | – | 1.2 | 5/87 | 0/82 | 0 | 0 |
+| es | parakeet-redux | 325 | 4.4 | – | 1.5 | 2/87 | 0/82 | 0 | 0 |
+| es | tinyasr | 325 | 5.6 | – | 1.9 | 10/87 | 2/82 | 0 | 0 |
+| es | tinyasr-live | 325 | 5.6 | – | 2.0 | 9/87 | 2/82 | 0 | 0 |
+| es | canary-180m | 325 | 7.0 | – | 5.2 | 12/87 | 0/82 | 0 | 0 |

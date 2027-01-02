@@ -1,8 +1,8 @@
 # Recognition
 
-S1 tests three recognition models: TinyASR as the product candidate, with Nemotron 3.5 and TranscribePsy2 for comparison. Below is why we chose them, what else we looked at, and what to use for voice activity (VAD) and language identification (LID). Sources were opened on 2027-01-01. We have run nothing ourselves: every number is an **upstream claim** unless marked **estimate**.
+S1 tests every recognition model that fits on a phone: the current list is in [Models for the phone](/dev/research/phone-models#recognition). This page is the first round of research: why we start with TinyASR, what else we looked at, and what to use for voice activity (VAD) and language identification (LID). Sources were opened on 2027-01-01. Our own measurements are in [First results on a Mac](/dev/research/first-run); here every number is an **upstream claim** unless marked **estimate**.
 
-## Shortlist for S1
+## First shortlist
 
 1. **TinyASR** (Telegram), packs `el` and `en-ru-uk`: the only candidate found that streams, covers Greek, Russian and English, has published mobile integration and costs about 35 MB per pack. This is the product candidate.
 2. **Nemotron 3.5 ASR Streaming 0.6B** through sherpa-onnx: a streaming model for comparison. Greek is only "adaptation-ready", and the weights take most of the 1 GB limit.
@@ -70,12 +70,12 @@ We found only one study of Greek–English speech itself ([Sophea, 2026](https:/
 
 | Candidate | EL / RU / EN | Streaming | Size and license | Verdict |
 |---|---|---|---|---|
-| [Nemotron 3.5 0.6B](https://huggingface.co/nvidia/nemotron-3.5-asr-streaming-0.6b) | weak / yes / yes | yes, 80–1120 ms | 682–742 MB, OpenMDW-1.1 | For comparison |
+| [Nemotron 3.5 0.6B](https://huggingface.co/nvidia/nemotron-3.5-asr-streaming-0.6b) | weak / yes / yes | yes, 80–1120 ms | 677–742 MB, OpenMDW-1.1 | Slightly over the size limit |
 | [TranscribePsy2 0.6B](https://huggingface.co/qvac/TranscribePsy2-0.6B) | yes / yes / yes | no | 431 MB q4, Apache-2.0 | For comparison |
 | [TranscribePsy 250M EU](https://huggingface.co/qvac/TranscribePsy-250M-EU) | weak / yes / yes | no | 1,016 MB float, Apache-2.0 | Reject: Greek WER 32.8 on Common Voice |
 | [Parakeet TDT 0.6B v3](https://huggingface.co/nvidia/parakeet-tdt-0.6b-v3) | yes / yes / yes | chunked | 714 MB q8, CC-BY-4.0 | Reject: Greek WER 20.7 |
 | [Cohere Transcribe 2 Nano](https://huggingface.co/CohereLabs/cohere-transcribe-2.0-nano) | yes / **no** / yes | no | 912 MB, Apache-2.0 | Reject: no Russian |
-| Whisper turbo ([whisper.cpp](https://github.com/ggml-org/whisper.cpp), WhisperKit) | yes / yes / yes | window re-run | 574 MB q5, MIT | Desktop reference |
+| Whisper turbo ([whisper.cpp](https://github.com/ggml-org/whisper.cpp), WhisperKit) | yes / yes / yes | window re-run | 574 MB q5, MIT | To test: q5 fits on a phone |
 | [Vosk](https://alphacephei.com/vosk/models) `el-gr-0.7` | yes / no / no | yes | 1.1 GB, Apache-2.0 | Reject: server model |
 
 Sizes come from file listings; we did not measure memory. Smaller quantizations may exist or can be made, but their accuracy is unknown.
@@ -100,7 +100,7 @@ Apple's classic API may need the network for some languages ([docs](https://deve
 | [ILSP Cypriot Whisper](https://huggingface.co/ilsp/Cypriot_Greek_whisper) | 10-14 | Research baseline, 967 MB for small |
 | [Trelis Streaming 2](https://huggingface.co/Trelis/streaming-transcription-2) | 12-30 | Streams EL/RU/EN, but 1.6 GB even at Q4 |
 | [VoxNexus-ASR-v1](https://arxiv.org/abs/2612.14803) | 12-09 | English and Mandarin only |
-| [argmaxinc/tinyasrkit](https://huggingface.co/argmaxinc/tinyasrkit) | 12-30 | TinyASR packaging, not a new model; not studied |
+| [argmaxinc/tinyasrkit](https://huggingface.co/argmaxinc/tinyasrkit) | 12-30 | Empty placeholder repository |
 | [Qwen-Audio-4](https://www.marktechpost.com/2026/12/31/qwen-audio-4-live-asr-tts/), MAI-Transcribe-2.5 | 12-30, 12-03 | Cloud only |
 
 Older families also rejected: Moonshine (no Greek or Russian recognition), Kyutai STT (English and French), Voxtral Mini Realtime (no Greek, 8.9 GB), Qwen3-ASR 0.6B (Greek WER 48.13 in Cohere's table). Dates are 2026.

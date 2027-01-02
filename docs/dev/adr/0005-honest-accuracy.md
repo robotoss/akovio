@@ -1,10 +1,10 @@
 # 0005. No accuracy promises without testing
 
-**Accepted** · 2027-01-01 · owner decisions D-07, D-22, D-23 · requirements R19, R21
+**Accepted** · 2027-01-01 · owner decisions D-07, D-22, D-23, D-28 · requirements R19, R21
 
 ## Context
 
-We have not yet found a confirmed reviewer who speaks Cypriot Greek (open question Q-05). A model that supports the code `el` is not proven to understand the dialect. Waiting for a full expert evaluation would block the project.
+We have not yet found a reviewer for Greek, standard or Cypriot (D-28, open question Q-05). A model that supports the code `el` is not proven to understand the dialect. Waiting for a full expert evaluation would block the project.
 
 ## Decision
 

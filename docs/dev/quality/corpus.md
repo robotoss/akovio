@@ -2,8 +2,8 @@
 
 Fluent text is not always correct text. To tell them apart we need the right test speech, clear rules for judging meaning and a bar that every new processing path must clear.
 
-::: info Nothing collected yet
-No corpus has been assembled and no evaluation has been run.
+::: info Only the beginning
+So far we have seven short [YouTube clips](#clips) and public recordings of sentences read aloud ([first results](/dev/research/first-run)). There is no full corpus yet.
 :::
 
 ## Rules for the material
@@ -12,18 +12,36 @@ No corpus has been assembled and no evaluation has been run.
 - No user recordings by default, and no personal conversations in GitHub artifacts.
 - Synthetic audio is good for deterministic unit and contract tests and for regressions. It does not replace natural speech.
 - Native speakers or bilinguals label part of the natural material, including Cypriot speech and speech that mixes languages.
-- First source: YouTube recordings with subtitles (D-19). The repository stores only the link, time codes, our transcript and who or what checked it. Videos are not downloaded or copied; they are played next to the phone, which also tests the real microphone. YouTube's terms and each video's license are checked first.
+- First source: YouTube recordings with subtitles (D-19, D-26). The repository stores only the link, time codes, our transcript and who or what checked it. Videos are not downloaded or copied. On a Mac they play in a browser for all models at once (D-32); for phones they play next to the phone, which also tests the real microphone. YouTube's terms and each video's license are checked first.
+- We pick the clips ourselves and list them on this page with a link and thanks to each author (D-31). Thanks are not permission: if an author objects, we remove the clip.
+- Songs are an extra test (D-26). Music and singing are harder than speech, so their results are reported separately and do not decide which model wins. Lyrics are not stored in the repository.
 - Every reference has a level: **human subtitles**, **checked by us**, or **model only**. Results are reported separately per level. Automatic subtitles alone are never called a correct reference.
 - Each phrase also gets a meaning check: who did what, the numbers, the negation, and whether the previous phrase was needed to understand it.
 - Real Cypriot slang comes from speakers and licensed corpora. Never invent “dialect” words.
 
-::: warning No Cypriot reviewer yet
-No reviewer who speaks Cypriot Greek is confirmed yet, so results for it cannot be called checked. See [ADR 0005](/dev/adr/0005-honest-accuracy) and open question Q-05.
+::: warning No Greek reviewer yet
+Nobody can check standard or Cypriot Greek for us yet (D-28), so results for them cannot be called checked. See [ADR 0005](/dev/adr/0005-honest-accuracy) and open question Q-05.
 :::
+
+## Clips we use {#clips}
+
+| Language | Clip | Stretch | Speech | Thanks to |
+|---|---|---|---|---|
+| EL | [Λιάκος Παπανικόλος “Εισβολέας”, TEDxAthens](https://www.youtube.com/watch?v=086ku5E8A0o&t=56s) | 0:56–3:55 | Talk | Liakos Papanikolos and the TEDxAthens team |
+| RU | [Леонид Пашковский, TEDxSadovoeRing](https://www.youtube.com/watch?v=pRcKycdYEW8&t=56s) | 0:56–3:55 | Talk | Leonid Pashkovsky and the TEDxSadovoeRing team |
+| ES | [Zulma Ortiz, TEDxRíodelaPlata](https://www.youtube.com/watch?v=kJiK36Fozn4&t=56s) | 0:56–3:55 | Talk | Zulma Ortiz, TEDxRíodelaPlata, and subtitle authors Federico Papagno (Spanish), Josefina de los Reyes (English) and Gisela Giardino (coordination) |
+| EN | [Easy English 107, Easy Languages](https://www.youtube.com/watch?v=caHsExeTVsM&t=56s) | 0:56–3:55 | Street interviews | Mitchell Hargreaves and Isabell Hargreaves-Schmid, and everyone who answered them |
+| EL | [Easy Greek 249](https://www.youtube.com/watch?v=1s9OxfR-X7g&t=61s) | 1:01–3:50 | Street interviews, Athens | Vasso, Tassos, Dimitris Hall and everyone who answered |
+| RU | [Easy Russian 9](https://www.youtube.com/watch?v=hcYSfMjqzqk&t=61s) | 1:01–3:19 | Street interviews, Moscow | The Easy Russian team and everyone who answered |
+| ES | [Easy Spanish 340](https://www.youtube.com/watch?v=MqXRaJQsvxY&t=66s) | 1:06–3:26 | Street interviews, Barcelona | The Easy Spanish team and everyone who answered |
+
+Thank you! Your speech helps us build a free interpreter. We haven't asked for permission separately. If you are an author and don't want your clip here, [tell us](https://github.com/robotoss/akovio/issues), and we'll remove it.
+
+The reference is the clip's own subtitles, not automatic ones. In the last three clips they are part of the picture, so an AI assistant read them off the frames. We haven't checked it against the sound ourselves. The video descriptions name no open license, so we only link to the clips and store neither sound nor subtitles. Results: [First test on live speech](/dev/research/live-speech) and [Street and noise](/dev/research/noise).
 
 ## What the corpus contains
 
-All eight languages: EL, RU, EN, ES, IT, FR, DE, PT. First priority (P0) is plain Greek, Russian and English. A separate Cypriot set is measured and reported on its own. Greek mixed with English is P1 (D-14).
+All eight languages: EL, RU, EN, ES, IT, FR, DE, PT. First priority (P0) is plain Greek, Russian and English. Step 1 measures Spanish along with them (D-25). A separate Cypriot set is measured and reported on its own. Greek mixed with English is P1 (D-14).
 
 | Group | What it includes |
 |---|---|
@@ -52,7 +70,7 @@ Keep a development set and a held-out test set. Dictionaries and prompts are nev
 
 ## Which directions are checked
 
-1. First EL↔RU and EL↔EN, then ES, IT, FR, DE and PT.
+1. First EL↔RU and EL↔EN, then the other directions between EL, RU, EN and ES, then IT, FR, DE and PT.
 2. Direct and pivot translation are checked separately.
 3. All 56 directions get a smoke test with real models.
 4. Deeper human review covers P0 and a stratified sample of P1.

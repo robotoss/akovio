@@ -1,28 +1,15 @@
 [
   {
-    "id": "Q-02",
-    "question": {
-      "en": "Which exact phones do we measure on?",
-      "ru": "На каких именно телефонах делаем замеры?"
-    },
-    "recommendation": {
-      "en": "Decide before the first run on phones. For now the types are enough: a regular iPhone, an Android phone and a foldable.",
-      "ru": "Решим перед первым запуском на телефонах. Пока достаточно типов: обычный iPhone, Android-телефон и складной."
-    },
-    "neededBy": "S1",
-    "status": "open"
-  },
-  {
     "id": "Q-05",
     "question": {
-      "en": "Can someone who speaks Cypriot Greek review samples?",
-      "ru": "Найдётся ли человек, который говорит на кипрском греческом и проверит примеры?"
+      "en": "Can someone who speaks Greek, and ideally Cypriot, review samples?",
+      "ru": "Найдётся ли человек, который знает греческий, а лучше и кипрский, и проверит примеры?"
     },
     "recommendation": {
-      "en": "Not a release blocker (D-07), but one reviewer before S5 would catch errors tests cannot.",
-      "ru": "Релиз от этого не зависит (D-07), но один такой человек до S5 найдёт ошибки, которые не поймают тесты."
+      "en": "Nobody for now (D-28), and the release does not depend on it (D-07). One reviewer before S5 would catch errors tests cannot.",
+      "ru": "Пока никого нет (D-28), и релиз от этого не зависит (D-07). Но один такой человек до S5 найдёт ошибки, которые не поймают тесты."
     },
-    "neededBy": "S1",
+    "neededBy": "S5",
     "status": "open"
   },
   {
@@ -255,6 +242,32 @@
     "recommendation": {
       "en": "Keep Views, as the owner decided: they are stable and the app has few screens. Decide again in step 2, before any Android screen is written.",
       "ru": "Оставить Views, как решил владелец: они стабильны, а экранов немного. Вернуться к вопросу на шаге 2, пока не написан ни один экран Android."
+    },
+    "neededBy": "S2",
+    "status": "open"
+  },
+  {
+    "id": "Q-28",
+    "question": {
+      "en": "Should people be able to choose among several voices for a language?",
+      "ru": "Давать ли человеку выбор из нескольких голосов для одного языка?"
+    },
+    "recommendation": {
+      "en": "One voice by default, others as separate downloads. Decide after the voices are tried on phones.",
+      "ru": "Один голос по умолчанию, остальные можно скачать отдельно. Решим, когда проверим голоса на телефонах."
+    },
+    "neededBy": "S2",
+    "status": "open"
+  },
+  {
+    "id": "Q-29",
+    "question": {
+      "en": "How does the app tell a strong phone from a weak one, when Android has thousands of models?",
+      "ru": "Как приложение отличит сильный телефон от слабого, если Android-моделей тысячи?"
+    },
+    "recommendation": {
+      "en": "Measure on the phone itself instead of keeping a list of models. Check memory, time a few seconds of ready-made speech on the small model, test the big one again after download. If the translation starts to lag or the phone overheats, go back to the small model and say so. People can choose by hand in settings. Not tested: how well the small model's time predicts the big one.",
+      "ru": "Замерить прямо на телефоне, а не вести список моделей. Проверить память, засечь время маленькой модели на нескольких секундах готовой речи, а большую проверить ещё раз после загрузки. Если перевод начал отставать или телефон перегрелся, вернуться на маленькую модель и сказать об этом. В настройках можно выбрать вручную. Не проверено, насколько точно скорость маленькой модели предсказывает скорость большой."
     },
     "neededBy": "S2",
     "status": "open"

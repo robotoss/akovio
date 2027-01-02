@@ -48,7 +48,7 @@ We pick a separate voice for each language. Where there are several good voices 
 | App, Greek and Russian | About 500 MB | Estimate |
 | Each extra language | Depends on the language | The total may go over 1 GB |
 
-We have not measured anything yet, so real sizes may differ. An update needs some extra space for a short time.
+We have not measured this on phones yet, so real sizes may differ. An update needs some extra space for a short time.
 
 ### Before a trip
 

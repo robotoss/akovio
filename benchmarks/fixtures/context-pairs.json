@@ -1,0 +1,78 @@
+{
+  "about": "Written for this project, public domain (CC0). One line, two different earlier phrases, two different right translations: [earlier A, earlier B, line, words of a right A, words of a right B]. Words are regular expressions. Without the earlier phrase nobody can get both right. Not reviewed by native speakers of Greek and Spanish.",
+  "filler": {"en": ["Wait a minute, please.", "All right, thank you."], "ru": ["Подождите минуту, пожалуйста.", "Хорошо, спасибо."], "el": ["Περιμένετε ένα λεπτό, παρακαλώ.", "Εντάξει, ευχαριστώ."], "es": ["Espere un minuto, por favor.", "Está bien, gracias."]},
+  "pairs": {
+    "en-ru": [
+      ["Where is the book?", "Where is the letter?", "It is on the table.", "она", "оно"],
+      ["I have a new phone.", "I have a new car.", "It broke yesterday.", "он|сломался", "она|сломалась"],
+      ["Where is your key?", "Where is your bag?", "I lost it.", "его", "её|ее"],
+      ["We went to the pharmacy.", "We went to the shop.", "It is closed.", "она|закрыта", "он|закрыт"],
+      ["You need a map.", "You need a ticket.", "Did you buy it?", "её|ее", "его"],
+      ["She had a manicure.", "He was hanging a picture.", "The nail is broken.", "ноготь", "гвоздь"],
+      ["We watched birds at the lake.", "They are building a house.", "The crane was huge.", "журавль", "кран"],
+      ["I cannot read this text.", "Let's open the wine.", "Give me the glasses.", "очки", "бокалы|стаканы|рюмки"],
+      ["The football team is ready.", "We are waiting at the bus station.", "The coach is late.", "тренер", "автобус"],
+      ["The train left Moscow.", "The message was sent.", "It arrived late.", "он|опоздал|прибыл|приехал|пришел|пришёл", "оно|опоздало|прибыло|пришло"]
+    ],
+    "en-el": [
+      ["Where is your key?", "Where is your bag?", "I lost it.", "το", "τη|την"],
+      ["We went to the pharmacy.", "We went to the bank.", "It is closed.", "κλειστό", "κλειστή"],
+      ["I have a new phone.", "I have a new chair.", "It is broken.", "σπασμένο|χαλασμένο", "σπασμένη|χαλασμένη"],
+      ["This film is very good.", "This house is very beautiful.", "Did you see it?", "τη|την", "το"],
+      ["We visited the church.", "He drives a car.", "It is very old.", "παλιά|αρχαία", "παλιό|αρχαίο"],
+      ["You have a beautiful bag.", "You have a beautiful car.", "I bought it yesterday.", "τη|την", "το"],
+      ["She had a manicure.", "He was hanging a picture.", "The nail is broken.", "νύχι", "καρφί"],
+      ["I cannot read this text.", "Let's open the wine.", "Give me the glasses.", "γυαλιά", "ποτήρια"],
+      ["The football team is ready.", "We are waiting at the bus station.", "The coach is late.", "προπονητής", "λεωφορείο|πούλμαν"],
+      ["Look at the door.", "Look at the window.", "It is open.", "ανοιχτή|ανοικτή", "ανοιχτό|ανοικτό"]
+    ],
+    "en-es": [
+      ["I have a new phone.", "I have a new chair.", "It is broken.", "roto", "rota"],
+      ["Where is your bag?", "Where is your passport?", "I lost it.", "la", "lo"],
+      ["We went to the pharmacy.", "We went to the museum.", "It is closed.", "cerrada", "cerrado"],
+      ["They want to buy a house.", "They want to buy a car.", "It is very expensive.", "cara", "caro"],
+      ["Take another shirt.", "Take another plate.", "It is dirty.", "sucia", "sucio"],
+      ["She had a manicure.", "He was hanging a picture.", "The nail is broken.", "uña", "clavo"],
+      ["We watched birds at the lake.", "They are building a house.", "The crane was huge.", "grulla", "grúa"],
+      ["I cannot read this text.", "Let's open the wine.", "Give me the glasses.", "gafas|lentes|anteojos", "vasos|copas"],
+      ["The football team is ready.", "We are waiting at the bus station.", "The coach is late.", "entrenador", "autobús|autocar"],
+      ["You have a beautiful bag.", "You have a beautiful car.", "I bought it yesterday.", "la", "lo"]
+    ],
+    "ru-en": [
+      ["Где врач?", "Где автобус?", "Он уже здесь.", "he|he's", "it|it's"],
+      ["Это моя бабушка.", "Это наша церковь.", "Она очень старая.", "she|she's", "it|it's"],
+      ["Это мой друг.", "Это новый фильм.", "Я видел его вчера.", "him", "it"],
+      ["Мы ждали учительницу.", "Мы ждали электричку.", "Она опоздала.", "she", "it"],
+      ["Я звонил брату.", "Я открыл этот сайт.", "Он не отвечает.", "he|he's", "it|it's"],
+      ["Я готовлю суп.", "Охотник стреляет по мишени.", "Лук очень хороший.", "onion|onions", "bow"],
+      ["Дверь не открывается.", "Мы были на экскурсии.", "Замок очень старый.", "lock", "castle"],
+      ["Я писал письмо.", "Дверь не закрывается.", "Ручка сломалась.", "pen", "handle|knob"],
+      ["На кухне течёт вода.", "На стройке остановили работу.", "Кран сломался.", "tap|faucet", "crane"],
+      ["Осенью мы гуляли в парке.", "Я достал бумагу из принтера.", "Лист упал на пол.", "leaf", "sheet|paper"]
+    ],
+    "el-en": [
+      ["Πού είναι η Μαρία;", "Πού είναι ο Γιάννης;", "Ήρθε πριν από λίγο.", "she|she's", "he|he's"],
+      ["Η αδελφή μου μένει στην Αθήνα.", "Ο αδελφός μου μένει στην Αθήνα.", "Είναι γιατρός.", "she|she's", "he|he's"],
+      ["Έγραψα στη Μαρία.", "Έγραψα στον Γιάννη.", "Δεν μου απάντησε.", "she", "he"],
+      ["Είναι η αδελφή μου.", "Είναι πολύ καλή ταινία.", "Την είδα χθες.", "her", "it"],
+      ["Πού είναι ο Νίκος;", "Πού είναι το λεωφορείο;", "Έφυγε πριν από μία ώρα.", "he|he's", "it|it's"],
+      ["Η γυναίκα μου είναι από την Κύπρο.", "Ο άντρας μου είναι από την Κύπρο.", "Δεν μιλάει αγγλικά.", "she", "he"],
+      ["Η κόρη μου είναι στο σχολείο.", "Ο γιος μου είναι στο σχολείο.", "Ξέχασε τα κλειδιά.", "she|her", "he|his"],
+      ["Η Ελένη άργησε πολύ.", "Ο Πέτρος άργησε πολύ.", "Έχασε το τρένο.", "she", "he"],
+      ["Φυσάει πολύ στο πάρκο.", "Πήρα χαρτί για να γράψω.", "Το φύλλο έπεσε κάτω.", "leaf", "sheet|paper"],
+      ["Η μητέρα μου είναι στο σπίτι.", "Ο πατέρας μου είναι στο σπίτι.", "Θα έρθει αύριο.", "she|she'll", "he|he'll"]
+    ],
+    "es-en": [
+      ["¿Dónde está Ana?", "¿Dónde está Pedro?", "Llegó hace poco.", "she", "he"],
+      ["Mi esposa es de Chile.", "Mi esposo es de Chile.", "No habla inglés.", "she", "he"],
+      ["Mi hermana vive en Madrid.", "Mi hermano vive en Madrid.", "Trabaja en un hospital.", "she", "he"],
+      ["Es mi hermana.", "Es una película muy buena.", "La vi ayer.", "her", "it"],
+      ["¿Dónde está Pedro?", "¿Dónde está el autobús?", "Se fue hace una hora.", "he", "it"],
+      ["Mi hija está en la escuela.", "Mi hijo está en la escuela.", "Perdió las llaves.", "she|her", "he|his"],
+      ["Estamos cansados de caminar por el parque.", "Necesito sacar dinero.", "El banco está allí.", "bench", "bank"],
+      ["Hace viento en el bosque.", "Saqué papel de la impresora.", "La hoja cayó al suelo.", "leaf", "sheet|paper"],
+      ["No hay luz en casa.", "El barco no se mueve.", "La vela es muy grande.", "candle", "sail"],
+      ["La niña está jugando.", "Me caí de la bicicleta.", "La muñeca está rota.", "doll", "wrist"]
+    ]
+  }
+}

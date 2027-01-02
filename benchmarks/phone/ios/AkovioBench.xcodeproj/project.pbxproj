@@ -1,0 +1,49 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {};
+	objectVersion = 77;
+	objects = {
+		A1 /* Project */ = {isa = PBXProject; attributes = {BuildIndependentTargetsInParallel = 1;}; buildConfigurationList = A7; compatibilityVersion = "Xcode 16.0"; developmentRegion = en; hasScannedForEncodings = 0; knownRegions = (en, Base); mainGroup = A2; productRefGroup = A3; projectDirPath = ""; projectRoot = ""; targets = (A5);};
+		A2 = {isa = PBXGroup; children = (A4, A3); sourceTree = "<group>";};
+		A3 /* Products */ = {isa = PBXGroup; children = (A6); name = Products; sourceTree = "<group>";};
+		A4 /* AkovioBench */ = {isa = PBXFileSystemSynchronizedRootGroup; path = AkovioBench; sourceTree = "<group>";};
+		A5 /* AkovioBench */ = {isa = PBXNativeTarget; buildConfigurationList = A8; buildPhases = (B1, B2); buildRules = (); dependencies = (); fileSystemSynchronizedGroups = (A4); name = AkovioBench; productName = AkovioBench; productReference = A6; productType = "com.apple.product-type.application";};
+		A6 /* AkovioBench.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = AkovioBench.app; sourceTree = BUILT_PRODUCTS_DIR;};
+		A7 = {isa = XCConfigurationList; buildConfigurations = (C1); defaultConfigurationIsVisible = 0; defaultConfigurationName = Release;};
+		A8 = {isa = XCConfigurationList; buildConfigurations = (C2); defaultConfigurationIsVisible = 0; defaultConfigurationName = Release;};
+		B1 /* Sources */ = {isa = PBXSourcesBuildPhase; buildActionMask = 2147483647; files = (); runOnlyForDeploymentPostprocessing = 0;};
+		B2 /* Frameworks */ = {isa = PBXFrameworksBuildPhase; buildActionMask = 2147483647; files = (); runOnlyForDeploymentPostprocessing = 0;};
+		C1 /* Release */ = {isa = XCBuildConfiguration; buildSettings = {
+			ALWAYS_SEARCH_USER_PATHS = NO;
+			ARCHS = arm64;
+			DEAD_CODE_STRIPPING = YES;
+			IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+			SDKROOT = iphoneos;
+			STRIP_INSTALLED_PRODUCT = YES;
+			SWIFT_COMPILATION_MODE = wholemodule;
+			SWIFT_VERSION = 6.0;
+		}; name = Release;};
+		C2 /* Release */ = {isa = XCBuildConfiguration; buildSettings = {
+			CODE_SIGN_STYLE = Automatic;
+			"FRAMEWORK_SEARCH_PATHS[sdk=iphoneos*]" = "$(SRCROOT)/../shared/build/bin/iosArm64/releaseFramework";
+			"FRAMEWORK_SEARCH_PATHS[sdk=iphonesimulator*]" = "$(SRCROOT)/../shared/build/bin/iosSimulatorArm64/releaseFramework";
+			GENERATE_INFOPLIST_FILE = YES;
+			INFOPLIST_KEY_CFBundleDisplayName = "Akovio Bench";
+			INFOPLIST_KEY_NSMicrophoneUsageDescription = "The live mode translates the speech around you on this phone.";
+			INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+			INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+			LIBRARY_SEARCH_PATHS = "$(SRCROOT)/../build/$(PLATFORM_NAME)";
+			OTHER_LDFLAGS = (
+				"-framework", Shared, "-lbench_all", "-lc++", "-liconv",
+				"-framework", Accelerate, "-framework", Metal, "-framework", MetalKit, "-framework", Foundation,
+			);
+			PRODUCT_BUNDLE_IDENTIFIER = org.akovio.bench;
+			PRODUCT_NAME = "$(TARGET_NAME)";
+			SWIFT_OBJC_BRIDGING_HEADER = "$(SRCROOT)/../native/bench.h";
+			SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+			TARGETED_DEVICE_FAMILY = 1;
+		}; name = Release;};
+	};
+	rootObject = A1;
+}
